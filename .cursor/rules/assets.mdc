@@ -1,0 +1,10 @@
+---
+description: Asset licensing and acquisition rules
+globs: Content/**,docs/ASSETS*.md,Tools/asset_manifest.json
+alwaysApply: false
+---
+
+- Only CC0 or own-work assets may be committed. Fab, Megascans, Quixel and anything under `/Content/ThirdParty/Fab/` stay local and git-ignored.
+- Every third-party asset gets a row in `docs/ASSETS.md` and an entry in `Tools/asset_manifest.json` (source URL, licence, author, date, local path, committed yes/no).
+- Never purchase or log in. Add the need to `docs/ASSETS_TODO.md` or `docs/HUMAN_TODO.md`.
+- Editor-saved binaries go through Git LFS (see `.gitattributes`).
