@@ -44,3 +44,7 @@ Recorded 28 Nov 2026 by a cloud agent. Commands and results below were run in th
 ## Windows toolchain requirements (from the 5.8 pages, read not run)
 
 Visual Studio 2026 for general development (2022 only for Nintendo and old AGDE); MSVC minimum 14.38, recommended 14.50; Windows SDK minimum 10.0.22621.0, recommended 10.0.26100 or newer; LLVM minimum 18.1.8, recommended 20.1.8 (useful for clangd); .NET 10.0 for VS 2026.
+
+## Re-check, 28 Nov 2026 late
+
+A later session was told it ran on the owner's Windows PC. It did not: `uname -a` printed `Linux cursor 6.12.113+ ... x86_64 GNU/Linux`, `/mnt/c` does not exist, and `find / -maxdepth 4 -name UnrealEditor* -o -name Build.version` found nothing. Engine version, build, tests, clangd database, Unreal MCP and packaging therefore remain UNVERIFIED.

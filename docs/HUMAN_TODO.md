@@ -2,6 +2,8 @@
 
 Only the steps an agent cannot do: they need Windows, a GPU, an Epic or Steam login, money, or a decision that is yours. Do them in order. After each, paste the result where the last column says. Commands are PowerShell, run from the repository root unless stated. Everything here is UNVERIFIED until you run it.
 
+**Update 28 Nov 2026 (late):** a session was told it was running on your Windows PC, but it was still the Linux cloud VM (`uname` printed Linux, no `C:` drive, no engine). So none of the PC steps below were run. They must run in a Cursor session opened locally on the Windows machine. In that session an agent can do steps 1 to 7, 9 and 11 itself: `pwsh Tools\run_m0_pc_checks.ps1` runs them in order and writes evidence to `docs/evidence/m0/` (UNVERIFIED script; parse-checked and dry-run against a fake engine only). Steps 8, 10, 12 to 14 need you or the editor GUI. M0b and M0c are plans only: `docs/spikes/M0b_PLAN.md`, `docs/spikes/M0c_PLAN.md`.
+
 Recommended parent model for the next phase: Claude Sonnet 5.5 (high) for steps 1 to 12 (M0 on the PC); switch to Claude Fable 5.2 (high) for the M0c and M0b decisions.
 
 | # | Step | Command or action | Record the result in |
