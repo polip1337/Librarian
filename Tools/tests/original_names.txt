@@ -1,0 +1,41 @@
+# Phrases from the original game that Shelfwright must not reuse as player-facing text (clean-room rule).
+# They are facts about the original, used here only as a denylist by test_originality.py.
+ArtRising
+Tidy Up the Arcane Library
+The First Step of Organizing
+Novice Mage
+Intermediate Librarian
+Veteran Librarian
+The Grand Librarian
+Sage of the Library
+The Archmage
+Life Hack Wizard
+Overtime Avoider
+You are Fired
+Efficiency Librarian
+Anti-Magic Master
+Crimson Octagon
+Emerald Club
+Golden Diamond
+Azure Star
+Monsterology
+Astrology & Divination
+Curses & Dispels
+Bard & Music
+Necromancy
+Transfiguration
+Artifacts & Enchanting
+Illusion Magic
+Summoning Magic
+Healing Magic
+Holy Magic
+Destruction Magic
+Alchemy & Potion-Making
+Daily Magic
+Mathematics
+Jurisprudence
+Romance Novels
+Mystery Novels
+Travels of Otherworld
+Dungeons
+Recall Stone
