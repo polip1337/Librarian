@@ -1,0 +1,7 @@
+[
+{"id":"sort","cooldown_s":5.0,"hotkey":1,"classic_max_level":5,"expanded_max_level":4,"classic_unlock_rows":3,"pacing_target_rows":{"min":5,"max":15},"classic_level_cost":"level_number"},
+{"id":"shelf_guide","cooldown_s":5.0,"hotkey":2,"classic_max_level":5,"expanded_max_level":4,"classic_unlock_rows":25,"pacing_target_rows":{"min":20,"max":45},"classic_level_cost":"level_number"},
+{"id":"insight","cooldown_s":20.0,"hotkey":3,"classic_max_level":5,"expanded_max_level":4,"classic_unlock_rows":50,"pacing_target_rows":{"min":37,"max":62},"classic_level_cost":"level_number"},
+{"id":"assemble","cooldown_s":10.0,"hotkey":4,"classic_max_level":5,"expanded_max_level":4,"classic_unlock_rows":100,"pacing_target_rows":{"min":75,"max":125},"classic_level_cost":"level_number"},
+{"id":"auto_shelving","cooldown_s":10.0,"hotkey":5,"classic_max_level":5,"expanded_max_level":4,"classic_unlock_rows":200,"pacing_target_rows":{"min":150,"max":250},"classic_level_cost":"level_number"}
+]

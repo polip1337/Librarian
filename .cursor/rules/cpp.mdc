@@ -1,0 +1,12 @@
+---
+description: "C++ conventions for the Shelfwright and ShelfwrightEditor modules"
+globs: Source/**
+alwaysApply: false
+---
+
+- Unreal naming (`A`/`U`/`F`/`E`/`I`), tabs, `UPROPERTY`/`UFUNCTION` on reflected members, `TObjectPtr` for UObject members.
+- Gameplay logic with no engine dependency (row validation, unlock conditions) goes in plain functions that automation tests can call.
+- Editor-only code (`UnrealEd`, Slate editor tools) lives only in `Source/ShelfwrightEditor/`.
+- Every test is an automation test under `Source/Shelfwright/Private/Tests/` named `Shelfwright.<Area>.<Case>`.
+- Code never compiled here is marked UNVERIFIED-COMPILE in its report. Do not claim a build passed without the build log.
+- Data contracts match `Tools/schemas/*.schema.json`; change the schema, generator and C++ importer together.

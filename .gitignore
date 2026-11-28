@@ -13,3 +13,23 @@ Build/
 *.VC.opendb
 *.xcodeproj
 *.xcworkspace
+
+# --- Shelfwright additions ---
+# Third-party content that must not be redistributed from a public repository (Fab Standard License).
+# Only docs/ASSETS.md and Tools/asset_manifest.json describe it.
+/Content/ThirdParty/Fab/
+/Content/ThirdParty/Megascans/
+/Content/ThirdParty/Quixel/
+/Content/ThirdParty/Local/
+# Generated tooling files
+/compile_commands.json
+/.cache/
+/.clangd-cache/
+*.code-workspace
+/.mcp.json
+/.cursor/mcp.json
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

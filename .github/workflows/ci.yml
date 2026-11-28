@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  data-and-solver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Generate data (seeded)
+        run: python Tools/gen_library_data.py
+      - name: Generated files must match the committed ones
+        run: git diff --exit-code -- Data
+      - name: Validate schemas and counts
+        run: python Tools/validate_data.py
+      - name: Progression solver and pacing
+        working-directory: Tools
+        run: python -m solver --playouts 1000
+      - name: Pacing report must match the committed one
+        run: git diff --exit-code -- docs/solver/pacing.csv
+      - name: Tests
+        run: python -m pytest

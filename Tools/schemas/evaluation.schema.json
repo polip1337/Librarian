@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Principal's evaluation",
+ "type": "object",
+ "properties": {
+  "weights": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "number"
+   }
+  },
+  "grades": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "grade": {
+      "type": "string",
+      "minLength": 1
+     },
+     "min": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "grade",
+     "min"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 2
+  },
+  "endings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-@]+$"
+     },
+     "when": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "id",
+     "when"
+    ],
+    "additionalProperties": false
+   },
+   "minItems": 3
+  },
+  "exit_requires_all_books_shelved": {
+   "const": true
+  },
+  "confirm_if_invalid_rows": {
+   "type": "boolean"
+  },
+  "exit_record": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 4
+  }
+ },
+ "required": [
+  "weights",
+  "grades",
+  "endings",
+  "exit_requires_all_books_shelved",
+  "confirm_if_invalid_rows",
+  "exit_record"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,103 @@
+# Decisions
+
+Dated 28 Nov 2026 (Europe/Warsaw). Entries D1 to D8 were resolved by the repository owner. Entries marked with a warning sign (⚠) are defaults chosen by the agent because no decision was given; each is the most conservative reversible choice and says how to undo it. Evidence rule: **VERIFIED** means a command was run in this environment and its output observed; **UNVERIFIED** means it was not.
+
+## Owner decisions
+
+### D1. Engine: Unreal Engine 5.8.x only
+
+- Append `?application_version=5.8` to every Epic documentation URL. Epic's default pages describe 5.9 Preview.
+- Unreal MCP set-up was re-checked against the 5.8 pages. Findings and what remains UNVERIFIED are in `docs/ENGINE_NOTES.md`.
+- `Tools/ue-env.ps1` refuses to build when `Engine/Build/Build.version` is not 5.8 (parse-checked and exercised against a fake `Build.version` with PowerShell 7.7.0 on Linux; never run against a real engine).
+
+### D2. Rendering tiers
+
+| Tier | Hardware | Features |
+|---|---|---|
+| Standard (baseline) | RTX 2060 / RX 6600 class | Nanite, Lumen Lite, Virtual Shadow Maps. No MegaLights in the baseline. No global hardware ray tracing. |
+| High (optional) | Newer than Standard | Adds MegaLights. |
+| Compat | GTX 1080 class | Decided after a spike (M0c). Not promised. |
+
+- Candle rule: a candle or lamp that is a light source may be one of a small budget of real lights per view; the rest are emissive meshes plus Niagara flames. The budget is set in M0c from measurements.
+- New milestone **M0c: Lighting and hardware spike** (see `docs/PLAN.md`). It measures Standard on the weakest GPU available and settles Compat.
+- Config change made: `Config/DefaultEngine.ini` now has `r.RayTracing=False` and `r.RayTracing.RayTracingProxies.ProjectEnabled=False` (they were `True` in the owner's template). Takes effect after an editor restart. Not run (UNVERIFIED). To undo, set both back to `True`.
+- Basis, from Epic's 5.8 release notes (read, not run): Lumen Lite is Beta, medium quality, about twice as fast as high-quality Lumen, supported on PC, view-dependent indoors and "needs improvement". MegaLights is Production Ready; Lumen GI, reflections and MegaLights need an RTX 2000 or newer, Intel Arc A or newer. UNVERIFIED on real hardware.
+
+### D3. Assets: free only (hard rule, updated 28 Nov 2026)
+
+- **Use FREE assets only. Never recommend, list for approval, or acquire anything paid.** This supersedes the earlier wording that allowed an approved purchase. All earlier paid-kit lists were removed from `docs/PLAN.md`, `docs/ASSETS.md`, `docs/ASSETS_TODO.md`, `Tools/asset_manifest.json` and `docs/HUMAN_TODO.md`, including the "paid kit needs owner approval" item.
+- Allowed sources only:
+  1. `own`: assets we generate (Geometry Script, Blender Python, procedural materials, Niagara, MetaSounds). May be committed.
+  2. `CC0`: Poly Haven, Kenney, Freesound filtered to CC0 (OpenGameArt only when an item's own page says CC0). May be committed; license and URL are logged.
+  3. `Fab-Standard-Free`: free Fab listings, including the free Quixel Megascans library. Local only, never committed to the public repository; `/Content/ThirdParty/Fab/` (plus `Megascans/`, `Quixel/`, `Local/`) is in `.gitignore`. Each is listed by name, URL and price "Free" in `docs/ASSETS.md`.
+- A need with no free option gets a procedural version or a placeholder, noted in `docs/ASSETS_TODO.md`; the owner is never asked to buy anything.
+- Guard: `Tools/tests/test_asset_manifest.py` fails if any manifest entry has a license outside {own, CC0, Fab-Standard-Free} or a price other than 0, if a non-own/CC0 entry is marked committed, or if a tracked file sits under a local-only path.
+- Consequence: fonts under SIL OFL (Cinzel, EB Garamond, IM Fell) are no longer used, because OFL is not an allowed license; the UI font is a Kenney CC0 font or the engine default.
+- ⚠ The owner's committed First Person template content (Epic, ships with the engine at no cost) is tracked outside the asset list under `engineTemplateContent`, because its license (Unreal Engine EULA) is not in the allowed set and its redistribution terms are UNVERIFIED. Undo: delete the template folders listed in `docs/ASSETS.md` when replacing them in M2.
+- `docs/ASSETS.md` carries a legal reminder (not legal advice).
+
+### D4. C++ language server: clangd only
+
+- `Tools/gen_compile_commands.ps1` and `.clangd` were added. No other C++ extension is referenced anywhere in the repository.
+- `UnrealBuildTool -mode=GenerateClangDatabase` is not confirmed for 5.8 in the pages read (UNVERIFIED). The script has a `-Check` switch that prints whether the mode exists.
+
+### D5. Subagents
+
+- Five subagents in `.cursor/agents/`: `design-reviewer`, `cpp-implementer`, `unreal-operator`, `verifier`, `debugger`. All use `model: inherit`. Intended models are in `docs/AGENTS.md`. No model ID was invented; `docs/HUMAN_TODO.md` asks the owner for exact ID strings.
+- `verifier` is `readonly: false` because builds write `Intermediate/` and `Saved/`. It is forbidden to modify tracked files and may write only to `Intermediate/`, `Saved/` and `docs/verification/`. Orchestration rule 6 in `.cursor/rules/orchestration.mdc` says so. `design-reviewer` stays `readonly: true`.
+
+### D6. Exit door and endings
+
+- The exit door opens when all 3,072 books are shelved, whether or not every row is valid. If any row is invalid the player is asked to confirm.
+- Exit record: `{validRows, shelvedBooks, elapsedSeconds, bUsedMajorMagic}`.
+- Endings: `perfect` (400 valid), `passing` (fewer than 400 valid, at least one valid), `fired` (0 valid with all 3,072 shelved).
+- Achievements (reference rules in `Tools/shelfwright/achievements.py`, tested in `Tools/tests/test_achievements.py`):
+  - You are Fired!: exit with 3,072 shelved and 0 valid rows.
+  - Grand Librarian: awarded when 400 valid rows is reached.
+  - Efficiency: exit with 400 valid in under 3 hours.
+  - Anti-Magic: exit with 400 valid and no major magic used.
+  - Special Stage unlock (Overtime Avoider): exit with 400 valid.
+  - No double awards.
+- Eight tests cover the four required scenarios (fired, 399 valid, 400 valid fast without magic, 400 valid with magic) plus door, confirmation, double-award and Special Stage lock. Spec 2.9 item 8, M7 and M8 are updated in `docs/PLAN.md` v2.
+
+### D7. Keystones and pacing
+
+- Exactly 26 keystones: 4 minor + 5 spell unlocks + 15 spell ranks + 2 utilities. That is about 31% of 85 bookcases, so every "30 to 35 %" and "35 to 40 %" in the earlier plan is corrected to 26 (about 31%).
+- Metric: median number of completed rows at the moment of grant, over at least 1,000 randomised playouts (greedy-completionist player, random bookcase order).
+- Windows and result (1,000 playouts, seed 1, `docs/solver/pacing.csv`):
+
+| Reward | Window | Median | Result |
+|---|---|---|---|
+| Sort | 5 to 15 | 5 | pass |
+| Shelf Guide | 20 to 45 | 23 | pass |
+| Insight | 37 to 62 | 50 | pass |
+| Assemble | 75 to 125 | 86 | pass |
+| Auto-Shelving | 150 to 250 | 189 | pass |
+
+- Invariants hold: 400 rows, 3,072 books, 31 sections, 172 + 228 rows, one source per upgrade.
+- Levers used: keystone assignments and gate thresholds (row counts): Z2 55, Z3 20, Z4 120, Z5 135, Z6 110, Z7 130, Z8 150, Z9 100, Z10 250.
+- ⚠ Deviation from the owner's starting direction (Insight in Z3 was kept; Assemble sits in Z2 (`Z2-1M-B01`) and Auto-Shelving in Z6 (`Z6-2C-B01`), not Z7 and Z8). Random bookcase order dilutes later zones, so Assemble and Auto-Shelving landed too late there. Undo by editing `KEYSTONES` and `GATE_ROWS` in `Tools/shelfwright/design.py` and rerunning the generator and solver; the solver will say what breaks.
+- ⚠ Playout assumption: the player takes the starter bookcase first, then random order.
+
+### D8. Solver language
+
+- The solver is Python (`Tools/solver/`), tested with pytest, reads `Data/*.json`. The UE side will add only a thin consistency check later.
+- Six checks kept, with negative tests: gate cycle, unreachable keystone, spell-required row (plus unsatisfiable gate, duplicate source and bridge connector).
+
+## Agent defaults (⚠)
+
+| # | ⚠ Default | Why | How to undo |
+|---|---|---|---|
+| D-REPO | Keep the repository and `Librarian.uproject` names. | Renaming the owner's project is intrusive. A fan guide claims the original saves to `%LOCALAPPDATA%\Librarian\Saved\SaveGames` (not verified against an official source), and a packaged build named Librarian would write to that folder. | `git mv Librarian.uproject Shelfwright.uproject` and rename `Source/Librarian*.Target.cs` to `Shelfwright*.Target.cs` with the class names; before any packaged run, back up `%LOCALAPPDATA%\Librarian`. See `docs/HUMAN_TODO.md`. |
+| D-ENGINE-ID | Leave `EngineAssociation` as the owner's GUID `{8C1F2AAE-4CA6-7D6C-A9FE-A0BF8991D347}`. | A GUID means a registered source or custom build, not a launcher version string; the engine version is therefore UNVERIFIED. Template assets carry `++UE5+Dev-Release-5.6`, which only shows the template was saved by 5.6. | The human prints `Engine/Build/Build.version`. If it is not 5.8.x, install 5.8 and switch the association. |
+| D-TEMPLATE | Keep the First Person template content. | It is the owner's content and is never deleted by agents. Redistribution terms of template content in a public repo are UNVERIFIED. | Remove the folders listed in `docs/ASSETS.md` when replacing them in M2. |
+| D-MCP-PLUGINS | `ModelContextProtocol` and `AllToolsets` are in the `.uproject` as `Enabled`, `Optional`, editor-only (`TargetAllowList: ["Editor"]`). | They are Experimental. `Optional` should stop the project failing to open if a plugin is missing (UNVERIFIED). | Delete the two entries. |
+| D-STEAM | Steam is off by default and enabled by the environment variable `SHELFWRIGHT_WITH_STEAM=1` (or `-WithSteam` on the scripts). | Keeps Steam out of ordinary builds. | Edit the Target and Build files. |
+| D-INSTR | No MCP "project instructions" keys were written to `DefaultGame.ini`. | The 5.8 page does not document one (UNVERIFIED). Conventions live in `AGENTS.md` and `.cursor/rules`. | Add a key after reading the 5.8 plugin settings. |
+| D-SUBST | `r.Substrate=True` left as the owner set it. | Its cost on the Standard tier is unmeasured. | Measure in M0c; set to `False` if it costs too much. |
+| D-DOCS-AGENTS | `docs/AGENTS.md` exists as the owner asked. Cursor may read a nested `AGENTS.md` as instructions when files under `docs/` are in play, so the file starts with docs-folder instructions and the model roster follows. | Avoids polluting agent context with a bare table. | Rename it to `docs/AGENT_MODELS.md`. |
+| D-EOL | `.gitattributes` forces LF for `Data/**`, `docs/solver/**`, `*.py`, `*.md`, `*.mdc`, `*.yml`. | Generated files must match byte for byte on Windows. | Remove those lines. |
+| D-LFS | LFS rules were appended for jpg, jpeg, tif, tiff, ogg, flac, mp4, ttf, otf, blend, abc. | The owner's list lacked common asset types. Existing lines are unchanged. | Remove the lines. |
+| D-CI | One GitHub Actions job runs generator, diff, validator, solver and pytest on Python 3.11. | No Unreal is needed. | Delete `.github/workflows/ci.yml`. |
+| D-PLAN-Q | Section 14 questions without an owner answer use: free assets only (D3); local Cursor session on the Windows PC runs PC steps; original wording for all player-facing text; MSVC 14.50 (the 5.8 page's recommended value). Cursor plan and budget and the GPU in the PC stay open and are in `docs/HUMAN_TODO.md`. | Conservative and free. | Change here and in `docs/PLAN.md`. |
+| D-DIRS | Skeleton folders under `Content/Shelfwright/` hold `.gitkeep` files. | Git tracks no empty folders. | Delete the files. |

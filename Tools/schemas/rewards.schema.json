@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Keystone rewards",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "required": [
+   "id",
+   "bookcase",
+   "name",
+   "kind"
+  ],
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "bookcase": {
+    "type": "string",
+    "minLength": 1
+   },
+   "name": {
+    "type": "string",
+    "minLength": 1
+   },
+   "kind": {
+    "enum": [
+     "minor",
+     "utility",
+     "spell_unlock",
+     "spell_rank"
+    ]
+   },
+   "ability": {
+    "type": "string",
+    "minLength": 1
+   },
+   "spell": {
+    "type": "string",
+    "minLength": 1
+   },
+   "rank": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 4
+   }
+  },
+  "additionalProperties": false
+ },
+ "minItems": 26,
+ "maxItems": 26
+}

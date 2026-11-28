@@ -1,0 +1,10 @@
+# Language server for C++ in Cursor is clangd (decision D4). Generate compile_commands.json with
+# Tools/gen_compile_commands.ps1 on the Windows machine. UNVERIFIED: not yet run.
+CompileFlags:
+  CompilationDatabase: .
+  Add: [-Wno-unknown-pragmas, -Wno-invalid-offsetof]
+Index:
+  Background: Build
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None

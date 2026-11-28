@@ -1,0 +1,12 @@
+[
+{"id":"Z1","name":"Foyer and Reading Room","levels":[0],"start":true,"sections":["1A","1K","1L"],"rows":36,"bookcases":8,"group":"magic","unlock_rows":0},
+{"id":"Z2","name":"East Elemental Wing","levels":[0,1],"start":false,"sections":["1M","1N","1G"],"rows":40,"bookcases":8,"group":"magic","unlock_rows":55},
+{"id":"Z3","name":"West Mind and Shadow Wing","levels":[0,1],"start":false,"sections":["1I","1H","1F"],"rows":36,"bookcases":8,"group":"magic","unlock_rows":20},
+{"id":"Z4","name":"Undercroft","levels":[-1],"start":false,"sections":["1C","1E"],"rows":26,"bookcases":6,"group":"magic","unlock_rows":120},
+{"id":"Z5","name":"North Tower","levels":[1,2,3],"start":false,"sections":["1B","1D","1J"],"rows":34,"bookcases":7,"group":"magic","unlock_rows":135},
+{"id":"Z6","name":"Mezzanine Gallery","levels":[1],"start":false,"sections":["2C","2D","2E"],"rows":40,"bookcases":9,"group":"society","unlock_rows":110},
+{"id":"Z7","name":"Scholars' Hall","levels":[2],"start":false,"sections":["2F","2G","2H","2K"],"rows":48,"bookcases":10,"group":"society","unlock_rows":130},
+{"id":"Z8","name":"Humanities Gallery","levels":[2],"start":false,"sections":["2I","2J","2L","2M"],"rows":48,"bookcases":10,"group":"society","unlock_rows":150},
+{"id":"Z9","name":"Martial Annex","levels":[0],"start":false,"sections":["2A","2B"],"rows":24,"bookcases":5,"group":"society","unlock_rows":100},
+{"id":"Z10","name":"Deep Archive and Observatory","levels":[2,3],"start":false,"sections":["2N","2O","2P","2Q"],"rows":68,"bookcases":14,"group":"society","unlock_rows":250}
+]

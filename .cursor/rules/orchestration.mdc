@@ -1,0 +1,14 @@
+---
+description: "How the main agent and the five subagents share work (nine rules)"
+alwaysApply: true
+---
+
+1. **One editor driver.** Only `unreal-operator` or the main agent calls Unreal MCP, one call at a time.
+2. **One builder at a time.** UnrealBuildTool and `Intermediate/` are not safe for concurrent builds in one checkout. Parallel subagents are fine for read-only work, Python, documents and tests. Concurrent C++ edits need separate Git worktrees merged before anyone builds.
+3. **Binary assets change only through the editor** and are committed through LFS. Text agents never edit `.uasset` or `.umap`.
+4. **Brief every subagent fully**: goal, spec references, files it may touch, files it must not touch, acceptance criteria, report format. Subagents have no memory of the conversation.
+5. **Escalation**: `cpp-implementer`, then after two failed attempts `debugger`, then `design-reviewer` or the parent on the strongest model.
+6. **Independence.** The verifier should run on a different model from the implementer when the picker allows it (see `docs/AGENTS.md`). The verifier is `readonly: false` only because builds and tests write to `Intermediate/` and `Saved/`. It must not modify any tracked file. It may write only under `Intermediate/`, `Saved/` and `docs/verification/`. After a run it checks `git status --porcelain`; any tracked change outside `docs/verification/` is reported as a failure, not fixed.
+7. **Evidence, not claims**: every report lists the commands run and their results.
+8. **Cloud agents never report a build, test or PIE result they did not run.** A cloud pull request lists PC checks as open items with exact commands.
+9. **One branch per milestone.** The pull request merges only after the PC checks pass.

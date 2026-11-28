@@ -1,0 +1,11 @@
+---
+description: "Asset licensing and acquisition rules"
+globs: Content/**,docs/ASSETS*.md,Tools/asset_manifest.json
+alwaysApply: false
+---
+
+- FREE assets only (price 0). Allowed license tags: `own`, `CC0`, `Fab-Standard-Free`. Never recommend, list for approval or acquire anything paid.
+- Only `own` and `CC0` assets may be committed. Free Fab listings (including free Megascans) and anything under `/Content/ThirdParty/Fab/` stay local and git-ignored.
+- Every third-party asset gets a row in `docs/ASSETS.md` and an entry in `Tools/asset_manifest.json` (source URL, license, price 0, author, date, local path, committed yes/no).
+- Never log in to Epic or Steam. If a need has no free option, build a procedural version or placeholder and note it in `docs/ASSETS_TODO.md`; never ask the owner to buy anything.
+- Editor-saved binaries go through Git LFS (see `.gitattributes`).

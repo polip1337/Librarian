@@ -1,0 +1,11 @@
+---
+description: "Core project facts for Shelfwright (engine version, clean room, assets, evidence)"
+alwaysApply: true
+---
+
+- Engine is Unreal Engine 5.8.x. Append `?application_version=5.8` to Epic documentation URLs.
+- Clean room: original text and names only. Do not reproduce anything from the original game.
+- Assets are FREE only (own, CC0, free Fab local-only). Never recommend or acquire anything paid. The repository is public: never commit Fab, Megascans or non-CC0 third-party assets.
+- Data in `Data/*.json` is generated; edit `Tools/shelfwright/` and regenerate, then run validator, solver and pytest.
+- Report evidence: the command run and its output. Mark unrun work UNVERIFIED and uncompiled C++ UNVERIFIED-COMPILE.
+- Decisions: pick the most conservative reversible default, record it in `docs/DECISIONS.md` with a warning sign, continue.

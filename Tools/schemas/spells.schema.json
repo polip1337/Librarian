@@ -1,0 +1,69 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Spells",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "cooldown_s": {
+    "type": "number",
+    "exclusiveMinimum": 0
+   },
+   "hotkey": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 9
+   },
+   "classic_max_level": {
+    "type": "integer",
+    "minimum": 1
+   },
+   "expanded_max_level": {
+    "const": 4
+   },
+   "classic_unlock_rows": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "pacing_target_rows": {
+    "type": "object",
+    "properties": {
+     "min": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "max": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "required": [
+     "min",
+     "max"
+    ],
+    "additionalProperties": false
+   },
+   "classic_level_cost": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "required": [
+   "id",
+   "cooldown_s",
+   "hotkey",
+   "classic_max_level",
+   "expanded_max_level",
+   "classic_unlock_rows",
+   "pacing_target_rows",
+   "classic_level_cost"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 5,
+ "maxItems": 5
+}

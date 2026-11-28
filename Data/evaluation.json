@@ -1,0 +1,51 @@
+{
+ "weights": {
+  "valid_rows": 0.7,
+  "placement_accuracy": 0.2,
+  "speed": 0.1
+ },
+ "grades": [
+  {
+   "grade": "S",
+   "min": 0.95
+  },
+  {
+   "grade": "A",
+   "min": 0.85
+  },
+  {
+   "grade": "B",
+   "min": 0.7
+  },
+  {
+   "grade": "C",
+   "min": 0.5
+  },
+  {
+   "grade": "D",
+   "min": 0.0
+  }
+ ],
+ "endings": [
+  {
+   "id": "perfect",
+   "when": "valid_rows == 400"
+  },
+  {
+   "id": "fired",
+   "when": "valid_rows == 0"
+  },
+  {
+   "id": "passing",
+   "when": "otherwise"
+  }
+ ],
+ "exit_requires_all_books_shelved": true,
+ "confirm_if_invalid_rows": true,
+ "exit_record": [
+  "validRows",
+  "shelvedBooks",
+  "elapsedSeconds",
+  "bUsedMajorMagic"
+ ]
+}

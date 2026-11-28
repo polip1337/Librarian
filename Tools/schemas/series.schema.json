@@ -1,0 +1,52 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Series",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^S[0-9]{3}$"
+   },
+   "title": {
+    "type": "string",
+    "minLength": 1
+   },
+   "section": {
+    "type": "string",
+    "minLength": 1
+   },
+   "volumes": {
+    "type": "integer",
+    "minimum": 3,
+    "maximum": 10
+   },
+   "cover_color": {
+    "type": "string",
+    "minLength": 1
+   },
+   "starter": {
+    "type": "boolean"
+   },
+   "decoy_section": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "id",
+   "title",
+   "section",
+   "volumes",
+   "cover_color",
+   "starter",
+   "decoy_section"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 400,
+ "maxItems": 400
+}

@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Rows",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "code": {
+    "type": "string",
+    "pattern": "^[12][A-Q]-[0-9]{2}$"
+   },
+   "section": {
+    "type": "string",
+    "minLength": 1
+   },
+   "zone": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "bookcase": {
+    "type": "string",
+    "minLength": 1
+   },
+   "capacity": {
+    "type": "integer",
+    "minimum": 3,
+    "maximum": 10
+   },
+   "expected_series": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "id",
+   "code",
+   "section",
+   "zone",
+   "bookcase",
+   "capacity",
+   "expected_series"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 400,
+ "maxItems": 400
+}

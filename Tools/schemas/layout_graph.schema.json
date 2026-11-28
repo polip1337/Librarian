@@ -1,0 +1,123 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Layout graph",
+ "type": "object",
+ "properties": {
+  "version": {
+   "type": "integer"
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  },
+  "zones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-@]+$"
+     },
+     "levels": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "bookcases": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "required": [
+     "id",
+     "levels",
+     "bookcases"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "connectors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-@]+$"
+     },
+     "from": {
+      "type": "string",
+      "minLength": 1
+     },
+     "to": {
+      "type": "string",
+      "minLength": 1
+     },
+     "kind": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "id",
+     "from",
+     "to",
+     "kind"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "bookcases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "zone": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_\\-@]+$"
+     },
+     "section": {
+      "type": "string",
+      "minLength": 1
+     },
+     "order": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "required": [
+     "id",
+     "zone",
+     "section",
+     "order",
+     "rows"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "version",
+  "note",
+  "zones",
+  "connectors",
+  "bookcases"
+ ],
+ "additionalProperties": false
+}

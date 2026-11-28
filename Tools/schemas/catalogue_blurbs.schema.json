@@ -1,0 +1,26 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Catalogue blurbs",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "series_id": {
+    "type": "string",
+    "minLength": 1
+   },
+   "blurb": {
+    "type": "string",
+    "minLength": 20,
+    "maxLength": 260
+   }
+  },
+  "required": [
+   "series_id",
+   "blurb"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 400,
+ "maxItems": 400
+}

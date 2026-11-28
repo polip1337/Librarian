@@ -1,0 +1,12 @@
+[
+{"id":"white_covers","sections":["1K","1L","2J"],"note":"White covers span three unrelated categories."},
+{"id":"purple_covers","sections":["1I","1J"],"note":"Purple spans illusion and conjuration."},
+{"id":"black_red_covers","sections":["1C","1E"],"note":"Black and red span hexes and death arts."},
+{"id":"earth_covers","sections":["2N","2O","2P"],"note":"Earth tones span chronicles, outworld notes and delving."},
+{"id":"outworld_vs_tongues","sections":["2O","2Q"],"note":"Outworld notes versus language primers."},
+{"id":"delving_vs_creatures","sections":["2P","1A"],"note":"Dungeon surveys versus creature lore."},
+{"id":"romance_vs_law","sections":["2L","2K"],"note":"Contract-themed romances versus statute books."},
+{"id":"dragons_are_conjuration","sections":["1J","1A"],"note":"Dragon summoning is conjuration, not creature lore."},
+{"id":"transmutation_is_alchemy","sections":["1N","1F"],"note":"Transmutation is alchemy, not shapeshifting."},
+{"id":"chanting_is_verse","sections":["1D","1C"],"note":"Spell-chanting is verse magic, not hexes."}
+]

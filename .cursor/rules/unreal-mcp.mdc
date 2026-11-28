@@ -1,0 +1,9 @@
+---
+description: "Using Unreal MCP (experimental in 5.8) safely"
+alwaysApply: false
+---
+
+- Unreal MCP is Experimental in UE 5.8 (plugins `ModelContextProtocol` and `AllToolsets`; `ToolsetRegistry` is enabled automatically). Server: Editor Preferences > General > Model Context Protocol; default port 8000, path `/mcp`; auto-start is off by default.
+- Tool search is on by default: use the meta-tools `list_toolsets`, `describe_toolset`, `call_tool`. Tool names and any prefix are UNVERIFIED on a real editor; list them first.
+- One call at a time. Prefer reading state before changing it. Save and commit through the editor and LFS, never by hand-editing binaries.
+- Nothing may depend on MCP: everything must be reproducible from files in the repository.

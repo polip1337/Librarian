@@ -1,0 +1,11 @@
+---
+description: "Python tools, data generator, validator and solver"
+globs: Tools/**,Data/**
+alwaysApply: false
+---
+
+- Python 3.11+, type hints, no network access, deterministic seeds.
+- `Data/*.json` is generated. Never hand-edit; change `Tools/shelfwright/` and run `python Tools/gen_library_data.py`.
+- Run solver from `Tools/`: `cd Tools && python -m solver`. It rewrites `docs/solver/pacing.csv` and exits non-zero if a pacing window is missed or a check fails.
+- Keep the six solver checks and the negative tests (gate cycle, unreachable keystone, spell-required row). A change that removes one is wrong.
+- Invariants: 400 rows, 3,072 books, 31 sections, 172 + 228 rows, 26 keystones, one source per upgrade.
