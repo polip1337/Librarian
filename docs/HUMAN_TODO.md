@@ -28,10 +28,9 @@ Recommended parent model for the next phase: Claude Sonnet 5.5 (high) for steps 
 |---|---|---|
 | Repository and project name | Rename `Librarian` to `Shelfwright`? Before the first save code (M6) is wise because of the save-folder collision. To do it: `git mv Librarian.uproject Shelfwright.uproject; git mv Source/Librarian.Target.cs Source/Shelfwright.Target.cs; git mv Source/LibrarianEditor.Target.cs Source/ShelfwrightEditor.Target.cs`, then rename the classes inside to `ShelfwrightTarget` and `ShelfwrightEditorTarget`, change `"Librarian"` in `Source/Shelfwright/Private/Shelfwright.cpp`, `ActiveGameNameRedirects` in `Config/DefaultEngine.ini`, and `Tools/ue-env.ps1`. Rename the GitHub repository in its settings if you wish. | Keep the name (D-REPO) |
 | First Person template content | Epic's template content is in a public repository. Check Epic's terms for redistribution. Delete it yourself when ready; agents will not. | Keep (D-TEMPLATE) |
-| Repository visibility | Make the repository private if you ever approve a paid kit. | Public, no paid assets |
-| Purchases | Any kit in `docs/PLAN.md` 9.2, or Megascans downloads through your Fab login. | None |
+| Free Fab downloads | Optional: add the free listings in `docs/ASSETS.md` (free Megascans, two free candidates) to your Fab library and import them into `Content/ThirdParty/Fab/`. They stay local, never committed. Needs your Epic login. | Not downloaded; procedural and CC0 assets are used |
 | Cursor plan and budget | Which plan, and is there a spending cap? Claude models need a plan that allows third-party models. | Unknown |
-| Epic and Steam logins | Needed for Fab and for any Steam integration test. No agent will log in. | Not used |
+| Epic and Steam logins | Needed only for the free Fab downloads above and for any Steam integration test. No agent will log in. | Not used |
 
 ## Things that need nothing from you but are not done
 

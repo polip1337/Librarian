@@ -6,7 +6,7 @@ Shelfwright is a clean-room Unreal Engine game about sorting books in an endless
 
 1. **Engine: Unreal Engine 5.8.x only.** Append `?application_version=5.8` to every Epic documentation URL. Epic's default pages now describe 5.9; do not follow them.
 2. **Clean room.** Never copy text, titles, names, maps or assets from the original game. Original wording only. `Tools/tests/original_names.txt` lists names that must not appear in player-facing data.
-3. **Third-party assets.** The repository is public. Never commit Fab, Megascans or any non-CC0 asset. `/Content/ThirdParty/Fab/` is git-ignored. Never buy anything or log in to Epic/Steam; list such steps in `docs/HUMAN_TODO.md`.
+3. **Assets: free only (D3).** Allowed: our own generated assets, CC0 (Poly Haven, Kenney, Freesound CC0), and free Fab listings kept local-only. Never recommend, list for approval or acquire anything paid. The repository is public: never commit Fab, Megascans or any non-CC0 asset (`/Content/ThirdParty/Fab/` is git-ignored). No Epic or Steam login by agents; list such steps in `docs/HUMAN_TODO.md`. No free option means a procedural version or placeholder, noted in `docs/ASSETS_TODO.md`.
 4. **Binary assets** (`.uasset`, `.umap`, textures, audio, meshes) go through Git LFS and change only through the editor.
 5. **Never rewrite published history and never delete user content.** Small commits, conventional messages (`feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`).
 6. **Evidence, not claims.** Report the command you ran and what it printed. Mark anything not run as `UNVERIFIED`. Code never compiled is `UNVERIFIED-COMPILE`.

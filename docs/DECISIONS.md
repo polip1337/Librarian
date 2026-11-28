@@ -23,11 +23,18 @@ Dated 28 Nov 2026 (Europe/Warsaw). Entries D1 to D8 were resolved by the reposit
 - Config change made: `Config/DefaultEngine.ini` now has `r.RayTracing=False` and `r.RayTracing.RayTracingProxies.ProjectEnabled=False` (they were `True` in the owner's template). Takes effect after an editor restart. Not run (UNVERIFIED). To undo, set both back to `True`.
 - Basis, from Epic's 5.8 release notes (read, not run): Lumen Lite is Beta, medium quality, about twice as fast as high-quality Lumen, supported on PC, view-dependent indoors and "needs improvement". MegaLights is Production Ready; Lumen GI, reflections and MegaLights need an RTX 2000 or newer, Intel Arc A or newer. UNVERIFIED on real hardware.
 
-### D3. Assets
+### D3. Assets: free only (hard rule, updated 28 Nov 2026)
 
-- The repository is public, so Fab, Megascans and any non-CC0 third-party asset are never committed. `/Content/ThirdParty/Fab/` (plus `Megascans/`, `Quixel/`, `Local/`) is in `.gitignore`.
-- Tracked instead: `docs/ASSETS.md`, `Tools/asset_manifest.json` and a restore note. `Tools/tests/test_asset_manifest.py` fails if a tracked file sits under those paths.
-- Nothing is purchased. `docs/ASSETS.md` carries a legal reminder (not legal advice).
+- **Use FREE assets only. Never recommend, list for approval, or acquire anything paid.** This supersedes the earlier wording that allowed an approved purchase. All earlier paid-kit lists were removed from `docs/PLAN.md`, `docs/ASSETS.md`, `docs/ASSETS_TODO.md`, `Tools/asset_manifest.json` and `docs/HUMAN_TODO.md`, including the "paid kit needs owner approval" item.
+- Allowed sources only:
+  1. `own`: assets we generate (Geometry Script, Blender Python, procedural materials, Niagara, MetaSounds). May be committed.
+  2. `CC0`: Poly Haven, Kenney, Freesound filtered to CC0 (OpenGameArt only when an item's own page says CC0). May be committed; license and URL are logged.
+  3. `Fab-Standard-Free`: free Fab listings, including the free Quixel Megascans library. Local only, never committed to the public repository; `/Content/ThirdParty/Fab/` (plus `Megascans/`, `Quixel/`, `Local/`) is in `.gitignore`. Each is listed by name, URL and price "Free" in `docs/ASSETS.md`.
+- A need with no free option gets a procedural version or a placeholder, noted in `docs/ASSETS_TODO.md`; the owner is never asked to buy anything.
+- Guard: `Tools/tests/test_asset_manifest.py` fails if any manifest entry has a license outside {own, CC0, Fab-Standard-Free} or a price other than 0, if a non-own/CC0 entry is marked committed, or if a tracked file sits under a local-only path.
+- Consequence: fonts under SIL OFL (Cinzel, EB Garamond, IM Fell) are no longer used, because OFL is not an allowed license; the UI font is a Kenney CC0 font or the engine default.
+- ⚠ The owner's committed First Person template content (Epic, ships with the engine at no cost) is tracked outside the asset list under `engineTemplateContent`, because its license (Unreal Engine EULA) is not in the allowed set and its redistribution terms are UNVERIFIED. Undo: delete the template folders listed in `docs/ASSETS.md` when replacing them in M2.
+- `docs/ASSETS.md` carries a legal reminder (not legal advice).
 
 ### D4. C++ language server: clangd only
 
@@ -92,5 +99,5 @@ Dated 28 Nov 2026 (Europe/Warsaw). Entries D1 to D8 were resolved by the reposit
 | D-EOL | `.gitattributes` forces LF for `Data/**`, `docs/solver/**`, `*.py`, `*.md`, `*.mdc`, `*.yml`. | Generated files must match byte for byte on Windows. | Remove those lines. |
 | D-LFS | LFS rules were appended for jpg, jpeg, tif, tiff, ogg, flac, mp4, ttf, otf, blend, abc. | The owner's list lacked common asset types. Existing lines are unchanged. | Remove the lines. |
 | D-CI | One GitHub Actions job runs generator, diff, validator, solver and pytest on Python 3.11. | No Unreal is needed. | Delete `.github/workflows/ci.yml`. |
-| D-PLAN-Q | Section 14 questions without an owner answer use: free assets only; local Cursor session on the Windows PC runs PC steps; original wording for all player-facing text; MSVC 14.50 (the 5.8 page's recommended value). Cursor plan and budget and the GPU in the PC stay open and are in `docs/HUMAN_TODO.md`. | Conservative and free. | Change here and in `docs/PLAN.md`. |
+| D-PLAN-Q | Section 14 questions without an owner answer use: free assets only (D3); local Cursor session on the Windows PC runs PC steps; original wording for all player-facing text; MSVC 14.50 (the 5.8 page's recommended value). Cursor plan and budget and the GPU in the PC stay open and are in `docs/HUMAN_TODO.md`. | Conservative and free. | Change here and in `docs/PLAN.md`. |
 | D-DIRS | Skeleton folders under `Content/Shelfwright/` hold `.gitkeep` files. | Git tracks no empty folders. | Delete the files. |

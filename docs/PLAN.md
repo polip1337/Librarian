@@ -10,7 +10,7 @@ Written by a cloud agent that can change files in this repository and read publi
 |---|---|---|
 | D1 Engine 5.8.x only | Every Epic link uses `?application_version=5.8`; Unreal MCP set-up re-checked against the 5.8 pages (`docs/ENGINE_NOTES.md`); build scripts refuse a non-5.8 engine. The owner's `.uproject` names its engine by GUID, so the real version is UNVERIFIED. | Epic's default pages now describe 5.9 Preview. |
 | D2 Rendering tiers | Section 5.5 rewritten: Standard (RTX 2060 / RX 6600: Nanite, Lumen Lite, Virtual Shadow Maps, no MegaLights, no global hardware ray tracing), High (adds MegaLights), Compat (GTX 1080, decided after a spike). Candle rule added. New milestone **M0c: Lighting and hardware spike**. `r.RayTracing` is now False in `DefaultEngine.ini`. | MegaLights and Lumen need RTX 2000-class hardware (E17, E19). |
-| D3 Assets | Fab, Megascans and non-CC0 content are never committed; `/Content/ThirdParty/Fab/` is git-ignored; `docs/ASSETS.md`, `Tools/asset_manifest.json` and a licence-guard test replace committed paid assets; no purchases. | The repository is public and the Fab licence forbids redistribution (A1). |
+| D3 Assets (updated: free only) | FREE assets only: own generated, CC0, or free Fab listings kept local-only. Nothing paid is recommended, listed or acquired. Fab, Megascans and non-CC0 content are never committed; `/Content/ThirdParty/Fab/` is git-ignored; `docs/ASSETS.md`, `Tools/asset_manifest.json` and a licence-guard test (license in {own, CC0, Fab-Standard-Free}, price 0) enforce it. | The repository is public and the Fab licence forbids redistribution (A1). |
 | D4 clangd only | `.clangd` and `Tools/gen_compile_commands.ps1` added; no other C++ extension is mentioned anywhere (a test enforces it). | Cursor's C++ support is clangd. |
 | D5 Subagents | Five subagents, all `model: inherit`; intended models in `docs/AGENTS.md`; verifier is `readonly: false` but forbidden to change tracked files; orchestration rule 6 rewritten; design-reviewer stays read-only. No model ID invented. | Model IDs are unverified (C3); builds need write access. |
 | D6 Exit and endings | Door opens when all 3,072 books are shelved; confirmation if any row is invalid; exit record; endings perfect, passing, fired; achievements and Special Stage unlock defined; spec 2.9 #8, M7, M8 and tests updated. | Removes the contradiction with "You are Fired!". |
@@ -48,7 +48,7 @@ A milestone is done only when both its Cloud checks and its PC checks have passe
 2. **MegaLights cannot run on the brief's target GPU.** MegaLights requires hardware ray tracing, which Epic documents for NVIDIA RTX 2000 / AMD RX 6000 and newer. The brief's 60 fps target is a GTX 1080 / RX 5700 XT. Decision D2 moves the baseline to an RTX 2060 / RX 6600 class card with Lumen Lite and no MegaLights (Sections 3.1, 5.5).
 3. **UE 5.8 is no longer the newest UE5 line.** Epic shipped UE 5.9 Preview 1 on 9 Nov 2026 and Preview 2 on 19 Nov 2026, with the full release planned for 2027. Epic's documentation now opens the 5.9 pages by default, and several Unreal MCP details in the brief come from the 5.9 page, not the 5.8 one. The plan stays on 5.8.x.
 4. **The repository is public, and Fab assets may not be redistributed.** The Fab Standard License allows sharing assets with collaborators through a private repository only. Megascans and other Fab content cannot be committed here while the repository is public.
-5. **All seven candidate Fab library kits cost money** ($6.99 to $24.99 on 28 Nov 2026). None is free.
+5. **v2: paid kits removed.** The v1 list of paid Fab library kits is deleted; only free sources are allowed (Section 9).
 6. **C++ language support in Cursor uses clangd** (decision D4).
 7. **The brief contradicts itself in several places**: the exit door against the "You are Fired!" achievement, the seed keystone placement against its own pacing targets, the keystone count, the read-only verifier that must run builds, a `docs/AGENTS.md` file that Cursor would read as instructions, and the clean-room rule against reusing the original's names. Section 4 lists each with a proposed fix.
 
@@ -156,8 +156,8 @@ One further 5.8 change affects the rules files: 5.8 adds the `UE_LOGF` macros an
 | A4 | Kenney assets are CC0 | Verified [S26] | |
 | A5 | Freesound: filter to CC0 | Verified [S27] | Freesound hosts CC0, CC-BY and CC-BY-NC sounds. Whether downloads can be scripted without a login is not verified. |
 | A6 | OpenGameArt: licence per asset | Verified [S28] | |
-| A7 | Cinzel, EB Garamond and IM Fell are under the SIL Open Font License | Verified [S29] | |
-| A8 | Candidate Fab kits: price, licence tier and 5.8 compatibility unknown | Checked [Fab listing pages] | See the table in Section 9.2. All seven are paid. |
+| A7 | Cinzel, EB Garamond and IM Fell are under the SIL Open Font License | Verified [S29]; not used (v2) | OFL is not an allowed license under D3; the UI font is a Kenney CC0 font or the engine default. |
+| A8 | Candidate Fab kits: price, licence tier and 5.8 compatibility unknown | Superseded by D3 | Paid kits were removed. Two free candidates (local only) are in `docs/ASSETS.md`. |
 | A9 | Megaplants is a free vegetation library for UE 5.7+ | Not verified | Not needed for an indoor game. |
 | A10 | GitHub LFS capacity | Verified [S30] | Not in the brief. GitHub Free includes 10 GiB of LFS storage and 10 GiB of download bandwidth a month. Every changed binary is stored again in full. |
 
@@ -542,44 +542,41 @@ All are implemented as data and logged in `docs/ASSUMPTIONS.md` in M0.
 
 ### 9.1 Policy
 
-- Prefer CC0, then the Fab Standard License and Epic content. Read each licence on the day of download.
-- Every third-party asset gets a row in `docs/ASSETS.md`: name, URL, author, licence, version, download date, path in the project, modifications. The in-game Credits screen is generated from that file.
+- Free only (D3). Allowed license tags: `own` (generated by us), `CC0`, and `Fab-Standard-Free` (local only). Read each license on the day of download.
+- Every third-party asset gets a row in `docs/ASSETS.md` and `Tools/asset_manifest.json`: name, URL, author, license, price (0), version, download date, path in the project, modifications. The in-game Credits screen is generated from that file.
 - Third-party assets live under `Content/ThirdParty/<Vendor>/` and are never edited in place.
-- **Fab and Megascans assets are never committed while this repository is public** (A1, D3); `/Content/ThirdParty/Fab/` is git-ignored and `Tools/asset_manifest.json` plus `docs/ASSETS.md` describe local-only assets. Nothing is purchased.
+- **Fab and Megascans assets are never committed while this repository is public** (A1, D3); `/Content/ThirdParty/Fab/` is git-ignored. Nothing paid is recommended, listed for approval or acquired; a need with no free option gets a procedural version or placeholder (`docs/ASSETS_TODO.md`).
 - The game must stay fully playable with primitives and generated books and shelves. Assets never block a milestone.
-- The human adds Fab items to their library and imports them through the editor's Fab window. No agent can log in to Epic.
+- The owner may add free Fab items to their library and import them through the editor's Fab window; this is optional and needs their Epic login, which no agent uses.
 
-### 9.2 Candidate Fab library kits
+### 9.2 Free sources and free Fab candidates (all price: Free)
 
-Prices are from each listing's page on 28 Nov 2026, in US dollars before tax, and may be sale prices. The licence tier is chosen at purchase and was not readable without logging in.
-
-| Kit | Seller | Price | Notes from the listing |
+| Source | URL | License tag | Committed? |
 |---|---|---|---|
-| Modular Library and Office (`a422f326…`) | JuliaArt | $24.99 | Unreal Engine format; engine versions not shown |
-| The Scholar's Archive: Grand Library Kit (`e184061c…`) | Ultima Store | $6.99 | Unreal Engine format; Nanite; the listing declares it was generated with AI |
-| Medieval Library Model Pack Tortilla (`3bca1615…`) | Insya | $7.49 | FBX, OBJ, glTF, Blender files; not an Unreal-native pack |
-| Medieval Library Model Pack Mocha (`c390cb1b…`) | Insya | $7.49 | As above |
-| Medieval Library Model Pack Rustic (`cb73ced9…`) | Insya | $7.49 | As above |
-| Medieval Library Model Pack (Black) low-poly (`92ca1f27…`) | Insya | $7.49 | As above |
-| Library furniture props 1900s (`d9a9b6dc…`) | BREAKUNT GAMES | $19.99 | States Unreal Engine 5 to 5.8; Nanite; 60 assets |
+| Generated by us (Geometry Script, Blender Python, procedural materials, Niagara, MetaSounds) | n/a | own | yes |
+| Poly Haven | https://polyhaven.com/license | CC0 | yes |
+| Kenney | https://kenney.nl/support | CC0 | yes |
+| Freesound, CC0 filter | https://freesound.org/help/faq/ | CC0 | yes |
+| Quixel Megascans library on Fab | https://quixel.com/news/update-megascans-are-going-free-again | Fab-Standard-Free | no |
+| Cigar Room Environment, Hane Studios (candidate) | https://www.fab.com/listings/4da78da6-44b3-4adf-8883-219fe17b44d4 | Fab-Standard-Free | no |
+| Low-Poly Bookshelf, Piepsquek (candidate; glTF only) | https://www.fab.com/listings/4036b4b8-022a-468d-bb39-66632ee8ae56 | Fab-Standard-Free | no |
 
-Default without approval of a purchase: use none of them.
+The two candidates showed "Free" on their pages on 28 Nov 2026 and are not downloaded. Details and caveats: `docs/ASSETS.md`.
 
 ### 9.3 Acquisition table
 
 | Need | First source | Licence | Who acquires | Fallback | Priority |
 |---|---|---|---|---|---|
 | Book meshes (6–8 variants), spine and cover atlases, 400 series titles and blurbs, gameplay effects, audio logic, UI, room layout | Made for the project | Own work | Agents: Python and Geometry Script | None needed | 1 |
-| Fonts for UI and titles | Google Fonts: Cinzel, EB Garamond, IM Fell | SIL OFL (verified) | Cloud, scripted | Engine default font | 1 |
-| Wood, stone, plaster, leather, fabric and metal surfaces | Poly Haven through its API | CC0 (verified) | Cloud, scripted | Megascans; flat colours | 2 |
+| Fonts for UI and titles | Kenney fonts | CC0 | Cloud, scripted | Engine default font | 1 |
+| Wood, stone, plaster, leather, fabric and metal surfaces | Poly Haven through its API | CC0 (verified) | Cloud, scripted | Procedural materials; free Megascans surfaces locally | 2 |
 | Window light and sky reference | Poly Haven HDRIs | CC0 (verified) | Cloud, scripted | Engine sky | 3 |
-| Modular walls, floors, arches, stairs, railings | Megascans on Fab; otherwise built from primitives and Geometry Script | Fab Standard (verified in summary) | Human, through Fab | Greybox kit | 2 |
+| Modular walls, floors, arches, stairs, railings | Generated with Geometry Script; Poly Haven models if any fit | own or CC0 | Agents | Greybox kit | 2 |
 | Shelves and bookcases | Generated parametrically | Own work | Agents | None needed | 1 |
-| Props: tables, chairs, ladders, chests, candles, chandeliers, vases, scale, globe, banners | Poly Haven models, then free Fab listings | CC0 or Fab Standard | Cloud for Poly Haven; human for Fab | Primitive stand-ins | 3 |
+| Props: tables, chairs, ladders, chests, candles, chandeliers, vases, scale, globe, banners | Poly Haven models; otherwise procedural stand-ins; free Fab candidates locally | CC0, own, or Fab-Standard-Free (local only) | Cloud for Poly Haven and own | Primitive stand-ins | 3 |
 | UI icons and controller glyphs | Kenney | CC0 (verified) | Cloud, scripted | Text labels | 3 |
 | Sound effects and ambience | Kenney, Freesound (CC0 filter), OpenGameArt | CC0; licence checked per file | Cloud where scripting is allowed, otherwise human | MetaSounds-generated tones | 3 |
-| Music | An original ambient bed generated in MetaSounds; otherwise CC0, or CC-BY with credit | Own work or CC0 / CC-BY | Agents or human | Silence with ambience | 4 |
-| Paid library kits (9.2) | Fab | Fab Standard | Human, only if approved | Everything above | Optional |
+| Music | An original ambient bed generated in MetaSounds; otherwise CC0 | own or CC0 | Agents | Silence with ambience | 4 |
 
 M0 produces `docs/ASSETS_TODO.md`: one row per needed asset with search keywords, acceptance criteria (licence, Nanite-ready or polygon count, PBR, 5.8 compatible, style fit) and priority.
 
@@ -732,7 +729,7 @@ GitHub-hosted runners have no Unreal Engine. `.github/workflows/ci.yml` runs the
 | 2 | Spine-title legibility against texture memory | Atlases, virtual textures, mip bias tuning, the per-series alternative in 5.4 |
 | 3 | UE 5.8 and Visual Studio 2026 toolchain friction | Follow the 5.8 setup page; install MSVC 14.50 explicitly; prove the build first |
 | 4 | Unreal MCP is experimental | Everything reproducible from files; no hard dependency on MCP |
-| 5 | Fab acquisition needs the user's Epic login | Manual step; greybox fallback |
+| 5 | Free Fab items need the owner's Epic login | Optional; CC0, own and procedural assets cover everything; greybox fallback |
 | 6 | Ambiguities in Section 2.9 | Data-driven defaults, logged |
 | 7 | Steam integration | Compile-time flag; local achievements first |
 | 8 | Soft-locks from gates, keystones and connectors | Solver on every data change; negative tests |
@@ -743,7 +740,7 @@ GitHub-hosted runners have no Unreal Engine. `.github/workflows/ci.yml` runs the
 | 13 | A subagent's model is silently replaced | D5: all `inherit`; smoke test records the actual model in `docs/AGENTS.md` |
 | 14 | Cost from running the top model everywhere | Fable only for planning, reviews and escalations |
 | 15 | MegaLights and hardware ray tracing are unavailable below RTX 2000 class; Lumen Lite may still be too slow on Compat | Standard tier authored first without them (D2); M0c measures; candle rule |
-| 16 | Fab assets committed to a public repository breach the licence | D3: git-ignored path; `Tools/tests/test_asset_manifest.py` fails if a tracked file sits there |
+| 16 | Fab assets committed to a public repository breach the licence | D3: git-ignored path; `Tools/tests/test_asset_manifest.py` fails if a tracked file sits there or a manifest entry is not free |
 | 17 | Git LFS quota (10 GiB storage and bandwidth on GitHub Free); the owner's template already uses about 134 MB | Keep source art small; avoid re-saving large assets; watch usage |
 | 18 | Clean-room breach through reused names and text | Fix 10; original strings only; a test that scans String Tables for a list of the original's names |
 | 19 | Code written in the cloud piles up unbuilt | Rule 8; small pull requests; PC checks before merge |
@@ -767,10 +764,10 @@ Resolved by the owner (D1 to D8) and by agent defaults (⚠): see `docs/DECISION
 | 2 Engine version | D1: 5.8.x; the GUID association must be confirmed on the PC. |
 | 3 Compiler | ⚠ MSVC 14.50 with Visual Studio 2026 (the 5.8 page's recommended value). Confirm what is installed. |
 | 4 Target hardware | D2: Standard RTX 2060 / RX 6600; Compat decided in M0c. Still open: which GPU is in the development PC. |
-| 5 Repository visibility | D3: stays public, no non-CC0 assets committed. Open for the human: make it private if a paid kit is ever approved. |
+| 5 Repository visibility | D3: stays public; only own and CC0 assets are committed. |
 | 6 Cursor plan and budget | Open: needs the owner (`docs/HUMAN_TODO.md`). |
 | 7 Names | ⚠ Original wording for all player-facing text; original names stay internal. Repository rename: open (D-REPO). |
-| 8 Asset budget | D3: free assets only; no purchases. |
+| 8 Asset budget | D3: free assets only; nothing paid, ever. |
 | 9 Who runs PC steps | ⚠ A local Cursor session on the Windows PC, or the owner running `Tools/*.ps1`. |
 
 The human's next steps, in order, are in `docs/HUMAN_TODO.md`.
