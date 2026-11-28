@@ -1,5 +1,5 @@
 ---
-description: C++ conventions for the Shelfwright and ShelfwrightEditor modules
+description: "C++ conventions for the Shelfwright and ShelfwrightEditor modules"
 globs: Source/**
 alwaysApply: false
 ---

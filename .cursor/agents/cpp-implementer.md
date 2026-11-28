@@ -1,6 +1,6 @@
 ---
 name: cpp-implementer
-description: Implements C++ gameplay code, automation tests and Python tools from a precise task brief. Never touches binary assets and never calls Unreal MCP.
+description: "Implements C++ gameplay code, automation tests and Python tools from a precise task brief. Never touches binary assets and never calls Unreal MCP."
 model: inherit
 readonly: false
 ---

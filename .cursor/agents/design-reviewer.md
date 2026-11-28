@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: Reviews plans and diffs against docs/PLAN.md and the spec at the end of a milestone or before a risky design. Read-only. Use proactively before merging a milestone.
+description: "Reviews plans and diffs against docs/PLAN.md and the spec at the end of a milestone or before a risky design. Read-only. Use proactively before merging a milestone."
 model: inherit
 readonly: true
 ---

@@ -1,5 +1,5 @@
 ---
-description: Python tools, data generator, validator and solver
+description: "Python tools, data generator, validator and solver"
 globs: Tools/**,Data/**
 alwaysApply: false
 ---

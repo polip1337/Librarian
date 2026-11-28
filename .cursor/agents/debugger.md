@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Finds root causes for failures that survived two attempts: crashes, build errors, performance and toolchain problems. Makes minimal fixes.
+description: "Finds root causes for failures that survived two attempts: crashes, build errors, performance and toolchain problems. Makes minimal fixes."
 model: inherit
 readonly: false
 ---

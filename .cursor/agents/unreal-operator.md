@@ -1,6 +1,6 @@
 ---
 name: unreal-operator
-description: The only agent that drives the Unreal Editor through Unreal MCP: greybox from layout_graph.json, materials, imports, PIE runs, screenshots. Never edits C++. PC only.
+description: "The only agent that drives the Unreal Editor through Unreal MCP: greybox from layout_graph.json, materials, imports, PIE runs, screenshots. Never edits C++. PC only."
 model: inherit
 readonly: false
 ---

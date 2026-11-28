@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Independently re-runs build, tests, solver and a PIE check after a task is claimed done. Reports pass or fail with evidence; never fixes anything.
+description: "Independently re-runs build, tests, solver and a PIE check after a task is claimed done. Reports pass or fail with evidence; never fixes anything."
 model: inherit
 readonly: false
 ---

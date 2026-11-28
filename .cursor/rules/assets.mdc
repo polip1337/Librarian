@@ -1,5 +1,5 @@
 ---
-description: Asset licensing and acquisition rules
+description: "Asset licensing and acquisition rules"
 globs: Content/**,docs/ASSETS*.md,Tools/asset_manifest.json
 alwaysApply: false
 ---
