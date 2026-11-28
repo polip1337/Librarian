@@ -17,14 +17,14 @@ function Get-EngineRoot {
         # Source or custom build registered by GUID.
         $builds = 'HKCU:\Software\Epic Games\Unreal Engine\Builds'
         if (Test-Path $builds) {
-            $p = (Get-ItemProperty $builds).$assoc
-            if ($p) { return (Resolve-Path $p).Path }
+            $prop = (Get-ItemProperty $builds).PSObject.Properties[$assoc]
+            if ($prop) { return (Resolve-Path $prop.Value).Path }
         }
     } else {
         $key = "HKLM:\SOFTWARE\EpicGames\Unreal Engine\$assoc"
         if (Test-Path $key) {
-            $p = (Get-ItemProperty $key).InstalledDirectory
-            if ($p) { return (Resolve-Path $p).Path }
+            $prop = (Get-ItemProperty $key).PSObject.Properties['InstalledDirectory']
+            if ($prop) { return (Resolve-Path $prop.Value).Path }
         }
     }
     throw "Cannot locate Unreal Engine for EngineAssociation '$assoc'. Pass -EngineRoot or set UE_ROOT."

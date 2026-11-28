@@ -16,14 +16,14 @@ if (-not $ArchiveDir) { $ArchiveDir = Join-Path $script:RepoRoot 'Saved\Packaged
 
 $uat = Join-Path $root 'Engine\Build\BatchFiles\RunUAT.bat'
 $log = New-LogPath 'package'
-$args = @(
+$uatArgs = @(
     'BuildCookRun', "-project=$script:ProjectFile", '-noP4', '-platform=Win64',
     "-clientconfig=$Configuration", '-build', '-cook', '-stage', '-pak', '-archive',
     "-archivedirectory=$ArchiveDir", '-utf8output'
 )
-if ($Map) { $args += "-map=$Map" }
+if ($Map) { $uatArgs += "-map=$Map" }
 
-& $uat @args 2>&1 | Tee-Object -FilePath $log
+& $uat @uatArgs 2>&1 | Tee-Object -FilePath $log
 $code = $LASTEXITCODE
 Write-Host "Package log: $log (exit code $code); output in $ArchiveDir"
 exit $code

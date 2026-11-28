@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "policy": "Repository is public. Only redistribution 'ok' assets may have committed=true. Fab, Megascans and Quixel content is local only and git-ignored.",
+  "restoreNote": "Assets with committed=false are restored by the human: add them to the Epic library through the Fab window and import them into Content/ThirdParty/Fab/. CC0 sources (Poly Haven, Kenney) can be fetched by a script once Tools/fetch_assets.py exists (planned, M4b). Nothing here needs a purchase.",
+  "assets": [
+    {
+      "id": "epic-first-person-template",
+      "name": "Unreal Engine First Person template content (Characters/Mannequins, FirstPerson, Input, LevelPrototyping)",
+      "source": "Epic Games, engine-bundled project template content, committed by the repository owner in commit 3eaa997",
+      "url": "UNVERIFIED",
+      "author": "Epic Games",
+      "licence": "Unreal Engine EULA; terms for redistributing template content in a public repository UNVERIFIED",
+      "redistribution": "unverified",
+      "localPaths": [
+        "Content/Characters/Mannequins",
+        "Content/FirstPerson",
+        "Content/Input",
+        "Content/LevelPrototyping"
+      ],
+      "committed": true,
+      "modifications": "none by agents",
+      "notes": "User content: never deleted by agents. Plan: replace with original Shelfwright assets during M2 and remove from the project only when the owner agrees (docs/HUMAN_TODO.md)."
+    }
+  ]
+}

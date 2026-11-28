@@ -16,7 +16,7 @@ Build/
 
 # --- Shelfwright additions ---
 # Third-party content that must not be redistributed from a public repository (Fab Standard License).
-# Only docs/ASSETS.md and Tools/asset_manifest.json describe it; Tools/fetch_assets.py restores CC0 sources.
+# Only docs/ASSETS.md and Tools/asset_manifest.json describe it.
 /Content/ThirdParty/Fab/
 /Content/ThirdParty/Megascans/
 /Content/ThirdParty/Quixel/
