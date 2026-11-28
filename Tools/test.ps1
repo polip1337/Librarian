@@ -1,4 +1,4 @@
-# UNVERIFIED: written on Linux, never executed. Runs Python tests, then Unreal automation tests headless.
+﻿# Verified on Windows, UE 5.8.4 (29 Nov 2026). Runs Python tests, then Unreal automation tests headless.
 param(
     [string]$EngineRoot,
     [string]$Filter = 'Shelfwright',

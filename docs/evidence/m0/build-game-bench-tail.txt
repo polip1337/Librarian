@@ -1,0 +1,40 @@
+﻿ * C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231
+    (Family=14.51.36231, FamilyRank=2, Version=14.51.36256, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64)
+Unavailable x64 toolchains (1):
+ * C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519
+    (Family=14.39.33519, FamilyRank=2, Version=14.39.33523, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64, Error="UnrealBuildTool has banned the MSVC 14.39.0-14.39.99999 toolchains due to compiler issues. Please install a different toolchain such as 14.50.35717 by opening the generated solution and installing recommended components or from the Visual Studio installer.")
+Visual Studio compiler version 14.51.36256 is newer than latest preferred version 14.50.35717. Please use caution as this compiler has not been heavily tested
+Building Librarian...
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.51.36256 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+Warning: Visual Studio compiler 14.51.36256 is not a preferred version
+[Adaptive Build] Excluded from Shelfwright unity file: ShelfwrightBench.cpp, ShelfwrightBenchStatsTest.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 3 action(s)
+  CPU 8 physical cores, 16 logical cores
+  Memory 31.95 GB physical, 37.62 GB/49.4 GB committed
+  UBA Storage capacity 40 GB
+[1/3] Compile [x64] ShelfwrightBench.cpp
+[2/3] Link [x64] Librarian.exe
+   Trwa tworzenie biblioteki C:\Users\<user>\Documents\Unreal Projects\Librarian\Binaries\Win64\Librarian.lib i obiektu C:\Users\<user>\Documents\Unreal Projects\Librarian\Binaries\Win64\Librarian.exp
+[3/3] WriteMetadata Librarian.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 13.81 seconds
+Output binary: C:\Users\<user>\Documents\Unreal Projects\Librarian\Binaries\Win64\Librarian.exe
+
+Result: Succeeded
+Total execution time: 14.90 seconds
+Trace written to file C:\Users\<user>\AppData\Local\UnrealBuildTool\Trace.uba with size 6.1kb
+Using bundled DotNet SDK version: 10.0 win-x64
+Using 'git status' to determine working set for adaptive non-unity build (C:\Users\<user>\Documents\Unreal Projects\Librarian).
+Available x64 toolchains (1):
+ * C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231
+Unavailable x64 toolchains (1):
+ * C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.39.33519
+    (Family=14.39.33519, FamilyRank=2, Version=14.39.33523, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64, Error="UnrealBuildTool has banned the MSVC 14.39.0-14.39.99999 toolchains due to compiler issues. Please install a different toolchain such as 14.50.35717 by opening the generated solution and installing recommended components or from the Visual Studio installer.")
+===== Toolchain Information =====
+Using ISPC compiler (C:\Program Files\Epic Games\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+Using Visual Studio 14.51.36256 toolchain (C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+Build log: C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\Logs\build-20261129-003648.log (exit code 0)

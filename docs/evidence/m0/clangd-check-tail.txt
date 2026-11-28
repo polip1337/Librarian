@@ -1,0 +1,3 @@
+﻿Engine version: 5.8.4 branch=++UE5+Release-5.8
+ GenerateClangDatabase     : Generate a clang compile_commands file for a target
+If nothing was printed above, GenerateClangDatabase is unavailable; record that in docs/ENGINE_NOTES.md.

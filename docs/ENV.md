@@ -48,3 +48,19 @@ Visual Studio 2026 for general development (2022 only for Nintendo and old AGDE)
 ## Re-check, 28 Nov 2026 late
 
 A later session was told it ran on the owner's Windows PC. It did not: `uname -a` printed `Linux cursor 6.12.113+ ... x86_64 GNU/Linux`, `/mnt/c` does not exist, and `find / -maxdepth 4 -name UnrealEditor* -o -name Build.version` found nothing. Engine version, build, tests, clangd database, Unreal MCP and packaging therefore remain UNVERIFIED.
+
+## Development PC (measured 29 Nov 2026)
+
+| Item | Value | Source |
+|---|---|---|
+| OS | Windows 10 (10.0.19045) | session info |
+| CPU, RAM | AMD Ryzen 7 3700X (8 cores), 32 GB | `Get-CimInstance Win32_Processor`, `Win32_ComputerSystem` |
+| GPU | NVIDIA GeForce RTX 5060 Ti, 16,311 MiB, driver 596.36 | `nvidia-smi` |
+| Engine | 5.8.4, promoted build, `C:/Program Files/Epic Games/UE_5.8` | `docs/evidence/m0/Build.version.txt` |
+| Toolchain | Visual Studio 2026 Community, MSVC **14.51.36256** (UBT: "not a preferred version"; 14.50 preferred, 14.39 rejected), Windows SDK 10.0.22621 | `docs/evidence/m0/build-editor-tail.txt` |
+| LLVM / clangd | 20.1.8, installed with winget during M0 (free, no login) | `docs/evidence/m0/clangd-*.txt` |
+| Python in editor | 3.11.8 | editor log |
+
+**Consequence for the GPU tiers (D2).** The 5060 Ti is well above the Standard target (RTX 2060 / RX 6600). M0b and M0c numbers here are upper bounds on speed; see `docs/spikes/M0_RESULTS.md`. A GTX 1080 class card is not available, so Compat is undecided.
+
+**Superseded.** The sections above titled "Consequence", "Windows toolchain requirements" and "Re-check, 28 Nov 2026 late" describe the cloud VM; the PC record in this section and `docs/ENGINE_NOTES.md` replace them. The repository facts above are unchanged, except that the engine version is now known (5.8.4).

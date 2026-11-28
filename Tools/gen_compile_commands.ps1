@@ -1,4 +1,4 @@
-# UNVERIFIED: written on Linux, never executed. Generates compile_commands.json for clangd (decision D4).
+﻿# Verified on Windows, UE 5.8.4 (29 Nov 2026). Generates compile_commands.json for clangd (decision D4).
 # The -mode=GenerateClangDatabase option is not confirmed for 5.8 in the pages read; run with -Check first.
 param(
     [string]$EngineRoot,

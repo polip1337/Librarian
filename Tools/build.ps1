@@ -1,4 +1,4 @@
-# UNVERIFIED: written on Linux, never executed. Builds the editor target (default) with UnrealBuildTool.
+﻿# Verified on Windows, UE 5.8.4 (29 Nov 2026). Builds the editor target (default) with UnrealBuildTool.
 param(
     [string]$EngineRoot,
     [string]$Target = 'LibrarianEditor',

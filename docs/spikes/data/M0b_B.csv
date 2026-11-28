@@ -1,0 +1,11 @@
+# mode=M0b variant=B
+# adapter=NVIDIA GeForce RTX 5060 Ti
+# build_config=Development
+# resolution=1920x1080
+scene,phase,frames,avg_ms,p50_ms,p99_ms,max_ms,gpu_avg_ms,gpu_max_ms,awake_avg,awake_max,extra
+B,walk,2170,6.452,6.334,8.917,30.474,4.636,6.233,8.632,40.000,swaps=775;books_total=3072
+B,throw20,680,5.886,5.803,8.547,12.356,4.264,8.293,4.507,147.000,swaps=921;books_total=3072
+B,stack_pull_bottom,512,5.867,5.815,7.214,9.460,4.254,5.607,1.195,9.000,swaps=921;books_total=3072
+B,wake_all_nudge,853,5.863,5.826,7.334,8.496,4.254,5.735,4.577,153.000,swaps=921;books_total=3072
+# build_seconds=0.059
+# vram_baseline_mb=6367 vram_peak_mb=8101 vram_delta_mb=1734 gpu_util_peak_pct=84 sm_clock_mhz_min=2760 sm_clock_mhz_max=2767 power_peak_w=130 temp_peak_c=69

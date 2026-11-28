@@ -1,4 +1,4 @@
-# UNVERIFIED: written on Linux, never executed. Dot-source from the other scripts.
+﻿# Verified on Windows, UE 5.8.4 (29 Nov 2026). Dot-source from the other scripts.
 # Resolves the Unreal Engine root and the project paths.
 Set-StrictMode -Version Latest
 

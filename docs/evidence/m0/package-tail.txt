@@ -1,0 +1,40 @@
+﻿LogIoStore: Display: --------------------------------------------------------------------
+LogIoStore: Display:    Librarian-Windows              16             575               0
+LogIoStore: Display: --------------------------------------------------------------------
+LogIoStore: Display:                Total              16             575               0
+LogIoStore: Display:
+LogIoStore: Display:
+LogIoStore: Display: Input:       575 Packages
+LogIoStore: Display: Input:         0   B UExp
+LogIoStore: Display: Input:    165.28 MiB UAsset
+LogIoStore: Display: Input:     26.38 MiB UBulk
+LogIoStore: Display: Input:     75.78 MiB for 1005 Global shaders
+LogIoStore: Display: Input:      1.43 MiB for 172 Shared shaders
+LogIoStore: Display: Input:         0   B for 0 Unique shaders
+LogIoStore: Display: Input:     10.85 MiB for 212 Inline shaders
+LogIoStore: Display:
+LogIoStore: Display: Output:      693 Imported package entries
+LogIoStore: Display: Output:      346 Packages without imports
+LogIoStore: Display: Output:        0 Public runtime script objects
+LogIoStore: Display: Output:     3.18 MiB InitialLoadData
+LogIoStore: Display:
+LogIoStore: Display: Success
+LogPakFile: Display: UnrealPak executed in 2.277267 seconds
+Took 2,62s to run UnrealPak.exe, ExitCode=0
+DumpManifest: C:\Users\<user>\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_UFSFiles.txt, NumItems: 2465
+DumpManifest: C:\Users\<user>\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFiles.txt, NumItems: 34
+DumpManifest: C:\Users\<user>\AppData\Roaming\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.8\FinalCopyWin64_NonUFSFilesDebug.txt, NumItems: 6
+Copying NonUFSFiles to staging directory: C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\StagedBuilds\Windows
+Copying DebugFiles to staging directory: C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\StagedBuilds\Windows
+Stage command time: 5.39 s
+********** STAGE COMMAND COMPLETED **********
+********** ARCHIVE COMMAND STARTED **********
+Archiving to C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\Packaged
+Archive command time: 0.88 s
+********** ARCHIVE COMMAND COMPLETED **********
+BuildCookRun time: 49.83 s
+BUILD SUCCESSFUL
+AutomationTool executed for 0h 0m 50s
+AutomationTool exiting with ExitCode=0 (Success)
+Package log: C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\Logs\package-20261129-002844.log (exit code 0); output in C:\Users\<user>\Documents\Unreal Projects\Librarian\Saved\Packaged
+exit 0

@@ -1,0 +1,11 @@
+﻿Engine version: 5.8.4 branch=++UE5+Release-5.8
+Creating target...
+Visual Studio toolchain version 14.51.36256 is newer than latest preferred version 14.50.35717. Please use caution as this toolchain has not been heavily tested
+Filtering compile actions...
+Writing database...
+ClangDatabase written to C:\Users\<user>\Documents\Unreal Projects\Librarian\compile_commands.json
+
+Result: Succeeded
+Total execution time: 2.15 seconds
+Trace written to file C:\Users\<user>\AppData\Local\UnrealBuildTool\Trace.uba with size 941b
+Wrote C:\Users\<user>\Documents\Unreal Projects\Librarian\compile_commands.json (2936 bytes). Reload the clangd language server in Cursor.
