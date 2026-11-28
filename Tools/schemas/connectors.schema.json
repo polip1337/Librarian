@@ -1,0 +1,136 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Connectors",
+ "$defs": {
+  "cond": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "RowsCompletedTotal",
+      "AbilityOwned",
+      "BookcaseComplete",
+      "KeystoneBookcasesCompleted",
+      "And",
+      "Or",
+      "Not"
+     ]
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "ability": {
+     "type": "string",
+     "minLength": 1
+    },
+    "bookcase": {
+     "type": "string",
+     "minLength": 1
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cond"
+     },
+     "minItems": 1
+    },
+    "arg": {
+     "$ref": "#/$defs/cond"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "name": {
+    "type": "string",
+    "minLength": 1
+   },
+   "kind": {
+    "enum": [
+     "arch",
+     "door",
+     "stairs",
+     "spiral",
+     "ladder",
+     "ledge",
+     "lift",
+     "chute",
+     "bridge",
+     "waystone",
+     "secret_door"
+    ]
+   },
+   "from": {
+    "type": "string",
+    "minLength": 1
+   },
+   "to": {
+    "type": "string",
+    "minLength": 1
+   },
+   "one_way": {
+    "type": "boolean"
+   },
+   "books_only": {
+    "type": "boolean"
+   },
+   "internal": {
+    "type": "boolean"
+   },
+   "shortcut": {
+    "type": "boolean"
+   },
+   "fast_travel": {
+    "type": "boolean"
+   },
+   "carry_limited": {
+    "type": "boolean"
+   },
+   "requires": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "opens_when": {
+    "oneOf": [
+     {
+      "type": "null"
+     },
+     {
+      "$ref": "#/$defs/cond"
+     }
+    ]
+   }
+  },
+  "required": [
+   "id",
+   "name",
+   "kind",
+   "from",
+   "to",
+   "one_way",
+   "books_only",
+   "internal",
+   "shortcut",
+   "fast_travel",
+   "carry_limited",
+   "requires",
+   "opens_when"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 1
+}

@@ -1,0 +1,6 @@
+[
+{"id":"key_high_jump","grants":"high_jump","classic_only":true},
+{"id":"key_sprint","grants":"sprint","classic_only":true},
+{"id":"key_carry_plus_3","grants":"carry_plus_3","classic_only":true},
+{"id":"key_carry_plus_2","grants":"carry_plus_2","classic_only":true}
+]

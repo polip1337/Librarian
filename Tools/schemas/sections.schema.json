@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Sections",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "pattern": "^[12][A-Q]$"
+   },
+   "name": {
+    "type": "string",
+    "minLength": 1
+   },
+   "group": {
+    "enum": [
+     "magic",
+     "society"
+    ]
+   },
+   "zone": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "rows": {
+    "type": "integer",
+    "minimum": 3
+   },
+   "cover_palette": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1
+    },
+    "minItems": 1
+   },
+   "classic_floor": {
+    "enum": [
+     1,
+     2
+    ]
+   }
+  },
+  "required": [
+   "id",
+   "name",
+   "group",
+   "zone",
+   "rows",
+   "cover_palette",
+   "classic_floor"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 31,
+ "maxItems": 31
+}

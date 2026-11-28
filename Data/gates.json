@@ -1,0 +1,12 @@
+[
+{"zone":"Z1","condition":null},
+{"zone":"Z2","condition":{"type":"RowsCompletedTotal","n":55}},
+{"zone":"Z3","condition":{"type":"RowsCompletedTotal","n":20}},
+{"zone":"Z4","condition":{"type":"And","args":[{"type":"BookcaseComplete","bookcase":"Z1-1L-B01"},{"type":"RowsCompletedTotal","n":120}]}},
+{"zone":"Z5","condition":{"type":"And","args":[{"type":"AbilityOwned","ability":"high_jump"},{"type":"RowsCompletedTotal","n":135}]}},
+{"zone":"Z6","condition":{"type":"RowsCompletedTotal","n":110}},
+{"zone":"Z7","condition":{"type":"RowsCompletedTotal","n":130}},
+{"zone":"Z8","condition":{"type":"RowsCompletedTotal","n":150}},
+{"zone":"Z9","condition":{"type":"And","args":[{"type":"AbilityOwned","ability":"sprint"},{"type":"RowsCompletedTotal","n":100}]}},
+{"zone":"Z10","condition":{"type":"And","args":[{"type":"RowsCompletedTotal","n":250},{"type":"KeystoneBookcasesCompleted","n":10}]}}
+]

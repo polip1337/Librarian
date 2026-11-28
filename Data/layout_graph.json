@@ -1,0 +1,1410 @@
+{
+ "version": 1,
+ "note": "Topology only. Coordinates are decided by the M4a layout tool, never by hand.",
+ "zones": [
+  {
+   "id": "Z1",
+   "levels": [
+    0
+   ],
+   "bookcases": [
+    "Z1-1A-B01",
+    "Z1-1A-B02",
+    "Z1-1A-B03",
+    "Z1-1K-B01",
+    "Z1-1K-B02",
+    "Z1-1K-B03",
+    "Z1-1L-B01",
+    "Z1-1L-B02"
+   ]
+  },
+  {
+   "id": "Z2",
+   "levels": [
+    0,
+    1
+   ],
+   "bookcases": [
+    "Z2-1M-B01",
+    "Z2-1M-B02",
+    "Z2-1M-B03",
+    "Z2-1N-B01",
+    "Z2-1N-B02",
+    "Z2-1N-B03",
+    "Z2-1G-B01",
+    "Z2-1G-B02"
+   ]
+  },
+  {
+   "id": "Z3",
+   "levels": [
+    0,
+    1
+   ],
+   "bookcases": [
+    "Z3-1I-B01",
+    "Z3-1I-B02",
+    "Z3-1I-B03",
+    "Z3-1H-B01",
+    "Z3-1H-B02",
+    "Z3-1H-B03",
+    "Z3-1F-B01",
+    "Z3-1F-B02"
+   ]
+  },
+  {
+   "id": "Z4",
+   "levels": [
+    -1
+   ],
+   "bookcases": [
+    "Z4-1C-B01",
+    "Z4-1C-B02",
+    "Z4-1C-B03",
+    "Z4-1E-B01",
+    "Z4-1E-B02",
+    "Z4-1E-B03"
+   ]
+  },
+  {
+   "id": "Z5",
+   "levels": [
+    1,
+    2,
+    3
+   ],
+   "bookcases": [
+    "Z5-1B-B01",
+    "Z5-1B-B02",
+    "Z5-1D-B01",
+    "Z5-1D-B02",
+    "Z5-1D-B03",
+    "Z5-1J-B01",
+    "Z5-1J-B02"
+   ]
+  },
+  {
+   "id": "Z6",
+   "levels": [
+    1
+   ],
+   "bookcases": [
+    "Z6-2C-B01",
+    "Z6-2C-B02",
+    "Z6-2C-B03",
+    "Z6-2D-B01",
+    "Z6-2D-B02",
+    "Z6-2D-B03",
+    "Z6-2E-B01",
+    "Z6-2E-B02",
+    "Z6-2E-B03"
+   ]
+  },
+  {
+   "id": "Z7",
+   "levels": [
+    2
+   ],
+   "bookcases": [
+    "Z7-2F-B01",
+    "Z7-2F-B02",
+    "Z7-2F-B03",
+    "Z7-2G-B01",
+    "Z7-2G-B02",
+    "Z7-2G-B03",
+    "Z7-2H-B01",
+    "Z7-2H-B02",
+    "Z7-2K-B01",
+    "Z7-2K-B02"
+   ]
+  },
+  {
+   "id": "Z8",
+   "levels": [
+    2
+   ],
+   "bookcases": [
+    "Z8-2I-B01",
+    "Z8-2I-B02",
+    "Z8-2I-B03",
+    "Z8-2J-B01",
+    "Z8-2J-B02",
+    "Z8-2J-B03",
+    "Z8-2L-B01",
+    "Z8-2L-B02",
+    "Z8-2M-B01",
+    "Z8-2M-B02"
+   ]
+  },
+  {
+   "id": "Z9",
+   "levels": [
+    0
+   ],
+   "bookcases": [
+    "Z9-2A-B01",
+    "Z9-2A-B02",
+    "Z9-2A-B03",
+    "Z9-2B-B01",
+    "Z9-2B-B02"
+   ]
+  },
+  {
+   "id": "Z10",
+   "levels": [
+    2,
+    3
+   ],
+   "bookcases": [
+    "Z10-2N-B01",
+    "Z10-2N-B02",
+    "Z10-2N-B03",
+    "Z10-2N-B04",
+    "Z10-2O-B01",
+    "Z10-2O-B02",
+    "Z10-2O-B03",
+    "Z10-2O-B04",
+    "Z10-2P-B01",
+    "Z10-2P-B02",
+    "Z10-2P-B03",
+    "Z10-2Q-B01",
+    "Z10-2Q-B02",
+    "Z10-2Q-B03"
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "id": "C01",
+   "from": "Z1",
+   "to": "Z2",
+   "kind": "arch"
+  },
+  {
+   "id": "C02",
+   "from": "Z2",
+   "to": "Z1",
+   "kind": "door"
+  },
+  {
+   "id": "C03",
+   "from": "Z1",
+   "to": "Z3",
+   "kind": "arch"
+  },
+  {
+   "id": "C04",
+   "from": "Z1",
+   "to": "Z4",
+   "kind": "stairs"
+  },
+  {
+   "id": "C05",
+   "from": "Z1",
+   "to": "Z4",
+   "kind": "lift"
+  },
+  {
+   "id": "C06",
+   "from": "Z4",
+   "to": "Z3",
+   "kind": "secret_door"
+  },
+  {
+   "id": "C07",
+   "from": "Z1",
+   "to": "Z6",
+   "kind": "stairs"
+  },
+  {
+   "id": "C08",
+   "from": "Z2",
+   "to": "Z6",
+   "kind": "ladder"
+  },
+  {
+   "id": "C09",
+   "from": "Z3",
+   "to": "Z6",
+   "kind": "door"
+  },
+  {
+   "id": "C10",
+   "from": "Z6",
+   "to": "Z5",
+   "kind": "door"
+  },
+  {
+   "id": "C11",
+   "from": "Z2",
+   "to": "Z5",
+   "kind": "ledge"
+  },
+  {
+   "id": "C12",
+   "from": "Z5",
+   "to": "Z5",
+   "kind": "spiral"
+  },
+  {
+   "id": "C13",
+   "from": "Z6",
+   "to": "Z7",
+   "kind": "stairs"
+  },
+  {
+   "id": "C14",
+   "from": "Z6",
+   "to": "Z8",
+   "kind": "stairs"
+  },
+  {
+   "id": "C15",
+   "from": "Z7",
+   "to": "Z8",
+   "kind": "bridge"
+  },
+  {
+   "id": "C16",
+   "from": "Z1",
+   "to": "Z9",
+   "kind": "door"
+  },
+  {
+   "id": "C17",
+   "from": "Z2",
+   "to": "Z9",
+   "kind": "door"
+  },
+  {
+   "id": "C18",
+   "from": "Z9",
+   "to": "Z3",
+   "kind": "door"
+  },
+  {
+   "id": "C19",
+   "from": "Z8",
+   "to": "Z10",
+   "kind": "door"
+  },
+  {
+   "id": "C20",
+   "from": "Z5",
+   "to": "Z10",
+   "kind": "bridge"
+  },
+  {
+   "id": "C21",
+   "from": "Z10",
+   "to": "Z6",
+   "kind": "stairs"
+  },
+  {
+   "id": "C22",
+   "from": "Z5",
+   "to": "Z1",
+   "kind": "chute"
+  },
+  {
+   "id": "C23",
+   "from": "Z7",
+   "to": "Z1",
+   "kind": "chute"
+  },
+  {
+   "id": "C24",
+   "from": "Z10",
+   "to": "Z1",
+   "kind": "chute"
+  },
+  {
+   "id": "C25",
+   "from": "*",
+   "to": "*",
+   "kind": "waystone"
+  }
+ ],
+ "bookcases": [
+  {
+   "id": "Z1-1A-B01",
+   "zone": "Z1",
+   "section": "1A",
+   "order": 1,
+   "rows": [
+    "Z1-1A-B01-R1",
+    "Z1-1A-B01-R2",
+    "Z1-1A-B01-R3",
+    "Z1-1A-B01-R4",
+    "Z1-1A-B01-R5"
+   ]
+  },
+  {
+   "id": "Z1-1A-B02",
+   "zone": "Z1",
+   "section": "1A",
+   "order": 2,
+   "rows": [
+    "Z1-1A-B02-R1",
+    "Z1-1A-B02-R2",
+    "Z1-1A-B02-R3",
+    "Z1-1A-B02-R4"
+   ]
+  },
+  {
+   "id": "Z1-1A-B03",
+   "zone": "Z1",
+   "section": "1A",
+   "order": 3,
+   "rows": [
+    "Z1-1A-B03-R1",
+    "Z1-1A-B03-R2",
+    "Z1-1A-B03-R3"
+   ]
+  },
+  {
+   "id": "Z1-1K-B01",
+   "zone": "Z1",
+   "section": "1K",
+   "order": 1,
+   "rows": [
+    "Z1-1K-B01-R1",
+    "Z1-1K-B01-R2",
+    "Z1-1K-B01-R3",
+    "Z1-1K-B01-R4"
+   ]
+  },
+  {
+   "id": "Z1-1K-B02",
+   "zone": "Z1",
+   "section": "1K",
+   "order": 2,
+   "rows": [
+    "Z1-1K-B02-R1",
+    "Z1-1K-B02-R2",
+    "Z1-1K-B02-R3",
+    "Z1-1K-B02-R4"
+   ]
+  },
+  {
+   "id": "Z1-1K-B03",
+   "zone": "Z1",
+   "section": "1K",
+   "order": 3,
+   "rows": [
+    "Z1-1K-B03-R1",
+    "Z1-1K-B03-R2",
+    "Z1-1K-B03-R3",
+    "Z1-1K-B03-R4"
+   ]
+  },
+  {
+   "id": "Z1-1L-B01",
+   "zone": "Z1",
+   "section": "1L",
+   "order": 1,
+   "rows": [
+    "Z1-1L-B01-R1",
+    "Z1-1L-B01-R2",
+    "Z1-1L-B01-R3",
+    "Z1-1L-B01-R4",
+    "Z1-1L-B01-R5",
+    "Z1-1L-B01-R6"
+   ]
+  },
+  {
+   "id": "Z1-1L-B02",
+   "zone": "Z1",
+   "section": "1L",
+   "order": 2,
+   "rows": [
+    "Z1-1L-B02-R1",
+    "Z1-1L-B02-R2",
+    "Z1-1L-B02-R3",
+    "Z1-1L-B02-R4",
+    "Z1-1L-B02-R5",
+    "Z1-1L-B02-R6"
+   ]
+  },
+  {
+   "id": "Z2-1M-B01",
+   "zone": "Z2",
+   "section": "1M",
+   "order": 1,
+   "rows": [
+    "Z2-1M-B01-R1",
+    "Z2-1M-B01-R2",
+    "Z2-1M-B01-R3",
+    "Z2-1M-B01-R4"
+   ]
+  },
+  {
+   "id": "Z2-1M-B02",
+   "zone": "Z2",
+   "section": "1M",
+   "order": 2,
+   "rows": [
+    "Z2-1M-B02-R1",
+    "Z2-1M-B02-R2",
+    "Z2-1M-B02-R3",
+    "Z2-1M-B02-R4",
+    "Z2-1M-B02-R5"
+   ]
+  },
+  {
+   "id": "Z2-1M-B03",
+   "zone": "Z2",
+   "section": "1M",
+   "order": 3,
+   "rows": [
+    "Z2-1M-B03-R1",
+    "Z2-1M-B03-R2",
+    "Z2-1M-B03-R3",
+    "Z2-1M-B03-R4",
+    "Z2-1M-B03-R5"
+   ]
+  },
+  {
+   "id": "Z2-1N-B01",
+   "zone": "Z2",
+   "section": "1N",
+   "order": 1,
+   "rows": [
+    "Z2-1N-B01-R1",
+    "Z2-1N-B01-R2",
+    "Z2-1N-B01-R3",
+    "Z2-1N-B01-R4"
+   ]
+  },
+  {
+   "id": "Z2-1N-B02",
+   "zone": "Z2",
+   "section": "1N",
+   "order": 2,
+   "rows": [
+    "Z2-1N-B02-R1",
+    "Z2-1N-B02-R2",
+    "Z2-1N-B02-R3",
+    "Z2-1N-B02-R4",
+    "Z2-1N-B02-R5"
+   ]
+  },
+  {
+   "id": "Z2-1N-B03",
+   "zone": "Z2",
+   "section": "1N",
+   "order": 3,
+   "rows": [
+    "Z2-1N-B03-R1",
+    "Z2-1N-B03-R2",
+    "Z2-1N-B03-R3",
+    "Z2-1N-B03-R4",
+    "Z2-1N-B03-R5"
+   ]
+  },
+  {
+   "id": "Z2-1G-B01",
+   "zone": "Z2",
+   "section": "1G",
+   "order": 1,
+   "rows": [
+    "Z2-1G-B01-R1",
+    "Z2-1G-B01-R2",
+    "Z2-1G-B01-R3",
+    "Z2-1G-B01-R4",
+    "Z2-1G-B01-R5",
+    "Z2-1G-B01-R6"
+   ]
+  },
+  {
+   "id": "Z2-1G-B02",
+   "zone": "Z2",
+   "section": "1G",
+   "order": 2,
+   "rows": [
+    "Z2-1G-B02-R1",
+    "Z2-1G-B02-R2",
+    "Z2-1G-B02-R3",
+    "Z2-1G-B02-R4",
+    "Z2-1G-B02-R5",
+    "Z2-1G-B02-R6"
+   ]
+  },
+  {
+   "id": "Z3-1I-B01",
+   "zone": "Z3",
+   "section": "1I",
+   "order": 1,
+   "rows": [
+    "Z3-1I-B01-R1",
+    "Z3-1I-B01-R2",
+    "Z3-1I-B01-R3",
+    "Z3-1I-B01-R4"
+   ]
+  },
+  {
+   "id": "Z3-1I-B02",
+   "zone": "Z3",
+   "section": "1I",
+   "order": 2,
+   "rows": [
+    "Z3-1I-B02-R1",
+    "Z3-1I-B02-R2",
+    "Z3-1I-B02-R3",
+    "Z3-1I-B02-R4"
+   ]
+  },
+  {
+   "id": "Z3-1I-B03",
+   "zone": "Z3",
+   "section": "1I",
+   "order": 3,
+   "rows": [
+    "Z3-1I-B03-R1",
+    "Z3-1I-B03-R2",
+    "Z3-1I-B03-R3",
+    "Z3-1I-B03-R4"
+   ]
+  },
+  {
+   "id": "Z3-1H-B01",
+   "zone": "Z3",
+   "section": "1H",
+   "order": 1,
+   "rows": [
+    "Z3-1H-B01-R1",
+    "Z3-1H-B01-R2",
+    "Z3-1H-B01-R3",
+    "Z3-1H-B01-R4"
+   ]
+  },
+  {
+   "id": "Z3-1H-B02",
+   "zone": "Z3",
+   "section": "1H",
+   "order": 2,
+   "rows": [
+    "Z3-1H-B02-R1",
+    "Z3-1H-B02-R2",
+    "Z3-1H-B02-R3",
+    "Z3-1H-B02-R4"
+   ]
+  },
+  {
+   "id": "Z3-1H-B03",
+   "zone": "Z3",
+   "section": "1H",
+   "order": 3,
+   "rows": [
+    "Z3-1H-B03-R1",
+    "Z3-1H-B03-R2",
+    "Z3-1H-B03-R3",
+    "Z3-1H-B03-R4"
+   ]
+  },
+  {
+   "id": "Z3-1F-B01",
+   "zone": "Z3",
+   "section": "1F",
+   "order": 1,
+   "rows": [
+    "Z3-1F-B01-R1",
+    "Z3-1F-B01-R2",
+    "Z3-1F-B01-R3",
+    "Z3-1F-B01-R4",
+    "Z3-1F-B01-R5",
+    "Z3-1F-B01-R6"
+   ]
+  },
+  {
+   "id": "Z3-1F-B02",
+   "zone": "Z3",
+   "section": "1F",
+   "order": 2,
+   "rows": [
+    "Z3-1F-B02-R1",
+    "Z3-1F-B02-R2",
+    "Z3-1F-B02-R3",
+    "Z3-1F-B02-R4",
+    "Z3-1F-B02-R5",
+    "Z3-1F-B02-R6"
+   ]
+  },
+  {
+   "id": "Z4-1C-B01",
+   "zone": "Z4",
+   "section": "1C",
+   "order": 1,
+   "rows": [
+    "Z4-1C-B01-R1",
+    "Z4-1C-B01-R2",
+    "Z4-1C-B01-R3",
+    "Z4-1C-B01-R4"
+   ]
+  },
+  {
+   "id": "Z4-1C-B02",
+   "zone": "Z4",
+   "section": "1C",
+   "order": 2,
+   "rows": [
+    "Z4-1C-B02-R1",
+    "Z4-1C-B02-R2",
+    "Z4-1C-B02-R3",
+    "Z4-1C-B02-R4",
+    "Z4-1C-B02-R5"
+   ]
+  },
+  {
+   "id": "Z4-1C-B03",
+   "zone": "Z4",
+   "section": "1C",
+   "order": 3,
+   "rows": [
+    "Z4-1C-B03-R1",
+    "Z4-1C-B03-R2",
+    "Z4-1C-B03-R3",
+    "Z4-1C-B03-R4",
+    "Z4-1C-B03-R5"
+   ]
+  },
+  {
+   "id": "Z4-1E-B01",
+   "zone": "Z4",
+   "section": "1E",
+   "order": 1,
+   "rows": [
+    "Z4-1E-B01-R1",
+    "Z4-1E-B01-R2",
+    "Z4-1E-B01-R3",
+    "Z4-1E-B01-R4"
+   ]
+  },
+  {
+   "id": "Z4-1E-B02",
+   "zone": "Z4",
+   "section": "1E",
+   "order": 2,
+   "rows": [
+    "Z4-1E-B02-R1",
+    "Z4-1E-B02-R2",
+    "Z4-1E-B02-R3",
+    "Z4-1E-B02-R4"
+   ]
+  },
+  {
+   "id": "Z4-1E-B03",
+   "zone": "Z4",
+   "section": "1E",
+   "order": 3,
+   "rows": [
+    "Z4-1E-B03-R1",
+    "Z4-1E-B03-R2",
+    "Z4-1E-B03-R3",
+    "Z4-1E-B03-R4"
+   ]
+  },
+  {
+   "id": "Z5-1B-B01",
+   "zone": "Z5",
+   "section": "1B",
+   "order": 1,
+   "rows": [
+    "Z5-1B-B01-R1",
+    "Z5-1B-B01-R2",
+    "Z5-1B-B01-R3",
+    "Z5-1B-B01-R4",
+    "Z5-1B-B01-R5",
+    "Z5-1B-B01-R6"
+   ]
+  },
+  {
+   "id": "Z5-1B-B02",
+   "zone": "Z5",
+   "section": "1B",
+   "order": 2,
+   "rows": [
+    "Z5-1B-B02-R1",
+    "Z5-1B-B02-R2",
+    "Z5-1B-B02-R3",
+    "Z5-1B-B02-R4",
+    "Z5-1B-B02-R5",
+    "Z5-1B-B02-R6"
+   ]
+  },
+  {
+   "id": "Z5-1D-B01",
+   "zone": "Z5",
+   "section": "1D",
+   "order": 1,
+   "rows": [
+    "Z5-1D-B01-R1",
+    "Z5-1D-B01-R2",
+    "Z5-1D-B01-R3",
+    "Z5-1D-B01-R4"
+   ]
+  },
+  {
+   "id": "Z5-1D-B02",
+   "zone": "Z5",
+   "section": "1D",
+   "order": 2,
+   "rows": [
+    "Z5-1D-B02-R1",
+    "Z5-1D-B02-R2",
+    "Z5-1D-B02-R3",
+    "Z5-1D-B02-R4"
+   ]
+  },
+  {
+   "id": "Z5-1D-B03",
+   "zone": "Z5",
+   "section": "1D",
+   "order": 3,
+   "rows": [
+    "Z5-1D-B03-R1",
+    "Z5-1D-B03-R2",
+    "Z5-1D-B03-R3",
+    "Z5-1D-B03-R4"
+   ]
+  },
+  {
+   "id": "Z5-1J-B01",
+   "zone": "Z5",
+   "section": "1J",
+   "order": 1,
+   "rows": [
+    "Z5-1J-B01-R1",
+    "Z5-1J-B01-R2",
+    "Z5-1J-B01-R3",
+    "Z5-1J-B01-R4",
+    "Z5-1J-B01-R5"
+   ]
+  },
+  {
+   "id": "Z5-1J-B02",
+   "zone": "Z5",
+   "section": "1J",
+   "order": 2,
+   "rows": [
+    "Z5-1J-B02-R1",
+    "Z5-1J-B02-R2",
+    "Z5-1J-B02-R3",
+    "Z5-1J-B02-R4",
+    "Z5-1J-B02-R5"
+   ]
+  },
+  {
+   "id": "Z6-2C-B01",
+   "zone": "Z6",
+   "section": "2C",
+   "order": 1,
+   "rows": [
+    "Z6-2C-B01-R1",
+    "Z6-2C-B01-R2",
+    "Z6-2C-B01-R3",
+    "Z6-2C-B01-R4"
+   ]
+  },
+  {
+   "id": "Z6-2C-B02",
+   "zone": "Z6",
+   "section": "2C",
+   "order": 2,
+   "rows": [
+    "Z6-2C-B02-R1",
+    "Z6-2C-B02-R2",
+    "Z6-2C-B02-R3",
+    "Z6-2C-B02-R4",
+    "Z6-2C-B02-R5"
+   ]
+  },
+  {
+   "id": "Z6-2C-B03",
+   "zone": "Z6",
+   "section": "2C",
+   "order": 3,
+   "rows": [
+    "Z6-2C-B03-R1",
+    "Z6-2C-B03-R2",
+    "Z6-2C-B03-R3",
+    "Z6-2C-B03-R4",
+    "Z6-2C-B03-R5"
+   ]
+  },
+  {
+   "id": "Z6-2D-B01",
+   "zone": "Z6",
+   "section": "2D",
+   "order": 1,
+   "rows": [
+    "Z6-2D-B01-R1",
+    "Z6-2D-B01-R2",
+    "Z6-2D-B01-R3",
+    "Z6-2D-B01-R4"
+   ]
+  },
+  {
+   "id": "Z6-2D-B02",
+   "zone": "Z6",
+   "section": "2D",
+   "order": 2,
+   "rows": [
+    "Z6-2D-B02-R1",
+    "Z6-2D-B02-R2",
+    "Z6-2D-B02-R3",
+    "Z6-2D-B02-R4",
+    "Z6-2D-B02-R5"
+   ]
+  },
+  {
+   "id": "Z6-2D-B03",
+   "zone": "Z6",
+   "section": "2D",
+   "order": 3,
+   "rows": [
+    "Z6-2D-B03-R1",
+    "Z6-2D-B03-R2",
+    "Z6-2D-B03-R3",
+    "Z6-2D-B03-R4",
+    "Z6-2D-B03-R5"
+   ]
+  },
+  {
+   "id": "Z6-2E-B01",
+   "zone": "Z6",
+   "section": "2E",
+   "order": 1,
+   "rows": [
+    "Z6-2E-B01-R1",
+    "Z6-2E-B01-R2",
+    "Z6-2E-B01-R3",
+    "Z6-2E-B01-R4"
+   ]
+  },
+  {
+   "id": "Z6-2E-B02",
+   "zone": "Z6",
+   "section": "2E",
+   "order": 2,
+   "rows": [
+    "Z6-2E-B02-R1",
+    "Z6-2E-B02-R2",
+    "Z6-2E-B02-R3",
+    "Z6-2E-B02-R4"
+   ]
+  },
+  {
+   "id": "Z6-2E-B03",
+   "zone": "Z6",
+   "section": "2E",
+   "order": 3,
+   "rows": [
+    "Z6-2E-B03-R1",
+    "Z6-2E-B03-R2",
+    "Z6-2E-B03-R3",
+    "Z6-2E-B03-R4"
+   ]
+  },
+  {
+   "id": "Z7-2F-B01",
+   "zone": "Z7",
+   "section": "2F",
+   "order": 1,
+   "rows": [
+    "Z7-2F-B01-R1",
+    "Z7-2F-B01-R2",
+    "Z7-2F-B01-R3",
+    "Z7-2F-B01-R4"
+   ]
+  },
+  {
+   "id": "Z7-2F-B02",
+   "zone": "Z7",
+   "section": "2F",
+   "order": 2,
+   "rows": [
+    "Z7-2F-B02-R1",
+    "Z7-2F-B02-R2",
+    "Z7-2F-B02-R3",
+    "Z7-2F-B02-R4"
+   ]
+  },
+  {
+   "id": "Z7-2F-B03",
+   "zone": "Z7",
+   "section": "2F",
+   "order": 3,
+   "rows": [
+    "Z7-2F-B03-R1",
+    "Z7-2F-B03-R2",
+    "Z7-2F-B03-R3",
+    "Z7-2F-B03-R4"
+   ]
+  },
+  {
+   "id": "Z7-2G-B01",
+   "zone": "Z7",
+   "section": "2G",
+   "order": 1,
+   "rows": [
+    "Z7-2G-B01-R1",
+    "Z7-2G-B01-R2",
+    "Z7-2G-B01-R3",
+    "Z7-2G-B01-R4"
+   ]
+  },
+  {
+   "id": "Z7-2G-B02",
+   "zone": "Z7",
+   "section": "2G",
+   "order": 2,
+   "rows": [
+    "Z7-2G-B02-R1",
+    "Z7-2G-B02-R2",
+    "Z7-2G-B02-R3",
+    "Z7-2G-B02-R4"
+   ]
+  },
+  {
+   "id": "Z7-2G-B03",
+   "zone": "Z7",
+   "section": "2G",
+   "order": 3,
+   "rows": [
+    "Z7-2G-B03-R1",
+    "Z7-2G-B03-R2",
+    "Z7-2G-B03-R3",
+    "Z7-2G-B03-R4"
+   ]
+  },
+  {
+   "id": "Z7-2H-B01",
+   "zone": "Z7",
+   "section": "2H",
+   "order": 1,
+   "rows": [
+    "Z7-2H-B01-R1",
+    "Z7-2H-B01-R2",
+    "Z7-2H-B01-R3",
+    "Z7-2H-B01-R4",
+    "Z7-2H-B01-R5",
+    "Z7-2H-B01-R6"
+   ]
+  },
+  {
+   "id": "Z7-2H-B02",
+   "zone": "Z7",
+   "section": "2H",
+   "order": 2,
+   "rows": [
+    "Z7-2H-B02-R1",
+    "Z7-2H-B02-R2",
+    "Z7-2H-B02-R3",
+    "Z7-2H-B02-R4",
+    "Z7-2H-B02-R5",
+    "Z7-2H-B02-R6"
+   ]
+  },
+  {
+   "id": "Z7-2K-B01",
+   "zone": "Z7",
+   "section": "2K",
+   "order": 1,
+   "rows": [
+    "Z7-2K-B01-R1",
+    "Z7-2K-B01-R2",
+    "Z7-2K-B01-R3",
+    "Z7-2K-B01-R4",
+    "Z7-2K-B01-R5",
+    "Z7-2K-B01-R6"
+   ]
+  },
+  {
+   "id": "Z7-2K-B02",
+   "zone": "Z7",
+   "section": "2K",
+   "order": 2,
+   "rows": [
+    "Z7-2K-B02-R1",
+    "Z7-2K-B02-R2",
+    "Z7-2K-B02-R3",
+    "Z7-2K-B02-R4",
+    "Z7-2K-B02-R5",
+    "Z7-2K-B02-R6"
+   ]
+  },
+  {
+   "id": "Z8-2I-B01",
+   "zone": "Z8",
+   "section": "2I",
+   "order": 1,
+   "rows": [
+    "Z8-2I-B01-R1",
+    "Z8-2I-B01-R2",
+    "Z8-2I-B01-R3",
+    "Z8-2I-B01-R4"
+   ]
+  },
+  {
+   "id": "Z8-2I-B02",
+   "zone": "Z8",
+   "section": "2I",
+   "order": 2,
+   "rows": [
+    "Z8-2I-B02-R1",
+    "Z8-2I-B02-R2",
+    "Z8-2I-B02-R3",
+    "Z8-2I-B02-R4"
+   ]
+  },
+  {
+   "id": "Z8-2I-B03",
+   "zone": "Z8",
+   "section": "2I",
+   "order": 3,
+   "rows": [
+    "Z8-2I-B03-R1",
+    "Z8-2I-B03-R2",
+    "Z8-2I-B03-R3",
+    "Z8-2I-B03-R4"
+   ]
+  },
+  {
+   "id": "Z8-2J-B01",
+   "zone": "Z8",
+   "section": "2J",
+   "order": 1,
+   "rows": [
+    "Z8-2J-B01-R1",
+    "Z8-2J-B01-R2",
+    "Z8-2J-B01-R3",
+    "Z8-2J-B01-R4"
+   ]
+  },
+  {
+   "id": "Z8-2J-B02",
+   "zone": "Z8",
+   "section": "2J",
+   "order": 2,
+   "rows": [
+    "Z8-2J-B02-R1",
+    "Z8-2J-B02-R2",
+    "Z8-2J-B02-R3",
+    "Z8-2J-B02-R4"
+   ]
+  },
+  {
+   "id": "Z8-2J-B03",
+   "zone": "Z8",
+   "section": "2J",
+   "order": 3,
+   "rows": [
+    "Z8-2J-B03-R1",
+    "Z8-2J-B03-R2",
+    "Z8-2J-B03-R3",
+    "Z8-2J-B03-R4"
+   ]
+  },
+  {
+   "id": "Z8-2L-B01",
+   "zone": "Z8",
+   "section": "2L",
+   "order": 1,
+   "rows": [
+    "Z8-2L-B01-R1",
+    "Z8-2L-B01-R2",
+    "Z8-2L-B01-R3",
+    "Z8-2L-B01-R4",
+    "Z8-2L-B01-R5",
+    "Z8-2L-B01-R6"
+   ]
+  },
+  {
+   "id": "Z8-2L-B02",
+   "zone": "Z8",
+   "section": "2L",
+   "order": 2,
+   "rows": [
+    "Z8-2L-B02-R1",
+    "Z8-2L-B02-R2",
+    "Z8-2L-B02-R3",
+    "Z8-2L-B02-R4",
+    "Z8-2L-B02-R5",
+    "Z8-2L-B02-R6"
+   ]
+  },
+  {
+   "id": "Z8-2M-B01",
+   "zone": "Z8",
+   "section": "2M",
+   "order": 1,
+   "rows": [
+    "Z8-2M-B01-R1",
+    "Z8-2M-B01-R2",
+    "Z8-2M-B01-R3",
+    "Z8-2M-B01-R4",
+    "Z8-2M-B01-R5",
+    "Z8-2M-B01-R6"
+   ]
+  },
+  {
+   "id": "Z8-2M-B02",
+   "zone": "Z8",
+   "section": "2M",
+   "order": 2,
+   "rows": [
+    "Z8-2M-B02-R1",
+    "Z8-2M-B02-R2",
+    "Z8-2M-B02-R3",
+    "Z8-2M-B02-R4",
+    "Z8-2M-B02-R5",
+    "Z8-2M-B02-R6"
+   ]
+  },
+  {
+   "id": "Z9-2A-B01",
+   "zone": "Z9",
+   "section": "2A",
+   "order": 1,
+   "rows": [
+    "Z9-2A-B01-R1",
+    "Z9-2A-B01-R2",
+    "Z9-2A-B01-R3",
+    "Z9-2A-B01-R4"
+   ]
+  },
+  {
+   "id": "Z9-2A-B02",
+   "zone": "Z9",
+   "section": "2A",
+   "order": 2,
+   "rows": [
+    "Z9-2A-B02-R1",
+    "Z9-2A-B02-R2",
+    "Z9-2A-B02-R3",
+    "Z9-2A-B02-R4"
+   ]
+  },
+  {
+   "id": "Z9-2A-B03",
+   "zone": "Z9",
+   "section": "2A",
+   "order": 3,
+   "rows": [
+    "Z9-2A-B03-R1",
+    "Z9-2A-B03-R2",
+    "Z9-2A-B03-R3",
+    "Z9-2A-B03-R4"
+   ]
+  },
+  {
+   "id": "Z9-2B-B01",
+   "zone": "Z9",
+   "section": "2B",
+   "order": 1,
+   "rows": [
+    "Z9-2B-B01-R1",
+    "Z9-2B-B01-R2",
+    "Z9-2B-B01-R3",
+    "Z9-2B-B01-R4",
+    "Z9-2B-B01-R5",
+    "Z9-2B-B01-R6"
+   ]
+  },
+  {
+   "id": "Z9-2B-B02",
+   "zone": "Z9",
+   "section": "2B",
+   "order": 2,
+   "rows": [
+    "Z9-2B-B02-R1",
+    "Z9-2B-B02-R2",
+    "Z9-2B-B02-R3",
+    "Z9-2B-B02-R4",
+    "Z9-2B-B02-R5",
+    "Z9-2B-B02-R6"
+   ]
+  },
+  {
+   "id": "Z10-2N-B01",
+   "zone": "Z10",
+   "section": "2N",
+   "order": 1,
+   "rows": [
+    "Z10-2N-B01-R1",
+    "Z10-2N-B01-R2",
+    "Z10-2N-B01-R3",
+    "Z10-2N-B01-R4"
+   ]
+  },
+  {
+   "id": "Z10-2N-B02",
+   "zone": "Z10",
+   "section": "2N",
+   "order": 2,
+   "rows": [
+    "Z10-2N-B02-R1",
+    "Z10-2N-B02-R2",
+    "Z10-2N-B02-R3",
+    "Z10-2N-B02-R4"
+   ]
+  },
+  {
+   "id": "Z10-2N-B03",
+   "zone": "Z10",
+   "section": "2N",
+   "order": 3,
+   "rows": [
+    "Z10-2N-B03-R1",
+    "Z10-2N-B03-R2",
+    "Z10-2N-B03-R3",
+    "Z10-2N-B03-R4"
+   ]
+  },
+  {
+   "id": "Z10-2N-B04",
+   "zone": "Z10",
+   "section": "2N",
+   "order": 4,
+   "rows": [
+    "Z10-2N-B04-R1",
+    "Z10-2N-B04-R2",
+    "Z10-2N-B04-R3",
+    "Z10-2N-B04-R4",
+    "Z10-2N-B04-R5"
+   ]
+  },
+  {
+   "id": "Z10-2O-B01",
+   "zone": "Z10",
+   "section": "2O",
+   "order": 1,
+   "rows": [
+    "Z10-2O-B01-R1",
+    "Z10-2O-B01-R2",
+    "Z10-2O-B01-R3",
+    "Z10-2O-B01-R4"
+   ]
+  },
+  {
+   "id": "Z10-2O-B02",
+   "zone": "Z10",
+   "section": "2O",
+   "order": 2,
+   "rows": [
+    "Z10-2O-B02-R1",
+    "Z10-2O-B02-R2",
+    "Z10-2O-B02-R3",
+    "Z10-2O-B02-R4"
+   ]
+  },
+  {
+   "id": "Z10-2O-B03",
+   "zone": "Z10",
+   "section": "2O",
+   "order": 3,
+   "rows": [
+    "Z10-2O-B03-R1",
+    "Z10-2O-B03-R2",
+    "Z10-2O-B03-R3",
+    "Z10-2O-B03-R4"
+   ]
+  },
+  {
+   "id": "Z10-2O-B04",
+   "zone": "Z10",
+   "section": "2O",
+   "order": 4,
+   "rows": [
+    "Z10-2O-B04-R1",
+    "Z10-2O-B04-R2",
+    "Z10-2O-B04-R3",
+    "Z10-2O-B04-R4",
+    "Z10-2O-B04-R5"
+   ]
+  },
+  {
+   "id": "Z10-2P-B01",
+   "zone": "Z10",
+   "section": "2P",
+   "order": 1,
+   "rows": [
+    "Z10-2P-B01-R1",
+    "Z10-2P-B01-R2",
+    "Z10-2P-B01-R3",
+    "Z10-2P-B01-R4",
+    "Z10-2P-B01-R5"
+   ]
+  },
+  {
+   "id": "Z10-2P-B02",
+   "zone": "Z10",
+   "section": "2P",
+   "order": 2,
+   "rows": [
+    "Z10-2P-B02-R1",
+    "Z10-2P-B02-R2",
+    "Z10-2P-B02-R3",
+    "Z10-2P-B02-R4",
+    "Z10-2P-B02-R5",
+    "Z10-2P-B02-R6"
+   ]
+  },
+  {
+   "id": "Z10-2P-B03",
+   "zone": "Z10",
+   "section": "2P",
+   "order": 3,
+   "rows": [
+    "Z10-2P-B03-R1",
+    "Z10-2P-B03-R2",
+    "Z10-2P-B03-R3",
+    "Z10-2P-B03-R4",
+    "Z10-2P-B03-R5",
+    "Z10-2P-B03-R6"
+   ]
+  },
+  {
+   "id": "Z10-2Q-B01",
+   "zone": "Z10",
+   "section": "2Q",
+   "order": 1,
+   "rows": [
+    "Z10-2Q-B01-R1",
+    "Z10-2Q-B01-R2",
+    "Z10-2Q-B01-R3",
+    "Z10-2Q-B01-R4",
+    "Z10-2Q-B01-R5"
+   ]
+  },
+  {
+   "id": "Z10-2Q-B02",
+   "zone": "Z10",
+   "section": "2Q",
+   "order": 2,
+   "rows": [
+    "Z10-2Q-B02-R1",
+    "Z10-2Q-B02-R2",
+    "Z10-2Q-B02-R3",
+    "Z10-2Q-B02-R4",
+    "Z10-2Q-B02-R5",
+    "Z10-2Q-B02-R6"
+   ]
+  },
+  {
+   "id": "Z10-2Q-B03",
+   "zone": "Z10",
+   "section": "2Q",
+   "order": 3,
+   "rows": [
+    "Z10-2Q-B03-R1",
+    "Z10-2Q-B03-R2",
+    "Z10-2Q-B03-R3",
+    "Z10-2Q-B03-R4",
+    "Z10-2Q-B03-R5",
+    "Z10-2Q-B03-R6"
+   ]
+  }
+ ]
+}

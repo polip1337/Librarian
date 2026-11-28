@@ -1,0 +1,75 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Gates",
+ "$defs": {
+  "cond": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "RowsCompletedTotal",
+      "AbilityOwned",
+      "BookcaseComplete",
+      "KeystoneBookcasesCompleted",
+      "And",
+      "Or",
+      "Not"
+     ]
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "ability": {
+     "type": "string",
+     "minLength": 1
+    },
+    "bookcase": {
+     "type": "string",
+     "minLength": 1
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cond"
+     },
+     "minItems": 1
+    },
+    "arg": {
+     "$ref": "#/$defs/cond"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "zone": {
+    "type": "string",
+    "pattern": "^[A-Za-z0-9_\\-@]+$"
+   },
+   "condition": {
+    "oneOf": [
+     {
+      "type": "null"
+     },
+     {
+      "$ref": "#/$defs/cond"
+     }
+    ]
+   }
+  },
+  "required": [
+   "zone",
+   "condition"
+  ],
+  "additionalProperties": false
+ },
+ "minItems": 10,
+ "maxItems": 10
+}

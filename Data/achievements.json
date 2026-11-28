@@ -1,0 +1,14 @@
+[
+{"id":"ach_first_row","name_key":"ACH_FIRST_ROW","award":"on_reach","condition":{"kind":"valid_rows_reached","n":1}},
+{"id":"ach_novice_mage","name_key":"ACH_FIRST_SPELL","award":"on_reach","condition":{"kind":"spells_unlocked","n":1}},
+{"id":"ach_intermediate","name_key":"ACH_ROWS_50","award":"on_reach","condition":{"kind":"valid_rows_reached","n":50}},
+{"id":"ach_veteran","name_key":"ACH_ROWS_200","award":"on_reach","condition":{"kind":"valid_rows_reached","n":200}},
+{"id":"ach_grand","name_key":"ACH_ROWS_400","award":"on_reach","condition":{"kind":"valid_rows_reached","n":400}},
+{"id":"ach_sage","name_key":"ACH_ALL_SPELLS","award":"on_reach","condition":{"kind":"spells_unlocked","n":5}},
+{"id":"ach_archmage","name_key":"ACH_MAX_SPELLS","award":"on_reach","condition":{"kind":"all_spells_max_level"}},
+{"id":"ach_life_hack","name_key":"ACH_ALL_MINOR","award":"on_reach","condition":{"kind":"minor_abilities_owned","n":4}},
+{"id":"ach_overtime","name_key":"ACH_SPECIAL_STAGE","award":"on_ultimate","condition":{"kind":"special_stage_ultimate_used"}},
+{"id":"ach_fired","name_key":"ACH_FIRED","award":"on_exit","condition":{"kind":"exit","shelved_books":3072,"valid_rows":0}},
+{"id":"ach_efficiency","name_key":"ACH_FAST_CLEAR","award":"on_exit","condition":{"kind":"exit","valid_rows":400,"elapsed_seconds_lt":10800}},
+{"id":"ach_antimagic","name_key":"ACH_NO_MAJOR_MAGIC","award":"on_exit","condition":{"kind":"exit","valid_rows":400,"used_major_magic":false}}
+]
