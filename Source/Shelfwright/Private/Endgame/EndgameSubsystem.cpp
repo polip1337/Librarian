@@ -1,5 +1,7 @@
 #include "Endgame/EndgameSubsystem.h"
 
+#include "Endgame/AtmosphereSubsystem.h"
+
 #include "AudioDevice.h"
 #include "Components/AudioComponent.h"
 #include "Components/PointLightComponent.h"
@@ -168,7 +170,10 @@ void UEndgameSubsystem::Tick(float DeltaTime)
 		BedVoice->SetVolumeMultiplier(Mix.Ambience);
 		BedVoice->SetPitchMultiplier(Mix.ZonePitch);
 	}
-	WriteBed(DeltaTime);
+	if (!GetWorld()->GetSubsystem<UAtmosphereSubsystem>() || !GetWorld()->GetSubsystem<UAtmosphereSubsystem>()->HasBed())
+	{
+		WriteBed(DeltaTime);
+	}
 	UE_LOG(LogShelfwright, Verbose, TEXT("SW_AUDIO completion=%.3f reverb=%.3f music=%.3f ambience=%.3f zone=%s glow=%.2f dust=%.2f reveal=%.2f"),
 		Mix.Completion, Mix.Reverb, Mix.Music, Mix.Ambience, *Mix.Zone.ToString(), Mix.Glow, Mix.Dust, Mix.FloorReveal);
 }

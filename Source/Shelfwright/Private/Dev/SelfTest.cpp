@@ -42,7 +42,7 @@ bool UShelfwrightSelfTestSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	FString Mode;
 	return Super::ShouldCreateSubsystem(Outer) && World && World->IsGameWorld()
 		&& FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), Mode)
-		&& (Mode == TEXT("M2") || Mode == TEXT("M3") || Mode == TEXT("M4a") || Mode == TEXT("M5") || Mode == TEXT("M6") || Mode == TEXT("M7") || Mode == TEXT("M8"));
+		&& (Mode == TEXT("M2") || Mode == TEXT("M3") || Mode == TEXT("M4a") || Mode == TEXT("M5") || Mode == TEXT("M6") || Mode == TEXT("M7") || Mode == TEXT("M7b") || Mode == TEXT("M8"));
 }
 
 TStatId UShelfwrightSelfTestSubsystem::GetStatId() const
@@ -414,6 +414,11 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 	if (ScenarioMode == TEXT("M7"))
 	{
 		BuildStepsM7();
+		return;
+	}
+	if (ScenarioMode == TEXT("M7b"))
+	{
+		BuildStepsM7b();
 		return;
 	}
 	if (ScenarioMode == TEXT("M8"))

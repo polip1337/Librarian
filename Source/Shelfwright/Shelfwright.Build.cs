@@ -17,7 +17,9 @@ public class Shelfwright : ModuleRules
 			"EnhancedInput",
 			"UMG",
 			"Slate",
-			"SlateCore"
+			"SlateCore",
+			"MetasoundEngine",
+			"Niagara"
 		});
 
 		// Used by the M0b / M0c measurement harness (Private/Bench): GPU frame time and adapter name.

@@ -56,7 +56,38 @@
       "status": "planned",
       "committed": true,
       "localPaths": ["Content/Shelfwright/VFX", "Content/Shelfwright/Audio"],
-      "notes": "Fallback for anything with no free source."
+      "notes": "Fallback for anything with no free source. M7b acquired the bed and the four Niagara systems as their own rows."
+    },
+    {
+      "id": "own-m7b-bed",
+      "name": "MetaSound library bed (ambience and music driven by completion)",
+      "source": "Tools/create_atmosphere_assets.py",
+      "url": "n/a",
+      "author": "Shelfwright project",
+      "license": "own",
+      "price": 0,
+      "status": "acquired",
+      "committed": true,
+      "localPaths": ["Content/Shelfwright/Audio/MS_LibraryBed.uasset"],
+      "notes": "Graph inputs Completion, Reverb, Music, Ambience, ZonePitch, Chime. Sine tones generated in the graph. No downloaded sample."
+    },
+    {
+      "id": "own-m7b-fx",
+      "name": "Niagara row glow, dust motes, floor reveal and zone restoration",
+      "source": "Tools/create_atmosphere_assets.py and -run=CreateAtmosphereFx",
+      "url": "n/a",
+      "author": "Shelfwright project",
+      "license": "own",
+      "price": 0,
+      "status": "acquired",
+      "committed": true,
+      "localPaths": [
+        "Content/Shelfwright/FX/NS_RowGlow.uasset",
+        "Content/Shelfwright/FX/NS_Dust.uasset",
+        "Content/Shelfwright/FX/NS_FloorReveal.uasset",
+        "Content/Shelfwright/FX/NS_ZoneRestore.uasset"
+      ],
+      "notes": "Systems from NiagaraSystemFactoryNew. The sprite emitter is a copy of the engine Minimal emitter because a from-scratch emitter crashes (D-M7B-EMITTER). Module scripts stay in the engine."
     },
     {
       "id": "polyhaven-cc0",
