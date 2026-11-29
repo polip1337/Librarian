@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Topology only. Coordinates are decided by the M4a layout tool, never by hand.",
+ "note": "Topology plus placement. Coordinates live in placement and are produced by Tools/shelfwright/layout.py, never by hand.",
  "zones": [
   {
    "id": "Z1",
@@ -1406,5 +1406,5627 @@
     "Z10-2Q-B03-R6"
    ]
   }
- ]
+ ],
+ "placement": {
+  "units": "cm",
+  "floor_to_floor": 450,
+  "bookcase_pitch": 380,
+  "margin": 200,
+  "row_spacing": 70,
+  "shelf_height": 90,
+  "aabb_padding": 50,
+  "zones": [
+   {
+    "id": "Z1",
+    "name": "Foyer and Reading Room",
+    "levels": [
+     0
+    ],
+    "anchor": [
+     0,
+     0,
+     0
+    ],
+    "floors": [
+     0
+    ],
+    "aabb": {
+     "min": [
+      -50,
+      -50,
+      -50
+     ],
+     "max": [
+      1010,
+      1360,
+      140
+     ]
+    }
+   },
+   {
+    "id": "Z2",
+    "name": "East Elemental Wing",
+    "levels": [
+     0,
+     1
+    ],
+    "anchor": [
+     5200,
+     0,
+     0
+    ],
+    "floors": [
+     0,
+     450
+    ],
+    "aabb": {
+     "min": [
+      5150,
+      -50,
+      -50
+     ],
+     "max": [
+      6210,
+      1360,
+      140
+     ]
+    }
+   },
+   {
+    "id": "Z3",
+    "name": "West Mind and Shadow Wing",
+    "levels": [
+     0,
+     1
+    ],
+    "anchor": [
+     -5200,
+     0,
+     0
+    ],
+    "floors": [
+     0,
+     450
+    ],
+    "aabb": {
+     "min": [
+      -5250,
+      -50,
+      -50
+     ],
+     "max": [
+      -4190,
+      1360,
+      140
+     ]
+    }
+   },
+   {
+    "id": "Z4",
+    "name": "Undercroft",
+    "levels": [
+     -1
+    ],
+    "anchor": [
+     0,
+     -5200,
+     -450
+    ],
+    "floors": [
+     -450
+    ],
+    "aabb": {
+     "min": [
+      -50,
+      -5250,
+      -500
+     ],
+     "max": [
+      1010,
+      -4360,
+      -310
+     ]
+    }
+   },
+   {
+    "id": "Z5",
+    "name": "North Tower",
+    "levels": [
+     1,
+     2,
+     3
+    ],
+    "anchor": [
+     5200,
+     -5200,
+     450
+    ],
+    "floors": [
+     450,
+     900,
+     1350
+    ],
+    "aabb": {
+     "min": [
+      5150,
+      -5250,
+      400
+     ],
+     "max": [
+      6210,
+      -3910,
+      590
+     ]
+    }
+   },
+   {
+    "id": "Z6",
+    "name": "Mezzanine Gallery",
+    "levels": [
+     1
+    ],
+    "anchor": [
+     0,
+     0,
+     450
+    ],
+    "floors": [
+     450
+    ],
+    "aabb": {
+     "min": [
+      -50,
+      -50,
+      400
+     ],
+     "max": [
+      1010,
+      1220,
+      590
+     ]
+    }
+   },
+   {
+    "id": "Z7",
+    "name": "Scholars' Hall",
+    "levels": [
+     2
+    ],
+    "anchor": [
+     -5200,
+     5200,
+     900
+    ],
+    "floors": [
+     900
+    ],
+    "aabb": {
+     "min": [
+      -5250,
+      5150,
+      850
+     ],
+     "max": [
+      -3810,
+      6560,
+      1040
+     ]
+    }
+   },
+   {
+    "id": "Z8",
+    "name": "Humanities Gallery",
+    "levels": [
+     2
+    ],
+    "anchor": [
+     5200,
+     6400,
+     900
+    ],
+    "floors": [
+     900
+    ],
+    "aabb": {
+     "min": [
+      5150,
+      6350,
+      850
+     ],
+     "max": [
+      6590,
+      7760,
+      1040
+     ]
+    }
+   },
+   {
+    "id": "Z9",
+    "name": "Martial Annex",
+    "levels": [
+     0
+    ],
+    "anchor": [
+     5200,
+     5200,
+     0
+    ],
+    "floors": [
+     0
+    ],
+    "aabb": {
+     "min": [
+      5150,
+      5150,
+      -50
+     ],
+     "max": [
+      6210,
+      6180,
+      140
+     ]
+    }
+   },
+   {
+    "id": "Z10",
+    "name": "Deep Archive and Observatory",
+    "levels": [
+     2,
+     3
+    ],
+    "anchor": [
+     0,
+     -7800,
+     900
+    ],
+    "floors": [
+     900,
+     1350
+    ],
+    "aabb": {
+     "min": [
+      -50,
+      -7850,
+      850
+     ],
+     "max": [
+      1390,
+      -6060,
+      1040
+     ]
+    }
+   }
+  ],
+  "bookcases": [
+   {
+    "id": "Z1-1A-B01",
+    "zone": "Z1",
+    "position": [
+     200,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B02",
+    "zone": "Z1",
+    "position": [
+     580,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B03",
+    "zone": "Z1",
+    "position": [
+     960,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B01",
+    "zone": "Z1",
+    "position": [
+     200,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B02",
+    "zone": "Z1",
+    "position": [
+     580,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B03",
+    "zone": "Z1",
+    "position": [
+     960,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01",
+    "zone": "Z1",
+    "position": [
+     200,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02",
+    "zone": "Z1",
+    "position": [
+     580,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B01",
+    "zone": "Z2",
+    "position": [
+     5400,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02",
+    "zone": "Z2",
+    "position": [
+     5780,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03",
+    "zone": "Z2",
+    "position": [
+     6160,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B01",
+    "zone": "Z2",
+    "position": [
+     5400,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02",
+    "zone": "Z2",
+    "position": [
+     5780,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03",
+    "zone": "Z2",
+    "position": [
+     6160,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01",
+    "zone": "Z2",
+    "position": [
+     5400,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02",
+    "zone": "Z2",
+    "position": [
+     5780,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B01",
+    "zone": "Z3",
+    "position": [
+     -5000,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B02",
+    "zone": "Z3",
+    "position": [
+     -4620,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B03",
+    "zone": "Z3",
+    "position": [
+     -4240,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B01",
+    "zone": "Z3",
+    "position": [
+     -5000,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B02",
+    "zone": "Z3",
+    "position": [
+     -4620,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B03",
+    "zone": "Z3",
+    "position": [
+     -4240,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01",
+    "zone": "Z3",
+    "position": [
+     -5000,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02",
+    "zone": "Z3",
+    "position": [
+     -4620,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z4-1C-B01",
+    "zone": "Z4",
+    "position": [
+     200,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02",
+    "zone": "Z4",
+    "position": [
+     580,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03",
+    "zone": "Z4",
+    "position": [
+     960,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B01",
+    "zone": "Z4",
+    "position": [
+     200,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B02",
+    "zone": "Z4",
+    "position": [
+     580,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B03",
+    "zone": "Z4",
+    "position": [
+     960,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z5-1B-B01",
+    "zone": "Z5",
+    "position": [
+     5400,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02",
+    "zone": "Z5",
+    "position": [
+     5780,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B01",
+    "zone": "Z5",
+    "position": [
+     6160,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B02",
+    "zone": "Z5",
+    "position": [
+     5400,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B03",
+    "zone": "Z5",
+    "position": [
+     5780,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01",
+    "zone": "Z5",
+    "position": [
+     6160,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02",
+    "zone": "Z5",
+    "position": [
+     5400,
+     -4240,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B01",
+    "zone": "Z6",
+    "position": [
+     200,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02",
+    "zone": "Z6",
+    "position": [
+     580,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03",
+    "zone": "Z6",
+    "position": [
+     960,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B01",
+    "zone": "Z6",
+    "position": [
+     200,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02",
+    "zone": "Z6",
+    "position": [
+     580,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03",
+    "zone": "Z6",
+    "position": [
+     960,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B01",
+    "zone": "Z6",
+    "position": [
+     200,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B02",
+    "zone": "Z6",
+    "position": [
+     580,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B03",
+    "zone": "Z6",
+    "position": [
+     960,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z7-2F-B01",
+    "zone": "Z7",
+    "position": [
+     -5000,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B02",
+    "zone": "Z7",
+    "position": [
+     -4620,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B03",
+    "zone": "Z7",
+    "position": [
+     -4240,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B01",
+    "zone": "Z7",
+    "position": [
+     -3860,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B02",
+    "zone": "Z7",
+    "position": [
+     -5000,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B03",
+    "zone": "Z7",
+    "position": [
+     -4620,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01",
+    "zone": "Z7",
+    "position": [
+     -4240,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02",
+    "zone": "Z7",
+    "position": [
+     -3860,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01",
+    "zone": "Z7",
+    "position": [
+     -5000,
+     6160,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02",
+    "zone": "Z7",
+    "position": [
+     -4620,
+     6160,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B01",
+    "zone": "Z8",
+    "position": [
+     5400,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B02",
+    "zone": "Z8",
+    "position": [
+     5780,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B03",
+    "zone": "Z8",
+    "position": [
+     6160,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B01",
+    "zone": "Z8",
+    "position": [
+     6540,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B02",
+    "zone": "Z8",
+    "position": [
+     5400,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B03",
+    "zone": "Z8",
+    "position": [
+     5780,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01",
+    "zone": "Z8",
+    "position": [
+     6160,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02",
+    "zone": "Z8",
+    "position": [
+     6540,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01",
+    "zone": "Z8",
+    "position": [
+     5400,
+     7360,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02",
+    "zone": "Z8",
+    "position": [
+     5780,
+     7360,
+     990
+    ]
+   },
+   {
+    "id": "Z9-2A-B01",
+    "zone": "Z9",
+    "position": [
+     5400,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B02",
+    "zone": "Z9",
+    "position": [
+     5780,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B03",
+    "zone": "Z9",
+    "position": [
+     6160,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01",
+    "zone": "Z9",
+    "position": [
+     5400,
+     5780,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02",
+    "zone": "Z9",
+    "position": [
+     5780,
+     5780,
+     90
+    ]
+   },
+   {
+    "id": "Z10-2N-B01",
+    "zone": "Z10",
+    "position": [
+     200,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B02",
+    "zone": "Z10",
+    "position": [
+     580,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B03",
+    "zone": "Z10",
+    "position": [
+     960,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04",
+    "zone": "Z10",
+    "position": [
+     1340,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B01",
+    "zone": "Z10",
+    "position": [
+     200,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B02",
+    "zone": "Z10",
+    "position": [
+     580,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B03",
+    "zone": "Z10",
+    "position": [
+     960,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04",
+    "zone": "Z10",
+    "position": [
+     1340,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01",
+    "zone": "Z10",
+    "position": [
+     200,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02",
+    "zone": "Z10",
+    "position": [
+     580,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03",
+    "zone": "Z10",
+    "position": [
+     960,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01",
+    "zone": "Z10",
+    "position": [
+     1340,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02",
+    "zone": "Z10",
+    "position": [
+     200,
+     -6460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03",
+    "zone": "Z10",
+    "position": [
+     580,
+     -6460,
+     990
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "id": "Z1-1A-B01-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B01",
+    "position": [
+     200,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B01-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B01",
+    "position": [
+     200,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B01-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B01",
+    "position": [
+     200,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B01-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B01",
+    "position": [
+     200,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B01-R5",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B01",
+    "position": [
+     200,
+     480,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B02-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B02",
+    "position": [
+     580,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B02-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B02",
+    "position": [
+     580,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B02-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B02",
+    "position": [
+     580,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B02-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B02",
+    "position": [
+     580,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B03-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B03",
+    "position": [
+     960,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B03-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B03",
+    "position": [
+     960,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1A-B03-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1A-B03",
+    "position": [
+     960,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B01-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B01",
+    "position": [
+     200,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B01-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B01",
+    "position": [
+     200,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B01-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B01",
+    "position": [
+     200,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B01-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B01",
+    "position": [
+     200,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B02-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B02",
+    "position": [
+     580,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B02-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B02",
+    "position": [
+     580,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B02-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B02",
+    "position": [
+     580,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B02-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B02",
+    "position": [
+     580,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B03-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B03",
+    "position": [
+     960,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B03-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B03",
+    "position": [
+     960,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B03-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B03",
+    "position": [
+     960,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1K-B03-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1K-B03",
+    "position": [
+     960,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R5",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B01-R6",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B01",
+    "position": [
+     200,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R1",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R2",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R3",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R4",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R5",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z1-1L-B02-R6",
+    "zone": "Z1",
+    "bookcase": "Z1-1L-B02",
+    "position": [
+     580,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B01-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B01",
+    "position": [
+     5400,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B01-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B01",
+    "position": [
+     5400,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B01-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B01",
+    "position": [
+     5400,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B01-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B01",
+    "position": [
+     5400,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B02",
+    "position": [
+     5780,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B02",
+    "position": [
+     5780,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B02",
+    "position": [
+     5780,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B02",
+    "position": [
+     5780,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B02-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B02",
+    "position": [
+     5780,
+     480,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B03",
+    "position": [
+     6160,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B03",
+    "position": [
+     6160,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B03",
+    "position": [
+     6160,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B03",
+    "position": [
+     6160,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1M-B03-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1M-B03",
+    "position": [
+     6160,
+     480,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B01-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B01",
+    "position": [
+     5400,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B01-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B01",
+    "position": [
+     5400,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B01-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B01",
+    "position": [
+     5400,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B01-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B01",
+    "position": [
+     5400,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B02",
+    "position": [
+     5780,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B02",
+    "position": [
+     5780,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B02",
+    "position": [
+     5780,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B02",
+    "position": [
+     5780,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B02-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B02",
+    "position": [
+     5780,
+     860,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B03",
+    "position": [
+     6160,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B03",
+    "position": [
+     6160,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B03",
+    "position": [
+     6160,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B03",
+    "position": [
+     6160,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1N-B03-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1N-B03",
+    "position": [
+     6160,
+     860,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B01-R6",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B01",
+    "position": [
+     5400,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R1",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R2",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R3",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R4",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R5",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z2-1G-B02-R6",
+    "zone": "Z2",
+    "bookcase": "Z2-1G-B02",
+    "position": [
+     5780,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B01-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B01",
+    "position": [
+     -5000,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B01-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B01",
+    "position": [
+     -5000,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B01-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B01",
+    "position": [
+     -5000,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B01-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B01",
+    "position": [
+     -5000,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B02-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B02",
+    "position": [
+     -4620,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B02-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B02",
+    "position": [
+     -4620,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B02-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B02",
+    "position": [
+     -4620,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B02-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B02",
+    "position": [
+     -4620,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B03-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B03",
+    "position": [
+     -4240,
+     200,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B03-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B03",
+    "position": [
+     -4240,
+     270,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B03-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B03",
+    "position": [
+     -4240,
+     340,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1I-B03-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1I-B03",
+    "position": [
+     -4240,
+     410,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B01-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B01",
+    "position": [
+     -5000,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B01-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B01",
+    "position": [
+     -5000,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B01-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B01",
+    "position": [
+     -5000,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B01-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B01",
+    "position": [
+     -5000,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B02-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B02",
+    "position": [
+     -4620,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B02-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B02",
+    "position": [
+     -4620,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B02-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B02",
+    "position": [
+     -4620,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B02-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B02",
+    "position": [
+     -4620,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B03-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B03",
+    "position": [
+     -4240,
+     580,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B03-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B03",
+    "position": [
+     -4240,
+     650,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B03-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B03",
+    "position": [
+     -4240,
+     720,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1H-B03-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1H-B03",
+    "position": [
+     -4240,
+     790,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R5",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B01-R6",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B01",
+    "position": [
+     -5000,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R1",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     960,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R2",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     1030,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R3",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     1100,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R4",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     1170,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R5",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     1240,
+     90
+    ]
+   },
+   {
+    "id": "Z3-1F-B02-R6",
+    "zone": "Z3",
+    "bookcase": "Z3-1F-B02",
+    "position": [
+     -4620,
+     1310,
+     90
+    ]
+   },
+   {
+    "id": "Z4-1C-B01-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B01",
+    "position": [
+     200,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B01-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B01",
+    "position": [
+     200,
+     -4930,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B01-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B01",
+    "position": [
+     200,
+     -4860,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B01-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B01",
+    "position": [
+     200,
+     -4790,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B02",
+    "position": [
+     580,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B02",
+    "position": [
+     580,
+     -4930,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B02",
+    "position": [
+     580,
+     -4860,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B02",
+    "position": [
+     580,
+     -4790,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B02-R5",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B02",
+    "position": [
+     580,
+     -4720,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B03",
+    "position": [
+     960,
+     -5000,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B03",
+    "position": [
+     960,
+     -4930,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B03",
+    "position": [
+     960,
+     -4860,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B03",
+    "position": [
+     960,
+     -4790,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1C-B03-R5",
+    "zone": "Z4",
+    "bookcase": "Z4-1C-B03",
+    "position": [
+     960,
+     -4720,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B01-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B01",
+    "position": [
+     200,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B01-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B01",
+    "position": [
+     200,
+     -4550,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B01-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B01",
+    "position": [
+     200,
+     -4480,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B01-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B01",
+    "position": [
+     200,
+     -4410,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B02-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B02",
+    "position": [
+     580,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B02-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B02",
+    "position": [
+     580,
+     -4550,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B02-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B02",
+    "position": [
+     580,
+     -4480,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B02-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B02",
+    "position": [
+     580,
+     -4410,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B03-R1",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B03",
+    "position": [
+     960,
+     -4620,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B03-R2",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B03",
+    "position": [
+     960,
+     -4550,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B03-R3",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B03",
+    "position": [
+     960,
+     -4480,
+     -360
+    ]
+   },
+   {
+    "id": "Z4-1E-B03-R4",
+    "zone": "Z4",
+    "bookcase": "Z4-1E-B03",
+    "position": [
+     960,
+     -4410,
+     -360
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -4930,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -4860,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -4790,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R5",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -4720,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B01-R6",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B01",
+    "position": [
+     5400,
+     -4650,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -4930,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -4860,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -4790,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R5",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -4720,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1B-B02-R6",
+    "zone": "Z5",
+    "bookcase": "Z5-1B-B02",
+    "position": [
+     5780,
+     -4650,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B01-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B01",
+    "position": [
+     6160,
+     -5000,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B01-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B01",
+    "position": [
+     6160,
+     -4930,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B01-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B01",
+    "position": [
+     6160,
+     -4860,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B01-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B01",
+    "position": [
+     6160,
+     -4790,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B02-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B02",
+    "position": [
+     5400,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B02-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B02",
+    "position": [
+     5400,
+     -4550,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B02-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B02",
+    "position": [
+     5400,
+     -4480,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B02-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B02",
+    "position": [
+     5400,
+     -4410,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B03-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B03",
+    "position": [
+     5780,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B03-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B03",
+    "position": [
+     5780,
+     -4550,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B03-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B03",
+    "position": [
+     5780,
+     -4480,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1D-B03-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1D-B03",
+    "position": [
+     5780,
+     -4410,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B01",
+    "position": [
+     6160,
+     -4620,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B01",
+    "position": [
+     6160,
+     -4550,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B01",
+    "position": [
+     6160,
+     -4480,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B01",
+    "position": [
+     6160,
+     -4410,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B01-R5",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B01",
+    "position": [
+     6160,
+     -4340,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02-R1",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B02",
+    "position": [
+     5400,
+     -4240,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02-R2",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B02",
+    "position": [
+     5400,
+     -4170,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02-R3",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B02",
+    "position": [
+     5400,
+     -4100,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02-R4",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B02",
+    "position": [
+     5400,
+     -4030,
+     540
+    ]
+   },
+   {
+    "id": "Z5-1J-B02-R5",
+    "zone": "Z5",
+    "bookcase": "Z5-1J-B02",
+    "position": [
+     5400,
+     -3960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B01-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B01",
+    "position": [
+     200,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B01-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B01",
+    "position": [
+     200,
+     270,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B01-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B01",
+    "position": [
+     200,
+     340,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B01-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B01",
+    "position": [
+     200,
+     410,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B02",
+    "position": [
+     580,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B02",
+    "position": [
+     580,
+     270,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B02",
+    "position": [
+     580,
+     340,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B02",
+    "position": [
+     580,
+     410,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B02-R5",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B02",
+    "position": [
+     580,
+     480,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B03",
+    "position": [
+     960,
+     200,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B03",
+    "position": [
+     960,
+     270,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B03",
+    "position": [
+     960,
+     340,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B03",
+    "position": [
+     960,
+     410,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2C-B03-R5",
+    "zone": "Z6",
+    "bookcase": "Z6-2C-B03",
+    "position": [
+     960,
+     480,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B01-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B01",
+    "position": [
+     200,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B01-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B01",
+    "position": [
+     200,
+     650,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B01-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B01",
+    "position": [
+     200,
+     720,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B01-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B01",
+    "position": [
+     200,
+     790,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B02",
+    "position": [
+     580,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B02",
+    "position": [
+     580,
+     650,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B02",
+    "position": [
+     580,
+     720,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B02",
+    "position": [
+     580,
+     790,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B02-R5",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B02",
+    "position": [
+     580,
+     860,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B03",
+    "position": [
+     960,
+     580,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B03",
+    "position": [
+     960,
+     650,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B03",
+    "position": [
+     960,
+     720,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B03",
+    "position": [
+     960,
+     790,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2D-B03-R5",
+    "zone": "Z6",
+    "bookcase": "Z6-2D-B03",
+    "position": [
+     960,
+     860,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B01-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B01",
+    "position": [
+     200,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B01-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B01",
+    "position": [
+     200,
+     1030,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B01-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B01",
+    "position": [
+     200,
+     1100,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B01-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B01",
+    "position": [
+     200,
+     1170,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B02-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B02",
+    "position": [
+     580,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B02-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B02",
+    "position": [
+     580,
+     1030,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B02-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B02",
+    "position": [
+     580,
+     1100,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B02-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B02",
+    "position": [
+     580,
+     1170,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B03-R1",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B03",
+    "position": [
+     960,
+     960,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B03-R2",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B03",
+    "position": [
+     960,
+     1030,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B03-R3",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B03",
+    "position": [
+     960,
+     1100,
+     540
+    ]
+   },
+   {
+    "id": "Z6-2E-B03-R4",
+    "zone": "Z6",
+    "bookcase": "Z6-2E-B03",
+    "position": [
+     960,
+     1170,
+     540
+    ]
+   },
+   {
+    "id": "Z7-2F-B01-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B01",
+    "position": [
+     -5000,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B01-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B01",
+    "position": [
+     -5000,
+     5470,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B01-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B01",
+    "position": [
+     -5000,
+     5540,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B01-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B01",
+    "position": [
+     -5000,
+     5610,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B02-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B02",
+    "position": [
+     -4620,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B02-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B02",
+    "position": [
+     -4620,
+     5470,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B02-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B02",
+    "position": [
+     -4620,
+     5540,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B02-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B02",
+    "position": [
+     -4620,
+     5610,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B03-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B03",
+    "position": [
+     -4240,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B03-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B03",
+    "position": [
+     -4240,
+     5470,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B03-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B03",
+    "position": [
+     -4240,
+     5540,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2F-B03-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2F-B03",
+    "position": [
+     -4240,
+     5610,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B01-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B01",
+    "position": [
+     -3860,
+     5400,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B01-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B01",
+    "position": [
+     -3860,
+     5470,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B01-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B01",
+    "position": [
+     -3860,
+     5540,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B01-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B01",
+    "position": [
+     -3860,
+     5610,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B02-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B02",
+    "position": [
+     -5000,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B02-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B02",
+    "position": [
+     -5000,
+     5850,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B02-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B02",
+    "position": [
+     -5000,
+     5920,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B02-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B02",
+    "position": [
+     -5000,
+     5990,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B03-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B03",
+    "position": [
+     -4620,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B03-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B03",
+    "position": [
+     -4620,
+     5850,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B03-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B03",
+    "position": [
+     -4620,
+     5920,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2G-B03-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2G-B03",
+    "position": [
+     -4620,
+     5990,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     5850,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     5920,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     5990,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R5",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     6060,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B01-R6",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B01",
+    "position": [
+     -4240,
+     6130,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     5780,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     5850,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     5920,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     5990,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R5",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     6060,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2H-B02-R6",
+    "zone": "Z7",
+    "bookcase": "Z7-2H-B02",
+    "position": [
+     -3860,
+     6130,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6160,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6230,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6300,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6370,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R5",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6440,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B01-R6",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B01",
+    "position": [
+     -5000,
+     6510,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R1",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6160,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R2",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6230,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R3",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6300,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R4",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6370,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R5",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6440,
+     990
+    ]
+   },
+   {
+    "id": "Z7-2K-B02-R6",
+    "zone": "Z7",
+    "bookcase": "Z7-2K-B02",
+    "position": [
+     -4620,
+     6510,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B01-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B01",
+    "position": [
+     5400,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B01-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B01",
+    "position": [
+     5400,
+     6670,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B01-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B01",
+    "position": [
+     5400,
+     6740,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B01-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B01",
+    "position": [
+     5400,
+     6810,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B02-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B02",
+    "position": [
+     5780,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B02-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B02",
+    "position": [
+     5780,
+     6670,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B02-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B02",
+    "position": [
+     5780,
+     6740,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B02-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B02",
+    "position": [
+     5780,
+     6810,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B03-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B03",
+    "position": [
+     6160,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B03-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B03",
+    "position": [
+     6160,
+     6670,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B03-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B03",
+    "position": [
+     6160,
+     6740,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2I-B03-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2I-B03",
+    "position": [
+     6160,
+     6810,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B01-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B01",
+    "position": [
+     6540,
+     6600,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B01-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B01",
+    "position": [
+     6540,
+     6670,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B01-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B01",
+    "position": [
+     6540,
+     6740,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B01-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B01",
+    "position": [
+     6540,
+     6810,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B02-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B02",
+    "position": [
+     5400,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B02-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B02",
+    "position": [
+     5400,
+     7050,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B02-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B02",
+    "position": [
+     5400,
+     7120,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B02-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B02",
+    "position": [
+     5400,
+     7190,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B03-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B03",
+    "position": [
+     5780,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B03-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B03",
+    "position": [
+     5780,
+     7050,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B03-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B03",
+    "position": [
+     5780,
+     7120,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2J-B03-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2J-B03",
+    "position": [
+     5780,
+     7190,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     7050,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     7120,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     7190,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R5",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     7260,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B01-R6",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B01",
+    "position": [
+     6160,
+     7330,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     6980,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     7050,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     7120,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     7190,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R5",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     7260,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2L-B02-R6",
+    "zone": "Z8",
+    "bookcase": "Z8-2L-B02",
+    "position": [
+     6540,
+     7330,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7360,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7430,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7500,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7570,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R5",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7640,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B01-R6",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B01",
+    "position": [
+     5400,
+     7710,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R1",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7360,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R2",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7430,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R3",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7500,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R4",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7570,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R5",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7640,
+     990
+    ]
+   },
+   {
+    "id": "Z8-2M-B02-R6",
+    "zone": "Z8",
+    "bookcase": "Z8-2M-B02",
+    "position": [
+     5780,
+     7710,
+     990
+    ]
+   },
+   {
+    "id": "Z9-2A-B01-R1",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B01",
+    "position": [
+     5400,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B01-R2",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B01",
+    "position": [
+     5400,
+     5470,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B01-R3",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B01",
+    "position": [
+     5400,
+     5540,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B01-R4",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B01",
+    "position": [
+     5400,
+     5610,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B02-R1",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B02",
+    "position": [
+     5780,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B02-R2",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B02",
+    "position": [
+     5780,
+     5470,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B02-R3",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B02",
+    "position": [
+     5780,
+     5540,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B02-R4",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B02",
+    "position": [
+     5780,
+     5610,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B03-R1",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B03",
+    "position": [
+     6160,
+     5400,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B03-R2",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B03",
+    "position": [
+     6160,
+     5470,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B03-R3",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B03",
+    "position": [
+     6160,
+     5540,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2A-B03-R4",
+    "zone": "Z9",
+    "bookcase": "Z9-2A-B03",
+    "position": [
+     6160,
+     5610,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R1",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     5780,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R2",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     5850,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R3",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     5920,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R4",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     5990,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R5",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     6060,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B01-R6",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B01",
+    "position": [
+     5400,
+     6130,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R1",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     5780,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R2",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     5850,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R3",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     5920,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R4",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     5990,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R5",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     6060,
+     90
+    ]
+   },
+   {
+    "id": "Z9-2B-B02-R6",
+    "zone": "Z9",
+    "bookcase": "Z9-2B-B02",
+    "position": [
+     5780,
+     6130,
+     90
+    ]
+   },
+   {
+    "id": "Z10-2N-B01-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B01",
+    "position": [
+     200,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B01-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B01",
+    "position": [
+     200,
+     -7530,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B01-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B01",
+    "position": [
+     200,
+     -7460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B01-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B01",
+    "position": [
+     200,
+     -7390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B02-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B02",
+    "position": [
+     580,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B02-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B02",
+    "position": [
+     580,
+     -7530,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B02-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B02",
+    "position": [
+     580,
+     -7460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B02-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B02",
+    "position": [
+     580,
+     -7390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B03-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B03",
+    "position": [
+     960,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B03-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B03",
+    "position": [
+     960,
+     -7530,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B03-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B03",
+    "position": [
+     960,
+     -7460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B03-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B03",
+    "position": [
+     960,
+     -7390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B04",
+    "position": [
+     1340,
+     -7600,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B04",
+    "position": [
+     1340,
+     -7530,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B04",
+    "position": [
+     1340,
+     -7460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B04",
+    "position": [
+     1340,
+     -7390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2N-B04-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2N-B04",
+    "position": [
+     1340,
+     -7320,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B01-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B01",
+    "position": [
+     200,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B01-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B01",
+    "position": [
+     200,
+     -7150,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B01-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B01",
+    "position": [
+     200,
+     -7080,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B01-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B01",
+    "position": [
+     200,
+     -7010,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B02-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B02",
+    "position": [
+     580,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B02-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B02",
+    "position": [
+     580,
+     -7150,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B02-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B02",
+    "position": [
+     580,
+     -7080,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B02-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B02",
+    "position": [
+     580,
+     -7010,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B03-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B03",
+    "position": [
+     960,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B03-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B03",
+    "position": [
+     960,
+     -7150,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B03-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B03",
+    "position": [
+     960,
+     -7080,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B03-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B03",
+    "position": [
+     960,
+     -7010,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B04",
+    "position": [
+     1340,
+     -7220,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B04",
+    "position": [
+     1340,
+     -7150,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B04",
+    "position": [
+     1340,
+     -7080,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B04",
+    "position": [
+     1340,
+     -7010,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2O-B04-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2O-B04",
+    "position": [
+     1340,
+     -6940,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B01",
+    "position": [
+     200,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B01",
+    "position": [
+     200,
+     -6770,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B01",
+    "position": [
+     200,
+     -6700,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B01",
+    "position": [
+     200,
+     -6630,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B01-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B01",
+    "position": [
+     200,
+     -6560,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6770,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6700,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6630,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6560,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B02-R6",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B02",
+    "position": [
+     580,
+     -6490,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6770,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6700,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6630,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6560,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2P-B03-R6",
+    "zone": "Z10",
+    "bookcase": "Z10-2P-B03",
+    "position": [
+     960,
+     -6490,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B01",
+    "position": [
+     1340,
+     -6840,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B01",
+    "position": [
+     1340,
+     -6770,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B01",
+    "position": [
+     1340,
+     -6700,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B01",
+    "position": [
+     1340,
+     -6630,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B01-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B01",
+    "position": [
+     1340,
+     -6560,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6320,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6250,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6180,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B02-R6",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B02",
+    "position": [
+     200,
+     -6110,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R1",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6460,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R2",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6390,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R3",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6320,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R4",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6250,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R5",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6180,
+     990
+    ]
+   },
+   {
+    "id": "Z10-2Q-B03-R6",
+    "zone": "Z10",
+    "bookcase": "Z10-2Q-B03",
+    "position": [
+     580,
+     -6110,
+     990
+    ]
+   }
+  ],
+  "connectors": [
+   {
+    "id": "C01",
+    "from": "Z1",
+    "to": "Z2",
+    "kind": "arch",
+    "position": [
+     2600,
+     0,
+     0
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C02",
+    "from": "Z2",
+    "to": "Z1",
+    "kind": "door",
+    "position": [
+     2600,
+     0,
+     0
+    ],
+    "one_way": true,
+    "books_only": false,
+    "internal": false,
+    "shortcut": true,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C03",
+    "from": "Z1",
+    "to": "Z3",
+    "kind": "arch",
+    "position": [
+     -2600,
+     0,
+     0
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C04",
+    "from": "Z1",
+    "to": "Z4",
+    "kind": "stairs",
+    "position": [
+     0,
+     -2600,
+     -225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C05",
+    "from": "Z1",
+    "to": "Z4",
+    "kind": "lift",
+    "position": [
+     0,
+     -2600,
+     -225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": true,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C06",
+    "from": "Z4",
+    "to": "Z3",
+    "kind": "secret_door",
+    "position": [
+     -2600,
+     -2600,
+     -225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": {
+     "type": "BookcaseComplete",
+     "bookcase": "Z4-1E-B02"
+    }
+   },
+   {
+    "id": "C07",
+    "from": "Z1",
+    "to": "Z6",
+    "kind": "stairs",
+    "position": [
+     0,
+     0,
+     225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C08",
+    "from": "Z2",
+    "to": "Z6",
+    "kind": "ladder",
+    "position": [
+     2600,
+     0,
+     225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C09",
+    "from": "Z3",
+    "to": "Z6",
+    "kind": "door",
+    "position": [
+     -2600,
+     0,
+     225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C10",
+    "from": "Z6",
+    "to": "Z5",
+    "kind": "door",
+    "position": [
+     2600,
+     -2600,
+     450
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C11",
+    "from": "Z2",
+    "to": "Z5",
+    "kind": "ledge",
+    "position": [
+     5200,
+     -2600,
+     225
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": "high_jump",
+    "opens_when": null
+   },
+   {
+    "id": "C12",
+    "from": "Z5",
+    "to": "Z5",
+    "kind": "spiral",
+    "position": [
+     5200,
+     -5200,
+     900
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": true,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C13",
+    "from": "Z6",
+    "to": "Z7",
+    "kind": "stairs",
+    "position": [
+     -2600,
+     2600,
+     675
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C14",
+    "from": "Z6",
+    "to": "Z8",
+    "kind": "stairs",
+    "position": [
+     2600,
+     3200,
+     675
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C15",
+    "from": "Z7",
+    "to": "Z8",
+    "kind": "bridge",
+    "position": [
+     0,
+     5800,
+     900
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C16",
+    "from": "Z1",
+    "to": "Z9",
+    "kind": "door",
+    "position": [
+     2600,
+     2600,
+     0
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C17",
+    "from": "Z2",
+    "to": "Z9",
+    "kind": "door",
+    "position": [
+     5200,
+     2600,
+     0
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C18",
+    "from": "Z9",
+    "to": "Z3",
+    "kind": "door",
+    "position": [
+     0,
+     2600,
+     0
+    ],
+    "one_way": true,
+    "books_only": false,
+    "internal": false,
+    "shortcut": true,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C19",
+    "from": "Z8",
+    "to": "Z10",
+    "kind": "door",
+    "position": [
+     2600,
+     -700,
+     900
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C20",
+    "from": "Z5",
+    "to": "Z10",
+    "kind": "bridge",
+    "position": [
+     2600,
+     -6500,
+     675
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C21",
+    "from": "Z10",
+    "to": "Z6",
+    "kind": "stairs",
+    "position": [
+     0,
+     -3900,
+     675
+    ],
+    "one_way": true,
+    "books_only": false,
+    "internal": false,
+    "shortcut": true,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C22",
+    "from": "Z5",
+    "to": "Z1",
+    "kind": "chute",
+    "position": [
+     2600,
+     -2600,
+     225
+    ],
+    "one_way": true,
+    "books_only": true,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C23",
+    "from": "Z7",
+    "to": "Z1",
+    "kind": "chute",
+    "position": [
+     -2600,
+     2600,
+     450
+    ],
+    "one_way": true,
+    "books_only": true,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C24",
+    "from": "Z10",
+    "to": "Z1",
+    "kind": "chute",
+    "position": [
+     0,
+     -3900,
+     450
+    ],
+    "one_way": true,
+    "books_only": true,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": false,
+    "carry_limited": false,
+    "requires": null,
+    "opens_when": null
+   },
+   {
+    "id": "C25",
+    "from": "*",
+    "to": "*",
+    "kind": "waystone",
+    "position": [
+     400,
+     400,
+     90
+    ],
+    "one_way": false,
+    "books_only": false,
+    "internal": false,
+    "shortcut": false,
+    "fast_travel": true,
+    "carry_limited": false,
+    "requires": "waystone_network",
+    "opens_when": null
+   }
+  ],
+  "plaques": [
+   {
+    "zone": "Z1",
+    "position": [
+     30,
+     1360,
+     150
+    ]
+   },
+   {
+    "zone": "Z2",
+    "position": [
+     210,
+     1360,
+     150
+    ]
+   },
+   {
+    "zone": "Z3",
+    "position": [
+     390,
+     1360,
+     150
+    ]
+   },
+   {
+    "zone": "Z4",
+    "position": [
+     570,
+     1360,
+     150
+    ]
+   },
+   {
+    "zone": "Z5",
+    "position": [
+     750,
+     1360,
+     150
+    ]
+   },
+   {
+    "zone": "Z6",
+    "position": [
+     30,
+     1360,
+     195
+    ]
+   },
+   {
+    "zone": "Z7",
+    "position": [
+     210,
+     1360,
+     195
+    ]
+   },
+   {
+    "zone": "Z8",
+    "position": [
+     390,
+     1360,
+     195
+    ]
+   },
+   {
+    "zone": "Z9",
+    "position": [
+     570,
+     1360,
+     195
+    ]
+   },
+   {
+    "zone": "Z10",
+    "position": [
+     750,
+     1360,
+     195
+    ]
+   }
+  ]
+ }
 }
