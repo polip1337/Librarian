@@ -29,6 +29,8 @@ Price is "Free" for every row.
 | `own-procedural-audio-vfx-materials` | Procedural materials, Niagara, MetaSounds | Authored in the editor | own | Free | planned | yes |
 | `polyhaven-cc0` | Poly Haven textures, HDRIs, models | https://polyhaven.com/license | CC0 | Free | planned | yes |
 | `kenney-cc0` | Kenney UI, icons, input prompts, fonts, audio | https://kenney.nl/support | CC0 | Free | planned | yes |
+| `ofl-noto-sans` | Noto Sans Regular | https://github.com/googlefonts/noto-fonts/tree/main/hinted/ttf/NotoSans | OFL | Free | acquired | yes (`Content/Shelfwright/UI/Fonts/`) |
+| `own-controller-glyphs` | Controller glyphs drawn as short labels | Generated in `FlowRules.cpp` | own | Free | acquired | yes |
 | `freesound-cc0` | Freesound sounds, CC0 filter only | https://freesound.org/help/faq/ | CC0 | Free | planned | yes |
 | `fab-quixel-megascans-free` | Quixel Megascans library on Fab | https://quixel.com/news/update-megascans-are-going-free-again | Fab-Standard-Free | Free | planned | **no, local only** |
 | `fab-cigar-room-environment` | Cigar Room Environment, Hane Studios (39 meshes incl. book case, books, lamps) | https://www.fab.com/listings/4da78da6-44b3-4adf-8883-219fe17b44d4 | Fab-Standard-Free | Free | candidate, not downloaded | **no, local only** |
