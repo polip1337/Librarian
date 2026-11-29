@@ -99,6 +99,15 @@ void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
 	StepTimer = Step.WaitAfter;
 }
 
+// In the editor (PIE) the driver script stops the editor; calling RequestExit from inside PIE crashed it at shutdown.
+static void ExitIfStandalone()
+{
+	if (!GIsEditor)
+	{
+		FPlatformMisc::RequestExit(false);
+	}
+}
+
 void UShelfwrightSelfTestSubsystem::Fail(const FString& Reason)
 {
 	if (bDone)
@@ -107,7 +116,7 @@ void UShelfwrightSelfTestSubsystem::Fail(const FString& Reason)
 	}
 	bDone = true;
 	UE_LOG(LogShelfwright, Display, TEXT("SW_SELFTEST_DONE result=FAIL %s"), *Reason);
-	FPlatformMisc::RequestExit(false);
+	ExitIfStandalone();
 }
 
 void UShelfwrightSelfTestSubsystem::Finish()
@@ -122,7 +131,7 @@ void UShelfwrightSelfTestSubsystem::Finish()
 	}
 	SWLog(FString::Printf(TEXT("screenshots_missing=%d"), Missing));
 	UE_LOG(LogShelfwright, Display, TEXT("SW_SELFTEST_DONE result=PASS"));
-	FPlatformMisc::RequestExit(false);
+	ExitIfStandalone();
 }
 
 // ---------------------------------------------------------------------------------------------------------------
