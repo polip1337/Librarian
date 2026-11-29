@@ -1,0 +1,41 @@
+﻿SW_SELFTEST armed map=UEDPIE_0_L_Library mode=M4a, starts in 3 s
+SW_SELFTEST step 1/16 prepare
+SW_SELFTEST zones=10 rows=400 connectors=25 kinds=11 [arch,bridge,chute,door,ladder,ledge,lift,secret_door,spiral,stairs,waystone]
+SW_SELFTEST step 2/16 01_foyer.png (view)
+SW_SELFTEST nearest Z1 row=Z1-1K-B01-R2 distance=190.3 plaques=10
+SW_SELFTEST step 3/16 01_foyer.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/01_foyer.png
+SW_SELFTEST step 4/16 02_undercroft.png (view)
+SW_SELFTEST nearest Z4 row=Z4-1C-B01-R1 distance=282.8
+SW_SELFTEST step 5/16 02_undercroft.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/02_undercroft.png
+SW_SELFTEST step 6/16 03_tower.png (view)
+SW_SELFTEST nearest Z5 row=Z5-1B-B01-R1 distance=282.8
+SW_SELFTEST step 7/16 03_tower.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/03_tower.png
+SW_SELFTEST step 8/16 04_archive.png (view)
+SW_SELFTEST nearest Z10 row=Z10-2N-B01-R1 distance=282.8
+SW_SELFTEST step 9/16 04_archive.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/04_archive.png
+SW_SELFTEST step 10/16 05_gate.png (view)
+SW_SELFTEST nearest Z3 row=Z3-1I-B01-R1 distance=291.2
+SW_SELFTEST step 11/16 05_gate.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/05_gate.png
+SW_SELFTEST step 12/16 gate closed
+SW_SELFTEST zone_open Z3=0 text=Locked: 0/20 rows
+SW_SELFTEST step 13/16 gate opens
+SW_SELFTEST zone_open Z3=1
+SW_SELFTEST step 14/16 gates persist
+SW_SELFTEST zone_open Z3=1
+SW_SELFTEST zone_open Z3=1
+SW_SELFTEST gates_persist=PASS saved=1 reset=1 loaded=1 restored=1 stays=1
+SW_SELFTEST step 15/16 write placed export
+SW_SELFTEST placed_export=C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M4a/placed_graph.json
+SW_SELFTEST step 16/16 verdict
+SW_SELFTEST screenshot 01_foyer.png exists=1
+SW_SELFTEST screenshot 02_undercroft.png exists=1
+SW_SELFTEST screenshot 03_tower.png exists=1
+SW_SELFTEST screenshot 04_archive.png exists=1
+SW_SELFTEST screenshot 05_gate.png exists=1
+SW_SELFTEST screenshots_missing=0
+SW_SELFTEST_DONE result=PASS

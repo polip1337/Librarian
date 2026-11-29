@@ -657,7 +657,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC: all books in the level, material variation, inspect view, measurements.
 - Accept (PC): 3,072 books exist and are readable up close; frame rate holds per M0b; save and load round-trips random mixed states.
 
-**M4a: Greybox zone graph.** Parent model: Sonnet.
+**M4a: Greybox zone graph.** Parent model: Sonnet. **Status 29 Nov 2026: in progress on branch `m4a-greybox-zones`.**
 - Cloud: zone, gate and connector source; layout tool source; `layout_graph.json`; solver on the data.
 - PC: the layout tool places all 10 zones, every connector type, about 85 bookcases and 400 rows; the commandlet exports the placed graph.
 - Accept: solver passes on the data (Cloud) and on the exported level graph (PC); every row reachable in PIE spot checks; gates open and persist across save and load (PC).

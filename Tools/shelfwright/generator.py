@@ -7,6 +7,7 @@ import random
 from typing import Any
 
 from . import GENERATOR_VERSION, design as D, textgen
+from .layout import place
 
 
 def _rnd(r: random.Random, n: int) -> int:
@@ -259,7 +260,7 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
     ]
     layout = {
         "version": 1,
-        "note": "Topology only. Coordinates are decided by the M4a layout tool, never by hand.",
+        "note": "Topology plus placement. Coordinates live in placement and are produced by Tools/shelfwright/layout.py, never by hand.",
         "zones": [{"id": z["id"], "levels": z["levels"], "bookcases": [b["id"] for b in bookcases if b["zone"] == z["id"]]} for z in zones],
         "connectors": [{"id": c["id"], "from": c["from"], "to": c["to"], "kind": c["kind"]} for c in build_connectors()],
         "bookcases": [{"id": b["id"], "zone": b["zone"], "section": b["section"], "order": b["order"], "rows": b["rows"]} for b in bookcases],
@@ -272,6 +273,7 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
         "evaluation.json": evaluation, "achievements.json": achievements, "catalogue_blurbs.json": blurbs,
         "traps.json": D.TRAPS,
     }
+    files["layout_graph.json"]["placement"] = place(files)
     files["manifest.json"] = {
         "generator_version": GENERATOR_VERSION, "seed": seed,
         "counts": {"sections": len(sections), "series": len(series_out), "books": len(books), "rows": len(rows),

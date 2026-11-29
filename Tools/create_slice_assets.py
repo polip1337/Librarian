@@ -1,4 +1,5 @@
-"""Creates the M2 assets (procedural, license: own): M_Book_Basic, MI_Slice_Floor, MI_Slice_Wall and the map L_Slice.
+"""Creates the M2 assets (procedural, license: own): M_Book_Basic, MI_Slice_Floor, MI_Slice_Wall, the map L_Slice,
+the M3 hall map L_Books, and the M4a greybox map L_Library.
 
   UnrealEditor-Cmd.exe Librarian.uproject -run=pythonscript -script="Tools/create_slice_assets.py" -unattended -nullrhi
 
@@ -223,6 +224,42 @@ def build_hall_map(floor_mat):
     if not ok:
         raise RuntimeError("could not save L_Books")
 
+
+def build_library_map():
+    """L_Library (M4a): one ALibraryLayout at the origin. Floors, rows and gates spawn from placement at play."""
+    unreal.EditorLoadingAndSavingUtils.new_blank_map(False)
+    layout = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.LibraryLayout, unreal.Vector(0, 0, 0))
+    layout.set_actor_label("LibraryLayout")
+    # Yaw 0 faces world +X.
+    ps = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        unreal.PlayerStart, unreal.Vector(200, 0, 120), unreal.Rotator(0, 0, 0))
+    ps.set_actor_label("PlayerStart")
+    sun = unreal.EditorLevelLibrary.spawn_actor_from_class(
+        unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(0, -50, 30))
+    sun.set_actor_label("Sun")
+    sun.light_component.set_editor_property("intensity", HALL_SUN_LUX)
+    sun.light_component.set_editor_property("atmosphere_sun_light", True)
+    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0)).set_actor_label("SkyAtmosphere")
+    sky = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 500))
+    sky.set_actor_label("SkyLight")
+    sky.light_component.set_editor_property("real_time_capture", True)
+    ppv = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 150))
+    ppv.set_actor_label("Exposure")
+    ppv.set_editor_property("unbound", True)
+    s = ppv.get_editor_property("settings")
+    s.set_editor_property("override_auto_exposure_min_brightness", True)
+    s.set_editor_property("override_auto_exposure_max_brightness", True)
+    s.set_editor_property("auto_exposure_min_brightness", HALL_EV100)
+    s.set_editor_property("auto_exposure_max_brightness", HALL_EV100)
+    ppv.set_editor_property("settings", s)
+    world = unreal.EditorLevelLibrary.get_editor_world()
+    world.get_world_settings().set_editor_property("default_game_mode", unreal.ShelfwrightGameMode)
+    path = MAP_PKG + "/L_Library"
+    ok = unreal.EditorLoadingAndSavingUtils.save_map(world, path)
+    unreal.log("SHELFWRIGHT_SLICE_ASSETS map saved={} path={}".format(ok, path))
+    if not ok:
+        raise RuntimeError("could not save L_Library")
+
 base = build_book_material()
 ensure_instanced_usage(base)
 ensure_instanced_usage(build_ism_material())
@@ -231,3 +268,4 @@ wall_mi = build_instance("MI_Slice_Wall", base, (0.30, 0.26, 0.22))
 wood_mi = build_instance("MI_Slice_Wood", base, (0.20, 0.10, 0.04))
 build_map(floor_mi, wall_mi, wood_mi)
 build_hall_map(floor_mi)
+build_library_map()

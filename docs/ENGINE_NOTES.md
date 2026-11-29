@@ -95,3 +95,7 @@ Caveats: single runs; the throw phase got worse with the cap (p99 8.55 to 12.97 
 
 Closed on 29 Nov 2026: `Shelfwright.Bench.Stats` and `Shelfwright.Smoke.ModuleLoaded` both pass after an editor-target rebuild (`docs/evidence/m0/tests-automation-after-bench.txt`).
 
+
+## Open: packaging without `-SkipBuildEditor` (exit code 6)
+
+On 28 Nov 2026 a run of `Tools/package.ps1 -Map /Game/Shelfwright/Maps/L_Empty` **without** `-SkipBuildEditor` exited 6 after about 8 seconds. The captured log `docs/evidence/m0/package_full.txt` is not in the workspace, so the UAT line that produced exit 6 was not kept. The workaround that does package is `Tools/package.ps1 -SkipBuildEditor` (D-SKIP-EDITOR): Live Coding blocks UnrealBuildTool on the editor target while an editor is open, so packaging builds the Game target only. Exit code 6 itself is unexplained; it does not block later milestones. A clean log of a failing package without `-SkipBuildEditor` is still needed before this item can close.

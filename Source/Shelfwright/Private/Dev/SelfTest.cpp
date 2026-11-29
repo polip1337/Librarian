@@ -41,7 +41,8 @@ bool UShelfwrightSelfTestSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	const UWorld* World = Cast<UWorld>(Outer);
 	FString Mode;
 	return Super::ShouldCreateSubsystem(Outer) && World && World->IsGameWorld()
-		&& FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), Mode) && (Mode == TEXT("M2") || Mode == TEXT("M3"));
+		&& FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), Mode)
+		&& (Mode == TEXT("M2") || Mode == TEXT("M3") || Mode == TEXT("M4a"));
 }
 
 TStatId UShelfwrightSelfTestSubsystem::GetStatId() const
@@ -53,7 +54,18 @@ void UShelfwrightSelfTestSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
 	FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), ScenarioMode);
-	TimeoutLimit = (ScenarioMode == TEXT("M3")) ? 900.f : TimeoutSeconds;
+	if (ScenarioMode == TEXT("M3"))
+	{
+		TimeoutLimit = 900.f;
+	}
+	else if (ScenarioMode == TEXT("M4a"))
+	{
+		TimeoutLimit = 180.f;
+	}
+	else
+	{
+		TimeoutLimit = TimeoutSeconds;
+	}
 	SWLogCore(FString::Printf(TEXT("armed map=%s mode=%s, starts in %.0f s"), *InWorld.GetMapName(), *ScenarioMode, StartDelaySeconds));
 }
 
@@ -382,6 +394,11 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 	if (ScenarioMode == TEXT("M3"))
 	{
 		BuildStepsM3();
+		return;
+	}
+	if (ScenarioMode == TEXT("M4a"))
+	{
+		BuildStepsM4();
 		return;
 	}
 

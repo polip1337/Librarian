@@ -19,6 +19,7 @@
 #include "Shelfwright.h"
 #include "Shelving/LibraryStateSubsystem.h"
 #include "Shelving/ShelfRow.h"
+#include "Zones/ZoneGraphSubsystem.h"
 
 namespace
 {
@@ -881,9 +882,17 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 	{
 		return;
 	}
-	OutSave->Version = 1;
+	OutSave->Version = 2;
 	OutSave->Books.Reset();
 	OutSave->HeldOrder.Reset();
+	OutSave->OpenZones.Reset();
+	if (const UWorld* World = GetWorld())
+	{
+		if (const UZoneGraphSubsystem* Zones = World->GetSubsystem<UZoneGraphSubsystem>())
+		{
+			Zones->CaptureZones(OutSave->OpenZones);
+		}
+	}
 	OutSave->Books.Reserve(Records.Num());
 	for (int32 i = 0; i < Records.Num(); ++i)
 	{
@@ -912,7 +921,7 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 
 bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 {
-	if (!Save || Save->Version != 1)
+	if (!Save || Save->Version < 1 || Save->Version > 2)
 	{
 		UE_LOG(LogShelfwright, Warning, TEXT("BookStore: ApplySave rejected (null or version %d)"), Save ? Save->Version : -1);
 		return false;
@@ -1073,6 +1082,15 @@ bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 		SetInstance(i);
 	}
 	bIsmDirty = true;
+
+	// Version 1 leaves OpenZones empty, and an empty list means only the foyer.
+	if (UWorld* World = GetWorld())
+	{
+		if (UZoneGraphSubsystem* Zones = World->GetSubsystem<UZoneGraphSubsystem>())
+		{
+			Zones->ApplyZones(Save->OpenZones);
+		}
+	}
 	return bOk;
 }
 

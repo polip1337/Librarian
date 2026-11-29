@@ -110,6 +110,25 @@
     ],
     "additionalProperties": false
    }
+  },
+  "placement": {
+   "type": "object",
+   "properties": {
+    "units": {"type": "string"},
+    "floor_to_floor": {"type": "integer"},
+    "bookcase_pitch": {"type": "integer"},
+    "margin": {"type": "integer"},
+    "row_spacing": {"type": "integer"},
+    "shelf_height": {"type": "integer"},
+    "aabb_padding": {"type": "integer"},
+    "zones": {"type": "array", "minItems": 1},
+    "bookcases": {"type": "array", "minItems": 1},
+    "rows": {"type": "array", "minItems": 1},
+    "connectors": {"type": "array", "minItems": 1},
+    "plaques": {"type": "array", "minItems": 1}
+   },
+   "required": ["zones", "bookcases", "rows", "connectors", "plaques"],
+   "additionalProperties": true
   }
  },
  "required": [
@@ -117,7 +136,8 @@
   "note",
   "zones",
   "connectors",
-  "bookcases"
+  "bookcases",
+  "placement"
  ],
  "additionalProperties": false
 }
