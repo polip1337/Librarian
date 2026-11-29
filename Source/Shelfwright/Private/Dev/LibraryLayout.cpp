@@ -44,7 +44,7 @@ void ALibraryLayout::AddMarker(const FVector& WorldLocation, const FVector& Scal
 	Markers->AddInstance(World.GetRelativeTransform(Markers->GetComponentTransform()));
 }
 
-UTextRenderComponent* ALibraryLayout::MakeLabel(const FVector& WorldLocation, const FString& Label, float WorldSize)
+UTextRenderComponent* ALibraryLayout::MakeLabel(const FVector& WorldLocation, const FString& Label, float WorldSize, float YawDegrees)
 {
 	UTextRenderComponent* Text = NewObject<UTextRenderComponent>(this);
 	Text->SetupAttachment(LayoutRoot);
@@ -55,7 +55,8 @@ UTextRenderComponent* ALibraryLayout::MakeLabel(const FVector& WorldLocation, co
 	Text->SetVerticalAlignment(EVRTA_TextCenter);
 	Text->SetTextRenderColor(FColor(240, 236, 220));
 	Text->SetWorldSize(WorldSize);
-	Text->SetWorldLocationAndRotation(WorldLocation, FRotator(0.f, 0.f, 0.f));
+	// Yaw -90 points the text's +X toward -Y, into the foyer from the north wall.
+	Text->SetWorldLocationAndRotation(WorldLocation, FRotator(0.f, YawDegrees, 0.f));
 	Text->SetText(FText::FromString(Label));
 	HeldLabels.Add(Text);
 	return Text;
@@ -79,7 +80,14 @@ void ALibraryLayout::RefreshLabels()
 	{
 		if (PlaqueTexts[Index])
 		{
-			const FString Line = Zones->GetZoneName(PlaqueZones[Index]) + TEXT("\n") + Zones->GetProgressText(PlaqueZones[Index]);
+			FString Compact = Zones->GetProgressText(PlaqueZones[Index]);
+			Compact.ReplaceInline(TEXT("Locked: "), TEXT(""));
+			Compact.ReplaceInline(TEXT(" rows"), TEXT(""));
+			Compact.ReplaceInline(TEXT(", need high jump"), TEXT(" jump"));
+			Compact.ReplaceInline(TEXT(", need sprint"), TEXT(" sprint"));
+			Compact.ReplaceInline(TEXT(", need case "), TEXT(" "));
+			Compact.ReplaceInline(TEXT(", need 10 keystone cases"), TEXT(" stones"));
+			const FString Line = PlaqueZones[Index].ToString() + TEXT("  ") + Compact;
 			PlaqueTexts[Index]->SetText(FText::FromString(Line));
 		}
 	}
@@ -165,9 +173,9 @@ void ALibraryLayout::BeginPlay()
 	for (const FPlacedPlaque& Plaque : Graph.Plaques)
 	{
 		AddMarker(Plaque.Position, FVector(0.4, 0.15, 0.3));
-		const FString Caption = Zones->GetZoneName(Plaque.Zone) + TEXT("\n") + Zones->GetProgressText(Plaque.Zone);
+		// Zone id plus the gate line. Full names overlap at the 180 cm plaque pitch.
 		PlaqueZones.Add(Plaque.Zone);
-		PlaqueTexts.Add(MakeLabel(Plaque.Position + FVector(0.0, -30.0, 0.0), Caption, 16.f));
+		PlaqueTexts.Add(MakeLabel(Plaque.Position + FVector(0.0, -40.0, 0.0), Plaque.Zone.ToString(), 14.f, -90.f));
 	}
 
 	RefreshLabels();

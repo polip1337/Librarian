@@ -26,7 +26,7 @@ public:
 
 private:
 	void RefreshLabels();
-	UTextRenderComponent* MakeLabel(const FVector& WorldLocation, const FString& Label, float WorldSize);
+	UTextRenderComponent* MakeLabel(const FVector& WorldLocation, const FString& Label, float WorldSize, float YawDegrees = 0.f);
 	void AddMarker(const FVector& WorldLocation, const FVector& Scale);
 
 	UPROPERTY(VisibleAnywhere, Category = "Layout")

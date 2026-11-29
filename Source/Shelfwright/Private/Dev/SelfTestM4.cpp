@@ -3,6 +3,7 @@
 
 #include "Books/BookStoreSubsystem.h"
 #include "Dev/LibraryLayout.h"
+#include "Player/ShelfwrightCharacter.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "Misc/Paths.h"
@@ -113,7 +114,29 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM4()
 		});
 	};
 
-	Visit(TEXT("01_foyer.png"), SelfTestM4ZoneZ1, FVector::ZeroVector, FVector(400.0, 200.0, 120.0));
+	AddShot(TEXT("01_foyer.png"), [this](FString& Err)
+	{
+		UZoneGraphSubsystem* Zones = GetWorld()->GetSubsystem<UZoneGraphSubsystem>();
+		AShelfwrightCharacter* Player = GetPlayer();
+		if (!Zones || !Player || Zones->GetGraph().Plaques.Num() < 10)
+		{
+			Err = TEXT("foyer map plaques are missing");
+			return false;
+		}
+		// Middle plaque of the top row, viewed from inside the foyer (south of the north wall).
+		const FVector Board = Zones->GetGraph().Plaques[2].Position;
+		PlacePlayer(FVector(Board.X, Board.Y - 700.0, 0.0), 0.f, Board + FVector(0.0, 0.0, -40.0));
+		FString RowId;
+		double Distance = 0.0;
+		const bool bNear = SelfTestM4NearestRow(GetWorld(), Player->GetActorLocation(), RowId, Distance);
+		SWLogM4(FString::Printf(TEXT("nearest Z1 row=%s distance=%.1f plaques=%d"), *RowId, Distance, Zones->GetGraph().Plaques.Num()));
+		if (!bNear)
+		{
+			Err = FString::Printf(TEXT("no row within %.0f cm of the foyer map (nearest %s at %.1f)"), SelfTestM4NearLimitCm, *RowId, Distance);
+			return false;
+		}
+		return true;
+	});
 	Visit(TEXT("02_undercroft.png"), SelfTestM4ZoneZ4, FVector::ZeroVector, FVector(400.0, 200.0, 120.0));
 	Visit(TEXT("03_tower.png"), SelfTestM4ZoneZ5, FVector::ZeroVector, FVector(400.0, 200.0, 120.0));
 	Visit(TEXT("04_archive.png"), SelfTestM4ZoneZ10, FVector::ZeroVector, FVector(400.0, 200.0, 120.0));
