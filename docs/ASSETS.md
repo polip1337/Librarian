@@ -33,6 +33,8 @@ Price is "Free" for every row.
 | `own-controller-glyphs` | Controller glyphs drawn as short labels | Generated in `FlowRules.cpp` | own | Free | acquired | yes |
 | `own-endgame-bed` | Generated music and ambience bed, row chime | Generated in `EndgameSubsystem.cpp` | own | Free | acquired | yes |
 | `own-restoration-light` | Foyer restoration light and mix scalars (glow, dust, floor reveal) | Generated in `EndgameSubsystem.cpp` | own | Free | acquired | yes |
+| `own-m7b-bed` | MetaSound ambience and music (`MS_LibraryBed`) | `Tools/create_atmosphere_assets.py` | own | Free | acquired | yes (`Content/Shelfwright/Audio/MS_LibraryBed`) |
+| `own-m7b-fx` | Niagara row glow, dust, floor reveal, zone restoration | Our systems plus a copy of the engine Minimal emitter (D-M7B-EMITTER) | own | Free | acquired | yes (`Content/Shelfwright/FX/`) |
 | `freesound-cc0` | Freesound sounds, CC0 filter only | https://freesound.org/help/faq/ | CC0 | Free | planned | yes |
 | `fab-quixel-megascans-free` | Quixel Megascans library on Fab | https://quixel.com/news/update-megascans-are-going-free-again | Fab-Standard-Free | Free | planned | **no, local only** |
 | `fab-cigar-room-environment` | Cigar Room Environment, Hane Studios (39 meshes incl. book case, books, lamps) | https://www.fab.com/listings/4da78da6-44b3-4adf-8883-219fe17b44d4 | Fab-Standard-Free | Free | candidate, not downloaded | **no, local only** |

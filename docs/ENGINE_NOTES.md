@@ -94,6 +94,10 @@ UE 5.8 ships Common UI beside Enhanced Input (`Engine/Plugins/Runtime/CommonUI`)
 
 `USoundWaveProcedural` is an Engine class. Queueing PCM does not need the Metasound or Niagara modules. The mix numbers (completion, reverb, music, ambience, zone pitch, chime) are what the HUD and the `SW_AUDIO` log report. A MetaSound graph and Niagara systems remain editor assets (D-M7-AUDIO, D-M7-VFX).
 
+## M7b atmosphere assets (29 Nov 2026)
+
+`Tools/create_atmosphere_assets.py` builds `MS_LibraryBed` with `UMetaSoundBuilderSubsystem` (float pins `PrimaryOperand` / `AdditionalOperands`, audio gain via `UE.Multiply.Audio by Float`, filter `UE.One-Pole Low Pass Filter`). The same script creates empty Niagara systems. `-run=CreateAtmosphereFx` copies the engine Minimal emitter into each system (D-M7B-EMITTER). The PCM bed and the foyer light stay as fallbacks when those assets are missing (D-M7-AUDIO, D-M7-VFX).
+
 ## M8 achievements (29 Nov 2026)
 
 `Shelfwright.Build.cs` already defines `SHELFWRIGHT_WITH_STEAM` from the environment, default 0. The local backend is a plain C++ object. The Steam class is behind that flag and was not compiled in this build. No Online Subsystem login is required.

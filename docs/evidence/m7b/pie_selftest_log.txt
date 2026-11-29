@@ -1,0 +1,10 @@
+﻿SW_SELFTEST armed map=UEDPIE_0_L_Library mode=M7b, starts in 3 s
+SW_SELFTEST step 1/3 assets
+SW_SELFTEST bed=1 zones=10 glows=0 completion=0.000 reverb=0.150 gpu=NVIDIA GeForce RTX 5060 Ti frame=8.33ms
+SW_SELFTEST step 2/3 01_dust.png (view)
+SW_SELFTEST watch zones=10 frame=8.33ms gpu=NVIDIA GeForce RTX 5060 Ti
+SW_SELFTEST step 3/3 01_dust.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M7b/01_dust.png
+SW_SELFTEST screenshot 01_dust.png exists=1
+SW_SELFTEST screenshots_missing=0
+SW_SELFTEST_DONE result=PASS
