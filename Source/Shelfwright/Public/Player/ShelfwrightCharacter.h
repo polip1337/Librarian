@@ -13,6 +13,7 @@ class UInputAction;
 class UInputMappingContext;
 class UInteractionComponent;
 struct FInputActionValue;
+struct FInputActionInstance;
 
 /**
  * First-person player. Input assets (actions and the mapping context) are created at runtime in code, so no binary
@@ -60,6 +61,10 @@ public:
 	/** Inspect key held (default I, gamepad right shoulder): the HUD shows the top held book's details. */
 	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
 	void SetInspecting(bool bInInspecting);
+
+	/** Casts the spell whose hotkey in spells.json is this number (1 to 5). */
+	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
+	bool CastSpellHotkey(int32 Hotkey);
 
 	/** True while the Inspect key is held. The HUD panel also needs at least one held book. */
 	UPROPERTY(BlueprintReadOnly, Category = "Shelfwright")
@@ -125,6 +130,7 @@ private:
 	void OnSprintCompleted();
 	void OnInteract();
 	void OnThrow();
+	void OnSpellAction(const FInputActionInstance& Instance);
 	void OnRotateStack();
 	void OnToggleHints();
 	void OnToggleHelp();
@@ -152,6 +158,9 @@ private:
 	TObjectPtr<UInputAction> ToggleHelpAction;
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> InspectAction;
+
+	UPROPERTY()
+	TArray<TObjectPtr<UInputAction>> SpellActions;
 
 	bool bHintsEnabled = true;
 

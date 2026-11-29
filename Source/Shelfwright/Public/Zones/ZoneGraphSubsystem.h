@@ -28,6 +28,14 @@ public:
 
 	void NotifyValidRows(int32 Count);
 	void NotifyBookcaseComplete(FName Bookcase, bool bComplete);
+
+	/** A keystone or a Classic key granted this ability. Opens any gate that was waiting on it. */
+	void ApplyRewardAbility(FName Ability);
+
+	/**
+	 * Does not grant anything. Play grants come from keystones and Classic keys.
+	 * The developer console command Shelfwright.GrantAbility is the only leftover test grant.
+	 */
 	void GrantAbility(FName Ability);
 
 	/** Test only. Sets the valid-row counter and evaluates gates. Does not close a zone that is already open. */

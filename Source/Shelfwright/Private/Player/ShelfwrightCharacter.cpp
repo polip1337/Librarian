@@ -18,6 +18,7 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Player/HandStackComponent.h"
+#include "Progression/ProgressionSubsystem.h"
 #include "Player/InteractionComponent.h"
 #include "Shelfwright.h"
 #include "Shelving/LibraryStateSubsystem.h"
@@ -75,6 +76,25 @@ FRotator AShelfwrightCharacter::GetAimRotation() const
 void AShelfwrightCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (const UProgressionSubsystem* Progression = GetWorld() ? GetWorld()->GetSubsystem<UProgressionSubsystem>() : nullptr)
+	{
+		if (Progression->IsLoaded())
+		{
+			const FProgressionRules& Rules = Progression->GetRules();
+			if (HandStack)
+			{
+				HandStack->Capacity = Rules.CarryCapacity();
+			}
+			if (UCharacterMovementComponent* Movement = GetCharacterMovement())
+			{
+				Movement->JumpZVelocity = Rules.JumpZ();
+				if (!Rules.HasAbility(FName(TEXT("sprint"))))
+				{
+					Movement->MaxWalkSpeed = Rules.WalkSpeed();
+				}
+			}
+		}
+	}
 	UpdateHints();
 }
 
@@ -341,6 +361,15 @@ void AShelfwrightCharacter::BuildInputAssets()
 	Context->MapKey(ToggleHelpAction, EKeys::F1);
 	Context->MapKey(InspectAction, EKeys::I);
 	Context->MapKey(InspectAction, EKeys::Gamepad_RightShoulder);
+
+	SpellActions.Reset();
+	const FKey SpellKeys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five};
+	for (int32 Index = 0; Index < UE_ARRAY_COUNT(SpellKeys); ++Index)
+	{
+		UInputAction* Action = MakeAction(*FString::Printf(TEXT("IA_Spell%d"), Index + 1), EInputActionValueType::Boolean);
+		SpellActions.Add(Action);
+		Context->MapKey(Action, SpellKeys[Index]);
+	}
 }
 
 void AShelfwrightCharacter::ApplyMappingContext()
@@ -388,6 +417,10 @@ void AShelfwrightCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
 	Input->BindAction(ToggleHintsAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHints);
 	Input->BindAction(ToggleHelpAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHelp);
 	Input->BindAction(InspectAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnInspectStarted);
+	for (const TObjectPtr<UInputAction>& Action : SpellActions)
+	{
+		Input->BindAction(Action, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnSpellAction);
+	}
 	Input->BindAction(InspectAction, ETriggerEvent::Completed, this, &AShelfwrightCharacter::OnInspectCompleted);
 }
 
@@ -439,12 +472,19 @@ void AShelfwrightCharacter::OnJumpCompleted()
 
 void AShelfwrightCharacter::OnSprintStarted()
 {
-	GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
+	const UProgressionSubsystem* Progression = GetWorld() ? GetWorld()->GetSubsystem<UProgressionSubsystem>() : nullptr;
+	if (!Progression || !Progression->IsLoaded() || !Progression->GetRules().HasAbility(FName(TEXT("sprint"))))
+	{
+		return;
+	}
+	GetCharacterMovement()->MaxWalkSpeed = Progression->GetRules().SprintSpeed();
 }
 
 void AShelfwrightCharacter::OnSprintCompleted()
 {
-	GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+	const UProgressionSubsystem* Progression = GetWorld() ? GetWorld()->GetSubsystem<UProgressionSubsystem>() : nullptr;
+	const float Speed = (Progression && Progression->IsLoaded()) ? Progression->GetRules().WalkSpeed() : WalkSpeed;
+	GetCharacterMovement()->MaxWalkSpeed = Speed;
 }
 
 void AShelfwrightCharacter::OnInteract()
@@ -455,6 +495,46 @@ void AShelfwrightCharacter::OnInteract()
 void AShelfwrightCharacter::OnThrow()
 {
 	ThrowTop();
+}
+
+void AShelfwrightCharacter::OnSpellAction(const FInputActionInstance& Instance)
+{
+	const UInputAction* Action = Instance.GetSourceAction();
+	const int32 Index = SpellActions.IndexOfByKey(Action);
+	if (Index != INDEX_NONE)
+	{
+		CastSpellHotkey(Index + 1);
+	}
+}
+
+bool AShelfwrightCharacter::CastSpellHotkey(int32 Hotkey)
+{
+	UProgressionSubsystem* Progression = GetWorld() ? GetWorld()->GetSubsystem<UProgressionSubsystem>() : nullptr;
+	if (!Progression || !Progression->IsLoaded())
+	{
+		return false;
+	}
+	const FName SpellId = Progression->GetRules().SpellForHotkey(Hotkey);
+	TArray<FSpellSubject> Books;
+	if (const UBookStoreSubsystem* Store = GetBookStore())
+	{
+		for (const FBookRecord& Record : Store->GetRecords())
+		{
+			FSpellSubject& Subject = Books.AddDefaulted_GetRef();
+			Subject.Id = Record.Id;
+			Subject.State = Record.State;
+			Subject.Location = Record.Rest.GetLocation();
+			Subject.RowId = Record.RowId;
+			Subject.Slot = Record.Slot;
+		}
+	}
+	TArray<FSpellShelf> Shelves;
+	FSpellCastResult Result;
+	const FName Aimed = (HandStack && HandStack->Top()) ? HandStack->Top()->BookId.SeriesId : NAME_None;
+	const bool bCast = Progression->GetRules().Cast(SpellId, Books, Shelves, Aimed, GetEyeLocation(), GetEyeLocation() + GetAimRotation().Vector() * 200.f, Result);
+	UE_LOG(LogShelfwright, Display, TEXT("SW_SPELL %s cast=%d moved=%d skipped_shelved=%d highlighted=%d valid=%d reason=%s"),
+		*SpellId.ToString(), bCast ? 1 : 0, Result.MovedLoose, Result.SkippedShelved, Result.Highlighted, Result.bRowValid ? 1 : 0, *Result.Reason);
+	return bCast;
 }
 
 void AShelfwrightCharacter::OnRotateStack()

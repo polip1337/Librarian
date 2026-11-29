@@ -50,6 +50,17 @@
    "classic_level_cost": {
     "type": "string",
     "minLength": 1
+   },
+   "major": {
+    "type": "boolean"
+   },
+   "loose_books_per_level": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "radius_cm": {
+    "type": "integer",
+    "minimum": 0
    }
   },
   "required": [
@@ -60,7 +71,10 @@
    "expanded_max_level",
    "classic_unlock_rows",
    "pacing_target_rows",
-   "classic_level_cost"
+   "classic_level_cost",
+   "major",
+   "loose_books_per_level",
+   "radius_cm"
   ],
   "additionalProperties": false
  },

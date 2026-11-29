@@ -94,12 +94,17 @@ void UZoneGraphSubsystem::NotifyBookcaseComplete(FName Bookcase, bool bComplete)
 	}
 }
 
-void UZoneGraphSubsystem::GrantAbility(FName Ability)
+void UZoneGraphSubsystem::ApplyRewardAbility(FName Ability)
 {
 	if (Gates)
 	{
 		Gates->GrantAbility(Ability);
 	}
+}
+
+void UZoneGraphSubsystem::GrantAbility(FName Ability)
+{
+	UE_LOG(LogShelfwright, Warning, TEXT("GrantAbility(%s) does nothing. Play grants come from keystones and Classic keys. Developers use Shelfwright.GrantAbility."), *Ability.ToString());
 }
 
 void UZoneGraphSubsystem::SetValidRowCountForTest(int32 Count)

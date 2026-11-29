@@ -226,8 +226,11 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
                    "cover_color": s["cover_color"], "starter": s["starter"], "decoy_section": s["decoy_section"]} for s in series]
     spells = [{"id": s["id"], "cooldown_s": s["cooldown_s"], "hotkey": s["hotkey"], "classic_max_level": D.SPELL_MAX_LEVEL_CLASSIC,
                "expanded_max_level": D.SPELL_MAX_LEVEL_EXPANDED, "classic_unlock_rows": s["classic_unlock_rows"],
-               "pacing_target_rows": {"min": s["target"][0], "max": s["target"][1]}, "classic_level_cost": "level_number"}
+               "pacing_target_rows": {"min": s["target"][0], "max": s["target"][1]}, "classic_level_cost": "level_number",
+               "major": bool(s["major"]), "loose_books_per_level": int(s["loose_books_per_level"]),
+               "radius_cm": int(s["radius_cm"])}
               for s in D.SPELLS]
+    progression = dict(D.PROGRESSION)
     keys = [
         {"id": "key_high_jump", "grants": "high_jump", "classic_only": True},
         {"id": "key_sprint", "grants": "sprint", "classic_only": True},
@@ -270,6 +273,7 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
         "sections.json": sections, "series.json": series_out, "books.json": books, "rows.json": rows,
         "zones.json": zones, "bookcases.json": bookcases, "gates.json": gates, "connectors.json": build_connectors(),
         "rewards.json": rewards, "layout_graph.json": layout, "spells.json": spells, "keys.json": keys,
+        "progression.json": progression,
         "evaluation.json": evaluation, "achievements.json": achievements, "catalogue_blurbs.json": blurbs,
         "traps.json": D.TRAPS,
     }

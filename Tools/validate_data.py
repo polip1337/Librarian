@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 from shelfwright import design  # noqa: E402
 
 FILES = ["sections", "series", "books", "rows", "zones", "bookcases", "gates", "connectors", "rewards", "layout_graph",
-         "spells", "keys", "evaluation", "achievements", "catalogue_blurbs", "traps", "manifest"]
+         "spells", "keys", "progression", "evaluation", "achievements", "catalogue_blurbs", "traps", "manifest"]
 
 
 def load(data: Path, name: str):

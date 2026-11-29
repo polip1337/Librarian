@@ -7,6 +7,7 @@
 #include "Engine/Font.h"
 #include "Engine/World.h"
 #include "Player/HandStackComponent.h"
+#include "Progression/ProgressionSubsystem.h"
 #include "Player/InteractionComponent.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelving/LibraryStateSubsystem.h"
@@ -56,6 +57,23 @@ void AShelfwrightHUD::DrawHUD()
 			Y += LineHeight;
 			DrawText(FString::Printf(TEXT("Books on shelves: %d"), State->GetShelvedBookCount()), White, X, Y, Font);
 			Y += LineHeight;
+		}
+	}
+
+	if (const UWorld* World = GetWorld())
+	{
+		if (const UProgressionSubsystem* Progression = World->GetSubsystem<UProgressionSubsystem>())
+		{
+			if (Progression->IsLoaded())
+			{
+				TArray<FString> Lines;
+				Progression->GetRules().SpellReadout(Lines);
+				for (const FString& Line : Lines)
+				{
+					DrawText(Line, Gold, X, Y, Font);
+					Y += LineHeight;
+				}
+			}
 		}
 	}
 
