@@ -11,6 +11,7 @@
 #include "Player/InteractionComponent.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelving/LibraryStateSubsystem.h"
+#include "Endgame/EndgameSubsystem.h"
 #include "Flow/FlowRules.h"
 #include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Flow/ShelfwrightUserSettings.h"
@@ -100,6 +101,19 @@ void AShelfwrightHUD::DrawHUD()
 			Y += LineHeight;
 			DrawText(FString::Printf(TEXT("Books on shelves: %d"), State->GetShelvedBookCount()), White, X, Y, Font);
 			Y += LineHeight;
+		}
+		if (const UEndgameSubsystem* Endgame = World->GetSubsystem<UEndgameSubsystem>())
+		{
+			const FAtmosphereMix& Mix = Endgame->GetMix();
+			DrawText(FString::Printf(TEXT("Grade %s  %s"), *Endgame->GetGrade(), *Endgame->GetDoorText()), Gold, X, Y, Font, TextScale);
+			Y += LineHeight;
+			DrawText(FString::Printf(TEXT("Audio %.0f%%  reverb %.2f  %s"), Mix.Completion * 100.f, Mix.Reverb, *Mix.Zone.ToString()), White, X, Y, Font, TextScale);
+			Y += LineHeight;
+			if (!Endgame->GetLastEnding().IsEmpty())
+			{
+				DrawText(FString::Printf(TEXT("Ending: %s"), *Endgame->GetLastEnding()), Gold, X, Y, Font, TextScale);
+				Y += LineHeight;
+			}
 		}
 	}
 
