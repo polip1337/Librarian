@@ -1,0 +1,40 @@
+﻿[2026.11.28-23.29.47:848][  0]LogRHI: Display: Encountered a new compute PSO: 4089058298 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:858][  0]LogRHI: Display: Encountered a new graphics PSO: 1452607166 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:864][  0]LogRHI: Display: Encountered a new graphics PSO: 63124271 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:865][  0]LogRHI: Display: Encountered a new graphics PSO: 4091300074 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:865][  0]LogRHI: Display: Encountered a new graphics PSO: 1401613799 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:866][  0]LogRHI: Display: Encountered a new graphics PSO: 3274039881 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:867][  0]LogRHI: Display: Encountered a new graphics PSO: 3319736850 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:870][  0]LogRHI: Display: Encountered a new graphics PSO: 2110166719 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:876][  1]LogRHI: Display: Encountered a new graphics PSO: 3592284792 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:879][  1]LogRHI: Display: Encountered a new graphics PSO: 1364659250 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:879][  1]LogRHI: Display: Encountered a new graphics PSO: 1174277617 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:879][  1]LogRHI: Display: Encountered a new graphics PSO: 1886310967 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:880][  1]LogRHI: Display: Encountered a new graphics PSO: 2831403357 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:881][  1]LogRHI: Display: Encountered a new graphics PSO: 3887415891 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:881][  1]LogRHI: Display: Encountered a new graphics PSO: 3260711694 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:882][  1]LogRHI: Display: ShaderPipelineCache: Paused Batching. 1
+[2026.11.28-23.29.47:882][  1]LogPakFile: AllPaks IndexSizes: DirectoryHashSize=32, PathHashSize=16, EntriesSize=24576, DirTreeIndexSize=161428, TotalSize=186052
+[2026.11.28-23.29.47:883][  1]LogRHI: Display: ShaderPipelineCache: Resumed Batching. 0
+[2026.11.28-23.29.47:891][  1]LogRHI: Display: ShaderPipelineCache: Batching Resumed.
+[2026.11.28-23.29.47:892][  1]LogInit: Running DelayedAutoRegister Phase EndOfEngineInit
+[2026.11.28-23.29.47:892][  1]LogInit: Display: Engine is initialized. Leaving FEngineLoop::Init()
+[2026.11.28-23.29.47:893][  1]LogLoad: (Engine Initialization) Total time: 3.33 seconds
+[2026.11.28-23.29.47:893][  1]LogContentStreaming: Texture pool size now 1000 MB
+[2026.11.28-23.29.47:894][  1]LogCsvProfiler: Display: Metadata set : streamingpoolsizemb="1000"
+[2026.11.28-23.29.47:894][  1]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.11.28-23.29.47:895][  1]LogTrace: Display: Control listening on port 1985
+[2026.11.28-23.29.47:915][  2]LogRHI: Display: Encountered a new graphics PSO: 498360400 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:917][  2]LogRHI: Display: Encountered a new graphics PSO: 4293541735 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:926][  2]LogRHI: Display: Encountered a new graphics PSO: 906350611 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:927][  2]LogRHI: Display: Encountered a new graphics PSO: 2555770016 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:928][  2]LogRHI: Display: Encountered a new graphics PSO: 233115735 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:929][  2]LogRHI: Display: Encountered a new graphics PSO: 2336161775 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:930][  2]LogRHI: Display: Encountered a new graphics PSO: 695578701 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:933][  3]LogRHI: Display: Encountered a new graphics PSO: 3439575345 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:933][  3]LogRHI: Display: Encountered a new graphics PSO: 186636300 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:934][  3]LogRHI: Display: Encountered a new graphics PSO: 417142886 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:935][  3]LogRHI: Display: Encountered a new graphics PSO: 2677538348 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:935][  3]LogRHI: Display: Encountered a new graphics PSO: 3199082537 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:936][  3]LogRHI: Display: Encountered a new graphics PSO: 1711487811 (PSOPrecacheState: Missed)
+[2026.11.28-23.29.47:936][  3]LogRHI: Display: Encountered a new graphics PSO: 2638880761 (PSOPrecacheState: Missed)

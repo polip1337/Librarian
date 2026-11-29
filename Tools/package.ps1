@@ -1,10 +1,11 @@
-# UNVERIFIED: written on Linux, never executed. Cooks and packages a Win64 build with RunUAT.
+# Verified on Windows 5.8.4 (see docs/evidence/m0). Cooks and packages a Win64 build with RunUAT.
 param(
     [string]$EngineRoot,
     [ValidateSet('Development', 'Shipping')][string]$Configuration = 'Development',
     [string]$Map,
     [string]$ArchiveDir,
-    [switch]$WithSteam
+    [switch]$WithSteam,
+    [switch]$SkipBuildEditor   # use when the editor target is already built or an open editor has Live Coding on
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'ue-env.ps1')
@@ -22,6 +23,7 @@ $uatArgs = @(
     "-archivedirectory=$ArchiveDir", '-utf8output'
 )
 if ($Map) { $uatArgs += "-map=$Map" }
+if ($SkipBuildEditor) { $uatArgs += '-SkipBuildEditor' }
 
 & $uat @uatArgs 2>&1 | Tee-Object -FilePath $log
 $code = $LASTEXITCODE

@@ -17,6 +17,9 @@ public class Shelfwright : ModuleRules
 			"EnhancedInput"
 		});
 
+		// Used by the M0b / M0c measurement harness (Private/Bench): GPU frame time and adapter name.
+		PrivateDependencyModuleNames.AddRange(new string[] { "RHI", "RenderCore" });
+
 		bool bWithSteam = Environment.GetEnvironmentVariable("SHELFWRIGHT_WITH_STEAM") == "1";
 		PublicDefinitions.Add("SHELFWRIGHT_WITH_STEAM=" + (bWithSteam ? "1" : "0"));
 		if (bWithSteam)

@@ -1,4 +1,4 @@
-# Shelfwright: project plan (v2)
+﻿# Shelfwright: project plan (v2)
 
 Status: **v2, 28 Nov 2026.** Revised after the owner's decisions D1 to D8 and after the repository gained the owner's Unreal project. M0 is built (written, not compiled) and the engine-independent part of M1 (generator, validator, solver, tests, CI) is built and passing. Records: `docs/DECISIONS.md`, `docs/ASSUMPTIONS.md`, `docs/ENV.md`, `docs/ENGINE_NOTES.md`, `docs/ASSETS.md`, `docs/HUMAN_TODO.md`.
 
@@ -630,15 +630,15 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 
 **M0: Foundations.** Parent model: Sonnet 5.5; Fable for the closing review.
 - Cloud (done, UNVERIFIED-COMPILE where C++): `.gitignore`/`.gitattributes` additions, `AGENTS.md`, six rules, five subagent files, `.clangd`, `docs/` records, `Tools/*.ps1`, `Source/` for both modules and both `Target.cs` files, `.uproject` modules and plugins, `Config` edits (D2), asset register and licence guard, Content skeleton.
-- PC (open): confirm the engine version, install Visual Studio and MSVC 14.50, generate project files, build the editor target, open the editor, enable and start Unreal MCP, `GenerateClientConfig Cursor`, "list toolsets", package an empty map, subagent smoke test, resolve E11, E12, E14, E22 and E24 in `docs/ENGINE_NOTES.md`.
+- **PC status 29 Nov 2026: done and verified except the Cursor GUI items (`GenerateClientConfig Cursor`, subagent models); see `docs/evidence/m0/README.md` and `docs/ENGINE_NOTES.md`.** Original wording of the open item: confirm the engine version, install Visual Studio and MSVC 14.50, generate project files, build the editor target, open the editor, enable and start Unreal MCP, `GenerateClientConfig Cursor`, "list toolsets", package an empty map, subagent smoke test, resolve E11, E12, E14, E22 and E24 in `docs/ENGINE_NOTES.md`.
 - Accept: Python tests pass in CI (Cloud). Clean build; editor opens; MCP answers "list toolsets"; an empty map packages; each subagent's actual model is recorded (PC).
 
-**M0b: Risk spike.** Parent model: Fable for the decision, Sonnet for the prototype. Not started; waits for the human.
+**M0b: Risk spike.** Parent model: Fable for the decision, Sonnet for the prototype. **Status 29 Nov 2026: measured on a 5060 Ti; pooled swap adopted provisionally (D-SPIKE-B). Results: `docs/spikes/M0_RESULTS.md`. Open: a 2060-class run, outlines with Nanite, and the 30 ms first-swap frame.**
 - Cloud: prototype source for the book store and representation swap; a measurement plan.
 - PC: greybox hall with 3,072 books; measurements for each tier in 5.5.
 - Accept (all PC): a recorded decision in `docs/ENGINE_NOTES.md` covering the four questions in 5.4; at least 60 fps at 1080p on the Standard tier with all books scattered while walking, picking up and throwing; fewer than about 300 awake bodies; no hitch on pickup.
 
-**M0c: Lighting and hardware spike (D2).** Parent model: Fable for the decision, Sonnet for the test map. Not started.
+**M0c: Lighting and hardware spike (D2).** Parent model: Fable for the decision, Sonnet for the test map. **Status 29 Nov 2026: lighting matrix measured on a 5060 Ti at 1080p; provisional light budget set (D-LIGHT-BUDGET). Results: `docs/spikes/M0_RESULTS.md`. Open: 2060 and GTX 1080 class runs, Substrate, MegaLights (needs ray tracing).**
 - PC: one representative library room with Nanite shelves and books; Lumen Lite, Virtual Shadow Maps, the candle rule and Substrate on and off; measure `stat unit`, `stat gpu` and Unreal Insights on an RTX 2060 / RX 6600 class card (Standard) and on a GTX 1080 class card if available (Compat).
 - Accept: recorded numbers and decisions in `docs/ENGINE_NOTES.md`: the real-light budget per view, whether Substrate stays, whether Lumen Lite holds 60 fps at 1080p on Standard, and the Compat approach (or a statement that Compat is dropped). High (MegaLights) is checked once on a capable card.
 
@@ -771,3 +771,4 @@ Resolved by the owner (D1 to D8) and by agent defaults (⚠): see `docs/DECISION
 | 9 Who runs PC steps | ⚠ A local Cursor session on the Windows PC, or the owner running `Tools/*.ps1`. |
 
 The human's next steps, in order, are in `docs/HUMAN_TODO.md`.
+

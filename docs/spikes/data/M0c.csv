@@ -1,0 +1,28 @@
+# mode=M0c variant=B
+# adapter=NVIDIA GeForce RTX 5060 Ti
+# build_config=Development
+# resolution=1920x1080
+scene,phase,frames,avg_ms,p50_ms,p99_ms,max_ms,gpu_avg_ms,gpu_max_ms,awake_avg,awake_max,extra
+# reflection_method_project=1 substrate=1 ray_tracing=0
+gi0_L0_vsm1_sp100,walk,1766,4.532,4.460,7.133,8.586,3.432,5.264,0.000,0.000,gi=0;lights=0;vsm=1;sp=100;dgi=0;fg=1;vsm_cvar=1;sp_cvar=100
+gi0_L4_vsm1_sp100,walk,1407,5.690,5.665,8.434,9.459,4.643,6.207,0.000,0.000,gi=0;lights=4;vsm=1;sp=100;dgi=0;fg=1;vsm_cvar=1;sp_cvar=100
+gi0_L8_vsm1_sp100,walk,1150,6.962,6.982,9.656,10.459,5.887,8.006,0.000,0.000,gi=0;lights=8;vsm=1;sp=100;dgi=0;fg=1;vsm_cvar=1;sp_cvar=100
+gi0_L16_vsm1_sp100,walk,862,9.290,9.403,12.129,12.863,8.169,10.902,0.000,0.000,gi=0;lights=16;vsm=1;sp=100;dgi=0;fg=1;vsm_cvar=1;sp_cvar=100
+gi0_L32_vsm1_sp100,walk,596,13.448,13.572,16.868,18.648,12.260,15.678,0.000,0.000,gi=0;lights=32;vsm=1;sp=100;dgi=0;fg=1;vsm_cvar=1;sp_cvar=100
+gi1_L0_vsm1_sp100,walk,1262,6.351,6.313,10.417,12.350,4.955,6.495,0.000,0.000,gi=1;lights=0;vsm=1;sp=100;dgi=1;fg=0;vsm_cvar=1;sp_cvar=100
+gi1_L4_vsm1_sp100,walk,1057,7.572,7.548,11.737,12.554,6.158,8.175,0.000,0.000,gi=1;lights=4;vsm=1;sp=100;dgi=1;fg=0;vsm_cvar=1;sp_cvar=100
+gi1_L8_vsm1_sp100,walk,888,9.022,9.056,13.158,14.342,7.611,9.651,0.000,0.000,gi=1;lights=8;vsm=1;sp=100;dgi=1;fg=0;vsm_cvar=1;sp_cvar=100
+gi1_L16_vsm1_sp100,walk,679,11.802,11.926,16.290,17.146,10.348,12.772,0.000,0.000,gi=1;lights=16;vsm=1;sp=100;dgi=1;fg=0;vsm_cvar=1;sp_cvar=100
+gi1_L32_vsm1_sp100,walk,516,15.519,15.644,19.663,20.399,14.063,16.695,0.000,0.000,gi=1;lights=32;vsm=1;sp=100;dgi=1;fg=0;vsm_cvar=1;sp_cvar=100
+gi2_L0_vsm1_sp100,walk,1014,7.901,7.860,11.898,13.526,6.442,8.144,0.000,0.000,gi=2;lights=0;vsm=1;sp=100;dgi=1;fg=1;vsm_cvar=1;sp_cvar=100
+gi2_L4_vsm1_sp100,walk,875,9.155,9.117,13.643,14.311,7.649,9.540,0.000,0.000,gi=2;lights=4;vsm=1;sp=100;dgi=1;fg=1;vsm_cvar=1;sp_cvar=100
+gi2_L8_vsm1_sp100,walk,753,10.644,10.655,15.049,16.193,9.150,11.907,0.000,0.000,gi=2;lights=8;vsm=1;sp=100;dgi=1;fg=1;vsm_cvar=1;sp_cvar=100
+gi2_L16_vsm1_sp100,walk,600,13.352,13.434,17.240,18.718,11.847,14.167,0.000,0.000,gi=2;lights=16;vsm=1;sp=100;dgi=1;fg=1;vsm_cvar=1;sp_cvar=100
+gi2_L32_vsm1_sp100,walk,480,16.688,16.825,21.859,23.297,15.189,18.967,0.000,0.000,gi=2;lights=32;vsm=1;sp=100;dgi=1;fg=1;vsm_cvar=1;sp_cvar=100
+gi0_L8_vsm0_sp100,walk,1152,6.950,6.931,7.997,8.766,5.753,7.208,0.000,0.000,gi=0;lights=8;vsm=0;sp=100;dgi=0;fg=1;vsm_cvar=0;sp_cvar=100
+gi1_L8_vsm0_sp100,walk,912,8.784,8.789,10.081,10.634,7.198,8.561,0.000,0.000,gi=1;lights=8;vsm=0;sp=100;dgi=1;fg=0;vsm_cvar=0;sp_cvar=100
+gi2_L8_vsm0_sp100,walk,781,10.265,10.235,11.564,12.403,8.702,10.276,0.000,0.000,gi=2;lights=8;vsm=0;sp=100;dgi=1;fg=1;vsm_cvar=0;sp_cvar=100
+gi0_L8_vsm1_sp75,walk,1522,5.261,5.271,8.023,9.145,4.215,6.060,0.000,0.000,gi=0;lights=8;vsm=1;sp=75;dgi=0;fg=1;vsm_cvar=1;sp_cvar=75
+gi1_L8_vsm1_sp75,walk,1142,7.010,6.998,11.295,12.304,5.603,7.401,0.000,0.000,gi=1;lights=8;vsm=1;sp=75;dgi=1;fg=0;vsm_cvar=1;sp_cvar=75
+gi2_L8_vsm1_sp75,walk,998,8.024,8.012,12.675,13.729,6.508,8.042,0.000,0.000,gi=2;lights=8;vsm=1;sp=75;dgi=1;fg=1;vsm_cvar=1;sp_cvar=75
+# vram_baseline_mb=6379 vram_peak_mb=8794 vram_delta_mb=2415 gpu_util_peak_pct=95 sm_clock_mhz_min=2685 sm_clock_mhz_max=2782 power_peak_w=176 temp_peak_c=79
