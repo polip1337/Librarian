@@ -1,0 +1,33 @@
+# Japanese stub. Keys match English. Text is a loadable placeholder.
+title,[ja] Shelfwright
+new_game,[ja] New game
+continue,[ja] Continue
+slots,[ja] Save slots
+settings,[ja] Settings
+quit,[ja] Quit
+back,[ja] Back
+slot,[ja] Slot
+variant_expanded,[ja] Expanded
+variant_classic,[ja] Classic
+quality_low,[ja] Quality: low
+quality_medium,[ja] Quality: medium
+quality_high,[ja] Quality: high
+quality_epic,[ja] Quality: epic
+fov,[ja] Field of view
+vol_master,[ja] Master volume
+vol_music,[ja] Music
+vol_effects,[ja] Effects
+vol_ambient,[ja] Ambient
+vignette,[ja] Vignette
+head_bob,[ja] Head bobbing
+invert,[ja] Invert mouse
+vsync,[ja] V-Sync
+tutorial,[ja] Tutorial prompts
+autosave,[ja] Autosave
+ghost,[ja] Placement ghost
+reduced_motion,[ja] Reduced motion
+contrast,[ja] High contrast
+sprint_toggle,[ja] Sprint is a toggle
+tut_move,[ja] Walk with the movement keys and look around.
+tut_pickup,[ja] Pick up a loose book with the interact key.
+tut_shelf,[ja] Place the book in the matching empty slot.

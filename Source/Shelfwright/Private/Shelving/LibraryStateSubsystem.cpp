@@ -1,6 +1,7 @@
 #include "Shelving/LibraryStateSubsystem.h"
 
 #include "Engine/World.h"
+#include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Shelving/ShelfRow.h"
 
 bool ULibraryStateSubsystem::ShouldCreateSubsystem(UObject* Outer) const
@@ -27,6 +28,10 @@ void ULibraryStateSubsystem::NotifyRowValidityChanged(AShelfRow* Row, bool bNowV
 	if (bNowValid)
 	{
 		OnRowValid.Broadcast(Row);
+		if (UShelfwrightFlowSubsystem* Flow = GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>())
+		{
+			Flow->QueueAutosave();
+		}
 	}
 }
 

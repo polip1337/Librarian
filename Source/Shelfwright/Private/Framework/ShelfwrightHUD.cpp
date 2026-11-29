@@ -11,6 +11,9 @@
 #include "Player/InteractionComponent.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelving/LibraryStateSubsystem.h"
+#include "Flow/ShelfwrightFlowSubsystem.h"
+#include "Flow/ShelfwrightUserSettings.h"
+#include "Shelving/ShelfRow.h"
 
 void AShelfwrightHUD::DrawHUD()
 {
@@ -25,12 +28,51 @@ void AShelfwrightHUD::DrawHUD()
 	const float CenterY = Canvas->ClipY * 0.5f;
 	const FLinearColor White(1.f, 1.f, 1.f, 0.9f);
 	const FLinearColor Gold(1.f, 0.82f, 0.25f, 1.f);
-
-	// Crosshair: a small plus sign.
-	DrawRect(White, CenterX - 8.f, CenterY - 1.f, 16.f, 2.f);
-	DrawRect(White, CenterX - 1.f, CenterY - 8.f, 2.f, 16.f);
-
+	float TextScale = 1.f;
+	bool bContrast = false;
+	bool bShapes = true;
+	FString Tutorial;
+	FString Glyphs;
+	if (const UWorld* World = GetWorld())
+	{
+		if (const UShelfwrightFlowSubsystem* Flow = World->GetSubsystem<UShelfwrightFlowSubsystem>())
+		{
+			if (const UShelfwrightUserSettings* Settings = Flow->GetSettings())
+			{
+				TextScale = Settings->TextScale;
+				bContrast = Settings->bHighContrast;
+				bShapes = Settings->bShapeMarkers;
+				if (Settings->bTutorialPrompts)
+				{
+					const TCHAR* Keys[] = {TEXT("tut_move"), TEXT("tut_pickup"), TEXT("tut_shelf")};
+					const int32 Step = FMath::Clamp(Settings->TutorialStep, 0, 2);
+					Tutorial = Flow->Text(Keys[Step]);
+				}
+			}
+			Glyphs = Flow->GlyphLine();
+		}
+	}
+	const float Hair = bContrast ? 4.f : 2.f;
 	const AShelfwrightCharacter* Character = Cast<AShelfwrightCharacter>(GetOwningPawn());
+
+	// Crosshair: a small plus sign. High contrast uses a thicker bar and a dark plate.
+	if (bContrast)
+	{
+		DrawRect(FLinearColor::Black, CenterX - 14.f, CenterY - 14.f, 28.f, 28.f);
+	}
+	DrawRect(White, CenterX - 8.f, CenterY - Hair * 0.5f, 16.f, Hair);
+	DrawRect(White, CenterX - Hair * 0.5f, CenterY - 8.f, Hair, 16.f);
+	if (bShapes && Character)
+	{
+		FString Mark = TEXT("triangle");
+		if (Character->Interaction && Character->HandStack && Character->HandStack->Top() && Character->Interaction->AimedRow)
+		{
+			const int32 Expected = Character->Interaction->AimedRow->GetExpectedSlot(Character->HandStack->Top()->BookId);
+			Mark = (Expected == Character->Interaction->AimedSlot) ? TEXT("circle") : TEXT("square");
+		}
+		DrawText(Mark, Gold, CenterX + 18.f, CenterY - 8.f, Font, TextScale);
+	}
+
 
 	// Prompt under the crosshair.
 	if (Character && Character->Interaction && !Character->Interaction->PromptText.IsEmpty())
@@ -111,7 +153,15 @@ void AShelfwrightHUD::DrawHUD()
 	const FString Help = bShowHelp
 		? TEXT("WASD move   Shift sprint   Space jump   E pick up / shelve   LMB throw   Q rotate stack   I inspect   H hints   F1 hide help")
 		: TEXT("F1 help");
-	DrawText(Help, FLinearColor(1.f, 1.f, 1.f, 0.7f), 16.f, Canvas->ClipY - 32.f, Font);
+	DrawText(Help, FLinearColor(1.f, 1.f, 1.f, 0.7f), 16.f, Canvas->ClipY - 32.f, Font, TextScale);
+	if (!Tutorial.IsEmpty())
+	{
+		DrawText(Tutorial, Gold, 16.f, Canvas->ClipY - 56.f, Font, TextScale);
+	}
+	if (!Glyphs.IsEmpty())
+	{
+		DrawText(Glyphs, White, Canvas->ClipX - 280.f, 16.f, Font, TextScale);
+	}
 }
 
 void AShelfwrightHUD::DrawInspectPanel(const ABook& Book)

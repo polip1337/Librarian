@@ -11,6 +11,7 @@ class UCameraComponent;
 class UHandStackComponent;
 class UInputAction;
 class UInputMappingContext;
+class UStaticMeshComponent;
 class UInteractionComponent;
 struct FInputActionValue;
 struct FInputActionInstance;
@@ -66,6 +67,17 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
 	bool CastSpellHotkey(int32 Hotkey);
 
+	/** Takes every filled slot of the aimed row, until the hand is full. */
+	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
+	bool PickUpWholeRow();
+
+	/** Reverses the last pickup or placement. */
+	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
+	bool UndoLast();
+
+	/** Rebuilds the mapping context from the saved chords. */
+	void RebuildMapping();
+
 	/** True while the Inspect key is held. The HUD panel also needs at least one held book. */
 	UPROPERTY(BlueprintReadOnly, Category = "Shelfwright")
 	bool bInspecting = false;
@@ -92,6 +104,10 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	TObjectPtr<UInteractionComponent> Interaction;
 
+	/** Translucent stand-in shown over the aimed empty slot when the ghost setting is on. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	TObjectPtr<UStaticMeshComponent> PlacementGhost;
+
 	/** Eye height above the floor, cm. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Movement")
 	float EyeHeight = 160.f;
@@ -116,7 +132,10 @@ public:
 
 private:
 	void BuildInputAssets();
+	void MapChords();
 	void ApplyMappingContext();
+	void RememberUndo(bool bWasPickup, ABook* Book, FName RowId, int32 Slot);
+	void UpdateGhost();
 	void UpdateHints();
 	UBookStoreSubsystem* GetBookStore() const;
 	void OnInspectStarted();
@@ -158,11 +177,29 @@ private:
 	TObjectPtr<UInputAction> ToggleHelpAction;
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> InspectAction;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> UndoAction;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> WholeRowAction;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> PauseAction;
 
 	UPROPERTY()
 	TArray<TObjectPtr<UInputAction>> SpellActions;
 
 	bool bHintsEnabled = true;
+	bool bSprintLatched = false;
+	bool bUndoValid = false;
+	bool bUndoWasPickup = false;
+	int32 UndoSlot = INDEX_NONE;
+	FName UndoRow;
+	TWeakObjectPtr<ABook> UndoBook;
+	FTransform UndoLoose;
+	float BobTime = 0.f;
+
+	void OnUndo();
+	void OnWholeRow();
+	void OnPause();
 
 	// Hint cache: rows are only updated when the held top book or the toggle changes.
 	bool bHintStatePrimed = false;

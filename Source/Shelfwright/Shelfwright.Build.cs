@@ -14,7 +14,10 @@ public class Shelfwright : ModuleRules
 			"CoreUObject",
 			"Engine",
 			"InputCore",
-			"EnhancedInput"
+			"EnhancedInput",
+			"UMG",
+			"Slate",
+			"SlateCore"
 		});
 
 		// Used by the M0b / M0c measurement harness (Private/Bench): GPU frame time and adapter name.

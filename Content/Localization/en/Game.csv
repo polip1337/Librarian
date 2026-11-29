@@ -1,0 +1,33 @@
+# Shelfwright UI strings. English is complete.
+title,Shelfwright
+new_game,New game
+continue,Continue
+slots,Save slots
+settings,Settings
+quit,Quit
+back,Back
+slot,Slot
+variant_expanded,Expanded
+variant_classic,Classic
+quality_low,Quality: low
+quality_medium,Quality: medium
+quality_high,Quality: high
+quality_epic,Quality: epic
+fov,Field of view
+vol_master,Master volume
+vol_music,Music
+vol_effects,Effects
+vol_ambient,Ambient
+vignette,Vignette
+head_bob,Head bobbing
+invert,Invert mouse
+vsync,V-Sync
+tutorial,Tutorial prompts
+autosave,Autosave
+ghost,Placement ghost
+reduced_motion,Reduced motion
+contrast,High contrast
+sprint_toggle,Sprint is a toggle
+tut_move,Walk with the movement keys and look around.
+tut_pickup,Pick up a loose book with the interact key.
+tut_shelf,Place the book in the matching empty slot.

@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "Tools" / "asset_manifest.json"
-ALLOWED_LICENSES = {"own", "CC0", "Fab-Standard-Free"}
-COMMITTABLE_LICENSES = {"own", "CC0"}
+ALLOWED_LICENSES = {"own", "CC0", "OFL", "Fab-Standard-Free"}
+COMMITTABLE_LICENSES = {"own", "CC0", "OFL"}
 LOCAL_ONLY_PREFIXES = (
     "Content/ThirdParty/Fab/",
     "Content/ThirdParty/Megascans/",
@@ -52,6 +52,8 @@ def test_only_own_and_cc0_may_be_committed() -> None:
         if a["license"] not in COMMITTABLE_LICENSES:
             assert a["committed"] is False, a["id"]
             assert all(p.startswith(LOCAL_ONLY_PREFIXES) for p in a["localPaths"]), a["id"]
+        if a["license"] == "OFL":
+            assert all(p.endswith((".ttf", ".otf", ".txt")) for p in a["localPaths"]), a["id"]
 
 
 def test_no_tracked_file_under_local_only_paths() -> None:
