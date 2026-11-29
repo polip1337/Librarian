@@ -32,8 +32,9 @@ struct SHELFWRIGHT_API FBookSave
 };
 
 /**
- * The saved library. Version 1 is books only (M3). Version 2 adds the zones that have been opened.
- * A version 1 save loads with no open zones, which means only the foyer. The user interface comes in M6.
+ * The saved library. Version 1 is books only (M3). Version 2 adds opened zones.
+ * Version 3 adds progression: abilities, spell ranks, keystone grants, Classic points and waystones.
+ * A version 1 save loads with no open zones, which means only the foyer. Older saves load with no rewards.
  */
 UCLASS()
 class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
@@ -42,7 +43,7 @@ class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
 
 public:
 	UPROPERTY()
-	int32 Version = 2;
+	int32 Version = 3;
 
 	UPROPERTY()
 	TArray<FBookSave> Books;
@@ -54,4 +55,46 @@ public:
 	/** Zones whose gates have opened. Empty (including every version 1 save) means only Z1. */
 	UPROPERTY()
 	TArray<FName> OpenZones;
+
+	UPROPERTY()
+	TArray<FName> Abilities;
+
+	UPROPERTY()
+	TArray<FName> SpellIds;
+
+	UPROPERTY()
+	TArray<int32> SpellLevels;
+
+	UPROPERTY()
+	TArray<FName> GrantedRewards;
+
+	UPROPERTY()
+	TArray<FName> SealedRewards;
+
+	UPROPERTY()
+	TArray<FName> PointRows;
+
+	UPROPERTY()
+	TArray<FName> Waystones;
+
+	UPROPERTY()
+	TArray<FName> CollectedKeys;
+
+	UPROPERTY()
+	TArray<FName> TrolleySeries;
+
+	UPROPERTY()
+	int32 SkillPoints = 0;
+
+	UPROPERTY()
+	int32 CatalogueLevel = 0;
+
+	UPROPERTY()
+	int32 ValidRows = 0;
+
+	UPROPERTY()
+	bool bClassic = false;
+
+	UPROPERTY()
+	bool bUsedMajorMagic = false;
 };

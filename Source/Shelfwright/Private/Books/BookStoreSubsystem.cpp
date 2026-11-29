@@ -15,6 +15,7 @@
 #include "Materials/Material.h"
 #include "Materials/MaterialInterface.h"
 #include "Player/HandStackComponent.h"
+#include "Progression/ProgressionSubsystem.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelfwright.h"
 #include "Shelving/LibraryStateSubsystem.h"
@@ -882,7 +883,7 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 	{
 		return;
 	}
-	OutSave->Version = 2;
+	OutSave->Version = 3;
 	OutSave->Books.Reset();
 	OutSave->HeldOrder.Reset();
 	OutSave->OpenZones.Reset();
@@ -891,6 +892,10 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 		if (const UZoneGraphSubsystem* Zones = World->GetSubsystem<UZoneGraphSubsystem>())
 		{
 			Zones->CaptureZones(OutSave->OpenZones);
+		}
+		if (const UProgressionSubsystem* Progression = World->GetSubsystem<UProgressionSubsystem>())
+		{
+			Progression->CaptureSave(OutSave);
 		}
 	}
 	OutSave->Books.Reserve(Records.Num());
@@ -921,7 +926,7 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 
 bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 {
-	if (!Save || Save->Version < 1 || Save->Version > 2)
+	if (!Save || Save->Version < 1 || Save->Version > 3)
 	{
 		UE_LOG(LogShelfwright, Warning, TEXT("BookStore: ApplySave rejected (null or version %d)"), Save ? Save->Version : -1);
 		return false;
@@ -1089,6 +1094,10 @@ bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 		if (UZoneGraphSubsystem* Zones = World->GetSubsystem<UZoneGraphSubsystem>())
 		{
 			Zones->ApplyZones(Save->OpenZones);
+		}
+		if (UProgressionSubsystem* Progression = World->GetSubsystem<UProgressionSubsystem>())
+		{
+			Progression->ApplySave(Save);
 		}
 	}
 	return bOk;

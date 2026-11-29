@@ -25,6 +25,9 @@ class UBookStoreSubsystem;
  *
  * -SWSelfTest=M4a runs the greybox zone graph (SelfTestM4.cpp) on any map that has one ALibraryLayout: teleport to
  * Z1, Z4, Z5 and Z10, open the Z3 gate, and round-trip that open zone through a save.
+ *
+ * -SWSelfTest=M5 runs progression (SelfTestM5.cpp) on L_Library: one keystone grant, a spell cooldown, Assemble
+ * leaving shelved books, and a save that keeps the opened gate and the spell rank.
  */
 UCLASS()
 class UShelfwrightSelfTestSubsystem : public UTickableWorldSubsystem
@@ -50,6 +53,7 @@ private:
 	void BuildSteps();
 	void BuildStepsM3();
 	void BuildStepsM4();
+	void BuildStepsM5();
 	void Finish();
 	void Fail(const FString& Reason);
 
