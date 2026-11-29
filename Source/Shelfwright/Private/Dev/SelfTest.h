@@ -22,6 +22,9 @@ class UBookStoreSubsystem;
  * -SWSelfTest=M3 runs the "books at scale" scenario (SelfTestM3.cpp) on a map whose name ends in L_Books (one ABookHall):
  * walk through the hall with 3,072 loose books, pick up and shelve one, a mixed-state save and load round trip, the
  * fully shelved hall, an Inspect screenshot, and a CSV in Saved/Bench/.
+ *
+ * -SWSelfTest=M4a runs the greybox zone graph (SelfTestM4.cpp) on any map that has one ALibraryLayout: teleport to
+ * Z1, Z4, Z5 and Z10, open the Z3 gate, and round-trip that open zone through a save.
  */
 UCLASS()
 class UShelfwrightSelfTestSubsystem : public UTickableWorldSubsystem
@@ -46,6 +49,7 @@ private:
 	void AddShot(const TCHAR* FileName, TFunction<bool(FString&)> Setup);
 	void BuildSteps();
 	void BuildStepsM3();
+	void BuildStepsM4();
 	void Finish();
 	void Fail(const FString& Reason);
 
