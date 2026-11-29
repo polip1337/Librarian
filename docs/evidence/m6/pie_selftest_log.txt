@@ -1,6 +1,6 @@
 ﻿SW_SELFTEST armed map=UEDPIE_0_L_Slice mode=M6, starts in 3 s
 SW_SELFTEST step 1/5 menu and strings
-SW_SELFTEST title=Shelfwright hans=[zh-Hans] New game screen=0
+SW_SELFTEST title=Shelfwright hans=[zh-Hans] New game screen=1
 SW_SELFTEST step 2/5 quality and variant
 SW_SELFTEST expanded=1 switch=0 locked=1 classic=0 quality=1
 SW_SELFTEST step 3/5 settings and rebind

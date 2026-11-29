@@ -11,6 +11,7 @@
 #include "Player/InteractionComponent.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelving/LibraryStateSubsystem.h"
+#include "Flow/FlowRules.h"
 #include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Flow/ShelfwrightUserSettings.h"
 #include "Shelving/ShelfRow.h"
@@ -150,8 +151,29 @@ void AShelfwrightHUD::DrawHUD()
 	}
 
 	// Help line, bottom left.
+	FString InteractKey = TEXT("E");
+	if (const UWorld* World = GetWorld())
+	{
+		if (const UShelfwrightFlowSubsystem* Flow = World->GetSubsystem<UShelfwrightFlowSubsystem>())
+		{
+			if (const FActionChord* Chord = ShelfFlow::FindChord(Flow->GetChords(), FName(TEXT("Interact"))))
+			{
+				InteractKey = ShelfFlow::GlyphFor(Chord->Keyboard);
+			}
+			if (Flow->GetScreen() != EFlowScreen::Playing)
+			{
+				DrawRect(FLinearColor(0.02f, 0.03f, 0.05f, 0.92f), 36.f, 36.f, 460.f, 280.f);
+				DrawText(Flow->Text(TEXT("title")), Gold, 52.f, 52.f, Font, TextScale * 1.4f);
+				DrawText(Flow->Text(TEXT("new_game")), White, 52.f, 100.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("continue")), White, 52.f, 128.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("slots")), White, 52.f, 156.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("settings")), White, 52.f, 184.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("quit")), White, 52.f, 212.f, Font, TextScale);
+			}
+		}
+	}
 	const FString Help = bShowHelp
-		? TEXT("WASD move   Shift sprint   Space jump   E pick up / shelve   LMB throw   Q rotate stack   I inspect   H hints   F1 hide help")
+		? FString::Printf(TEXT("WASD move   Shift sprint   Space jump   %s pick up / shelve   LMB throw   Q rotate stack   I inspect   H hints   F1 hide help"), *InteractKey)
 		: TEXT("F1 help");
 	DrawText(Help, FLinearColor(1.f, 1.f, 1.f, 0.7f), 16.f, Canvas->ClipY - 32.f, Font, TextScale);
 	if (!Tutorial.IsEmpty())
