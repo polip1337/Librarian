@@ -23,6 +23,12 @@
 #include "Shelfwright.h"
 #include "Shelving/LibraryStateSubsystem.h"
 #include "Shelving/ShelfRow.h"
+#include "Flow/FlowRules.h"
+#include "Flow/ShelfwrightFlowSubsystem.h"
+#include "Flow/ShelfwrightUserSettings.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "UObject/ConstructorHelpers.h"
 
 namespace
 {
@@ -48,6 +54,17 @@ AShelfwrightCharacter::AShelfwrightCharacter()
 
 	HandStack = CreateDefaultSubobject<UHandStackComponent>(TEXT("HandStack"));
 	Interaction = CreateDefaultSubobject<UInteractionComponent>(TEXT("Interaction"));
+
+	PlacementGhost = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlacementGhost"));
+	PlacementGhost->SetupAttachment(GetCapsuleComponent());
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (Cube.Succeeded())
+	{
+		PlacementGhost->SetStaticMesh(Cube.Object);
+	}
+	PlacementGhost->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	PlacementGhost->SetCastShadow(false);
+	PlacementGhost->SetVisibility(false);
 
 	// First person: no body mesh.
 	GetMesh()->SetVisibility(false);
@@ -96,6 +113,21 @@ void AShelfwrightCharacter::Tick(float DeltaSeconds)
 		}
 	}
 	UpdateHints();
+	UpdateGhost();
+	if (const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr)
+	{
+		if (const UShelfwrightUserSettings* Settings = Flow->GetSettings())
+		{
+			if (Camera)
+			{
+				Camera->SetFieldOfView(Settings->FieldOfView);
+				const float BaseZ = EyeHeight - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+				BobTime += Settings->HeadBobActive() ? DeltaSeconds : 0.f;
+				const float Bob = Settings->HeadBobActive() ? FMath::Sin(BobTime * 8.f) * 1.5f : 0.f;
+				Camera->SetRelativeLocation(FVector(0.f, 0.f, BaseZ + Bob));
+			}
+		}
+	}
 }
 
 void AShelfwrightCharacter::UpdateHints()
@@ -171,6 +203,7 @@ bool AShelfwrightCharacter::PickUpAimed()
 		{
 			return false;
 		}
+		RememberUndo(true, Book, NAME_None, INDEX_NONE);
 		if (UBookStoreSubsystem* Store = GetBookStore())
 		{
 			Store->NotifyPickedUp(Book);
@@ -192,6 +225,7 @@ bool AShelfwrightCharacter::PickUpAimed()
 			Row->TryPlace(Book, Slot);
 			return false;
 		}
+		RememberUndo(true, Book, Row->RowId, Slot);
 		if (UBookStoreSubsystem* Store = GetBookStore())
 		{
 			Store->NotifyPickedUp(Book);
@@ -221,6 +255,7 @@ bool AShelfwrightCharacter::PlaceAimed()
 	ABook* Book = HandStack->Pop();
 	if (Row->TryPlace(Book, Slot))
 	{
+		RememberUndo(false, Book, Row->RowId, Slot);
 		if (UBookStoreSubsystem* Store = GetBookStore())
 		{
 			Store->NotifyPlaced(Book, Row->RowId, Slot);
@@ -263,6 +298,18 @@ ABook* AShelfwrightCharacter::ThrowTop()
 	Book->SetActorLocationAndRotation(GetEyeLocation() + Direction * ThrowSpawnDistance, FRotator(0.0, Aim.Yaw, 0.0),
 		false, nullptr, ETeleportType::TeleportPhysics);
 	Book->Throw(Direction * ThrowSpeed + FVector(0.f, 0.f, ThrowLift));
+	if (const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr)
+	{
+		if (const UShelfwrightUserSettings* Settings = Flow->GetSettings())
+		{
+			if (Settings->CameraShakeScale() > 0.f && Controller)
+			{
+				FRotator View = Controller->GetControlRotation();
+				View.Pitch += 0.4f;
+				Controller->SetControlRotation(View);
+			}
+		}
+	}
 	if (UBookStoreSubsystem* Store = GetBookStore())
 	{
 		Store->NotifyThrown(Book);
@@ -306,8 +353,45 @@ void AShelfwrightCharacter::BuildInputAssets()
 	ToggleHelpAction = MakeAction(TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
 	InspectAction = MakeAction(TEXT("IA_Inspect"), EInputActionValueType::Boolean);
 
+	UndoAction = MakeAction(TEXT("IA_Undo"), EInputActionValueType::Boolean);
+	WholeRowAction = MakeAction(TEXT("IA_WholeRow"), EInputActionValueType::Boolean);
+	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean);
+	SpellActions.Reset();
+	for (int32 Index = 0; Index < 5; ++Index)
+	{
+		SpellActions.Add(MakeAction(*FString::Printf(TEXT("IA_Spell%d"), Index + 1), EInputActionValueType::Boolean));
+	}
+
 	MappingContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Shelfwright"));
+	MapChords();
+}
+
+void AShelfwrightCharacter::MapChords()
+{
+	if (!MappingContext)
+	{
+		return;
+	}
 	UInputMappingContext* Context = MappingContext;
+	TArray<FActionChord> Chords;
+	if (const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr)
+	{
+		Chords = Flow->GetChords();
+	}
+	if (Chords.Num() == 0)
+	{
+		ShelfFlow::DefaultChords(Chords);
+	}
+	auto KeyOf = [&Chords](const TCHAR* Name, bool bPad, const FKey& Fallback) -> FKey
+	{
+		const FActionChord* Chord = ShelfFlow::FindChord(Chords, FName(Name));
+		if (!Chord)
+		{
+			return Fallback;
+		}
+		const FKey& Key = bPad ? Chord->Gamepad : Chord->Keyboard;
+		return Key.IsValid() ? Key : Fallback;
+	};
 
 	auto Swizzle = [Context]() -> UInputModifierSwizzleAxis*
 	{
@@ -347,29 +431,56 @@ void AShelfwrightCharacter::BuildInputAssets()
 		Stick.Modifiers.Add(NewObject<UInputModifierScaleByDeltaTime>(Context));
 	}
 
-	Context->MapKey(JumpAction, EKeys::SpaceBar);
-	Context->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
-	Context->MapKey(SprintAction, EKeys::LeftShift);
-	Context->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);
-	Context->MapKey(InteractAction, EKeys::E);
-	Context->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
-	Context->MapKey(ThrowAction, EKeys::LeftMouseButton);
-	Context->MapKey(ThrowAction, EKeys::Gamepad_RightTriggerAxis);
-	Context->MapKey(RotateStackAction, EKeys::Q);
-	Context->MapKey(RotateStackAction, EKeys::Gamepad_FaceButton_Top);
-	Context->MapKey(ToggleHintsAction, EKeys::H);
+	Context->MapKey(JumpAction, KeyOf(TEXT("Jump"), false, EKeys::SpaceBar));
+	Context->MapKey(JumpAction, KeyOf(TEXT("Jump"), true, EKeys::Gamepad_FaceButton_Bottom));
+	Context->MapKey(SprintAction, KeyOf(TEXT("Sprint"), false, EKeys::LeftShift));
+	Context->MapKey(SprintAction, KeyOf(TEXT("Sprint"), true, EKeys::Gamepad_LeftThumbstick));
+	Context->MapKey(InteractAction, KeyOf(TEXT("Interact"), false, EKeys::E));
+	Context->MapKey(InteractAction, KeyOf(TEXT("Interact"), true, EKeys::Gamepad_FaceButton_Left));
+	Context->MapKey(ThrowAction, KeyOf(TEXT("Throw"), false, EKeys::LeftMouseButton));
+	Context->MapKey(ThrowAction, KeyOf(TEXT("Throw"), true, EKeys::Gamepad_RightTrigger));
+	Context->MapKey(RotateStackAction, KeyOf(TEXT("RotateStack"), false, EKeys::Q));
+	Context->MapKey(RotateStackAction, KeyOf(TEXT("RotateStack"), true, EKeys::Gamepad_FaceButton_Top));
+	Context->MapKey(ToggleHintsAction, KeyOf(TEXT("Hints"), false, EKeys::H));
+	Context->MapKey(ToggleHintsAction, KeyOf(TEXT("Hints"), true, EKeys::Gamepad_DPad_Up));
 	Context->MapKey(ToggleHelpAction, EKeys::F1);
-	Context->MapKey(InspectAction, EKeys::I);
-	Context->MapKey(InspectAction, EKeys::Gamepad_RightShoulder);
+	Context->MapKey(InspectAction, KeyOf(TEXT("Inspect"), false, EKeys::I));
+	Context->MapKey(InspectAction, KeyOf(TEXT("Inspect"), true, EKeys::Gamepad_RightShoulder));
+	Context->MapKey(UndoAction, KeyOf(TEXT("Undo"), false, EKeys::Z));
+	Context->MapKey(UndoAction, KeyOf(TEXT("Undo"), true, EKeys::Gamepad_FaceButton_Right));
+	Context->MapKey(WholeRowAction, KeyOf(TEXT("WholeRow"), false, EKeys::G));
+	Context->MapKey(WholeRowAction, KeyOf(TEXT("WholeRow"), true, EKeys::Gamepad_DPad_Down));
+	Context->MapKey(PauseAction, KeyOf(TEXT("Pause"), false, EKeys::Escape));
+	Context->MapKey(PauseAction, KeyOf(TEXT("Pause"), true, EKeys::Gamepad_Special_Right));
 
-	SpellActions.Reset();
-	const FKey SpellKeys[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five};
-	for (int32 Index = 0; Index < UE_ARRAY_COUNT(SpellKeys); ++Index)
+	const TCHAR* SpellNames[] = {TEXT("Spell1"), TEXT("Spell2"), TEXT("Spell3"), TEXT("Spell4"), TEXT("Spell5")};
+	const FKey SpellFallback[] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five};
+	const FKey SpellPad[] = {EKeys::Gamepad_DPad_Left, EKeys::Gamepad_DPad_Right, EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_LeftTrigger, EKeys::Gamepad_RightThumbstick};
+	for (int32 Index = 0; Index < SpellActions.Num() && Index < UE_ARRAY_COUNT(SpellNames); ++Index)
 	{
-		UInputAction* Action = MakeAction(*FString::Printf(TEXT("IA_Spell%d"), Index + 1), EInputActionValueType::Boolean);
-		SpellActions.Add(Action);
-		Context->MapKey(Action, SpellKeys[Index]);
+		Context->MapKey(SpellActions[Index], KeyOf(SpellNames[Index], false, SpellFallback[Index]));
+		Context->MapKey(SpellActions[Index], KeyOf(SpellNames[Index], true, SpellPad[Index]));
 	}
+}
+
+void AShelfwrightCharacter::RebuildMapping()
+{
+	if (const APlayerController* PlayerController = Cast<APlayerController>(Controller))
+	{
+		if (const ULocalPlayer* LocalPlayer = PlayerController->GetLocalPlayer())
+		{
+			if (UEnhancedInputLocalPlayerSubsystem* Subsystem = LocalPlayer->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+			{
+				if (MappingContext)
+				{
+					Subsystem->RemoveMappingContext(MappingContext);
+				}
+			}
+		}
+	}
+	MappingContext = NewObject<UInputMappingContext>(this);
+	MapChords();
+	ApplyMappingContext();
 }
 
 void AShelfwrightCharacter::ApplyMappingContext()
@@ -416,6 +527,9 @@ void AShelfwrightCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
 	Input->BindAction(RotateStackAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnRotateStack);
 	Input->BindAction(ToggleHintsAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHints);
 	Input->BindAction(ToggleHelpAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHelp);
+	Input->BindAction(UndoAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnUndo);
+	Input->BindAction(WholeRowAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnWholeRow);
+	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnPause);
 	Input->BindAction(InspectAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnInspectStarted);
 	for (const TObjectPtr<UInputAction>& Action : SpellActions)
 	{
@@ -456,8 +570,19 @@ void AShelfwrightCharacter::OnLook(const FInputActionValue& Value)
 	// Mouse and stick Y are positive when pushed up. With legacy input scales on, the player controller multiplies pitch
 	// by -2.5, so the sign is flipped here to keep "up looks up" in both settings.
 	const FVector2D Axis = Value.Get<FVector2D>();
+	float Pitch = GetDefault<UInputSettings>()->bEnableLegacyInputScales ? -Axis.Y : Axis.Y;
+	if (const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr)
+	{
+		if (const UShelfwrightUserSettings* Settings = Flow->GetSettings())
+		{
+			if (Settings->bInvertMouse)
+			{
+				Pitch = -Pitch;
+			}
+		}
+	}
 	AddControllerYawInput(Axis.X);
-	AddControllerPitchInput(GetDefault<UInputSettings>()->bEnableLegacyInputScales ? -Axis.Y : Axis.Y);
+	AddControllerPitchInput(Pitch);
 }
 
 void AShelfwrightCharacter::OnJumpStarted()
@@ -477,11 +602,24 @@ void AShelfwrightCharacter::OnSprintStarted()
 	{
 		return;
 	}
+	const UShelfwrightFlowSubsystem* Flow = GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>();
+	const bool bToggle = Flow && Flow->GetSettings() && Flow->GetSettings()->bSprintToggle;
+	if (bToggle)
+	{
+		bSprintLatched = !bSprintLatched;
+		GetCharacterMovement()->MaxWalkSpeed = bSprintLatched ? Progression->GetRules().SprintSpeed() : Progression->GetRules().WalkSpeed();
+		return;
+	}
 	GetCharacterMovement()->MaxWalkSpeed = Progression->GetRules().SprintSpeed();
 }
 
 void AShelfwrightCharacter::OnSprintCompleted()
 {
+	const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr;
+	if (Flow && Flow->GetSettings() && Flow->GetSettings()->bSprintToggle)
+	{
+		return;
+	}
 	const UProgressionSubsystem* Progression = GetWorld() ? GetWorld()->GetSubsystem<UProgressionSubsystem>() : nullptr;
 	const float Speed = (Progression && Progression->IsLoaded()) ? Progression->GetRules().WalkSpeed() : WalkSpeed;
 	GetCharacterMovement()->MaxWalkSpeed = Speed;
@@ -489,7 +627,19 @@ void AShelfwrightCharacter::OnSprintCompleted()
 
 void AShelfwrightCharacter::OnInteract()
 {
-	Interact();
+	if (Interact())
+	{
+		if (UShelfwrightFlowSubsystem* Flow = GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>())
+		{
+			if (UShelfwrightUserSettings* Settings = Flow->GetSettings())
+			{
+				if (Settings->bTutorialPrompts && Settings->TutorialStep < 2)
+				{
+					++Settings->TutorialStep;
+				}
+			}
+		}
+	}
 }
 
 void AShelfwrightCharacter::OnThrow()
@@ -556,4 +706,171 @@ void AShelfwrightCharacter::OnToggleHelp()
 			HUD->ToggleHelp();
 		}
 	}
+}
+
+void AShelfwrightCharacter::OnUndo()
+{
+	UndoLast();
+}
+
+void AShelfwrightCharacter::OnWholeRow()
+{
+	PickUpWholeRow();
+}
+
+void AShelfwrightCharacter::OnPause()
+{
+	if (UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr)
+	{
+		if (Flow->GetScreen() == EFlowScreen::Playing)
+		{
+			Flow->ShowMenu();
+		}
+		else
+		{
+			Flow->HideMenu();
+		}
+	}
+}
+
+void AShelfwrightCharacter::RememberUndo(bool bWasPickup, ABook* Book, FName RowId, int32 Slot)
+{
+	bUndoValid = Book != nullptr;
+	bUndoWasPickup = bWasPickup;
+	UndoBook = Book;
+	UndoRow = RowId;
+	UndoSlot = Slot;
+	UndoLoose = Book ? Book->GetActorTransform() : FTransform::Identity;
+}
+
+bool AShelfwrightCharacter::PickUpWholeRow()
+{
+	if (!HandStack || !Interaction)
+	{
+		return false;
+	}
+	Interaction->UpdateTrace();
+	AShelfRow* Row = Interaction->AimedRow;
+	if (!Row)
+	{
+		return false;
+	}
+	int32 Picked = 0;
+	for (int32 Slot = 0; Slot < Row->Capacity && !HandStack->IsFull(); ++Slot)
+	{
+		if (!Row->IsSlotFilled(Slot))
+		{
+			continue;
+		}
+		ABook* Book = Row->TakeFromSlot(Slot);
+		if (!Book)
+		{
+			continue;
+		}
+		if (!HandStack->Push(Book))
+		{
+			Row->TryPlace(Book, Slot);
+			break;
+		}
+		RememberUndo(true, Book, Row->RowId, Slot);
+		if (UBookStoreSubsystem* Store = GetBookStore())
+		{
+			Store->NotifyPickedUp(Book);
+		}
+		++Picked;
+	}
+	return Picked > 0;
+}
+
+bool AShelfwrightCharacter::UndoLast()
+{
+	ABook* Book = UndoBook.Get();
+	if (!bUndoValid || !Book || !HandStack)
+	{
+		return false;
+	}
+	bUndoValid = false;
+	if (bUndoWasPickup)
+	{
+		if (HandStack->Top() == Book)
+		{
+			HandStack->Pop();
+		}
+		if (!UndoRow.IsNone() && UndoSlot != INDEX_NONE)
+		{
+			if (ULibraryStateSubsystem* State = GetWorld()->GetSubsystem<ULibraryStateSubsystem>())
+			{
+				AShelfRow* Found = nullptr;
+				State->ForEachRow([&Found, this](AShelfRow& Row)
+				{
+					if (Row.RowId == UndoRow)
+					{
+						Found = &Row;
+					}
+				});
+				if (Found && Found->TryPlace(Book, UndoSlot))
+				{
+					if (UBookStoreSubsystem* Store = GetBookStore())
+					{
+						Store->NotifyPlaced(Book, UndoRow, UndoSlot);
+					}
+					return true;
+				}
+			}
+		}
+		Book->SetActorTransform(UndoLoose);
+		return true;
+	}
+	if (ULibraryStateSubsystem* State = GetWorld()->GetSubsystem<ULibraryStateSubsystem>())
+	{
+		AShelfRow* Found = nullptr;
+		State->ForEachRow([&Found, this](AShelfRow& Row)
+		{
+			if (Row.RowId == UndoRow)
+			{
+				Found = &Row;
+			}
+		});
+		if (Found)
+		{
+			ABook* Taken = Found->TakeFromSlot(UndoSlot);
+			if (Taken && HandStack->Push(Taken))
+			{
+				if (UBookStoreSubsystem* Store = GetBookStore())
+				{
+					Store->NotifyPickedUp(Taken);
+				}
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+void AShelfwrightCharacter::UpdateGhost()
+{
+	if (!PlacementGhost)
+	{
+		return;
+	}
+	const UShelfwrightFlowSubsystem* Flow = GetWorld() ? GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>() : nullptr;
+	const UShelfwrightUserSettings* Settings = Flow ? Flow->GetSettings() : nullptr;
+	const bool bShow = Settings && Settings->bPlacementGhost && HandStack && HandStack->Top() && Interaction;
+	if (!bShow)
+	{
+		PlacementGhost->SetVisibility(false);
+		return;
+	}
+	Interaction->UpdateTrace();
+	if (Interaction->TargetKind != EAimTargetKind::EmptySlot || !Interaction->AimedRow)
+	{
+		PlacementGhost->SetVisibility(false);
+		return;
+	}
+	const FTransform Slot = Interaction->AimedRow->GetSlotWorldTransform(Interaction->AimedSlot);
+	PlacementGhost->SetWorldLocation(Slot.GetLocation());
+	PlacementGhost->SetWorldRotation(Slot.Rotator());
+	PlacementGhost->SetWorldScale3D(FVector(0.04f, 0.18f, 0.28f));
+	PlacementGhost->SetVisibility(true);
+	PlacementGhost->SetRenderCustomDepth(Settings->bHighContrast);
 }

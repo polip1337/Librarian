@@ -8,6 +8,8 @@
 #include "Core/ShelfwrightSaveGame.h"
 #include "Core/ShelfwrightVisuals.h"
 #include "Data/BookCatalogSubsystem.h"
+#include "Flow/FlowRules.h"
+#include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -883,7 +885,18 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 	{
 		return;
 	}
-	OutSave->Version = 3;
+	OutSave->Version = ShelfwrightSaveVersion;
+	OutSave->MigratedFrom = 0;
+	if (const UWorld* FlowWorld = GetWorld())
+	{
+		if (const UShelfwrightFlowSubsystem* Flow = FlowWorld->GetSubsystem<UShelfwrightFlowSubsystem>())
+		{
+			OutSave->bVariantLocked = Flow->IsVariantLocked();
+			OutSave->bClassic = Flow->IsClassic();
+			OutSave->VariantId = Flow->IsClassic() ? FName(TEXT("Classic")) : FName(TEXT("Expanded"));
+			OutSave->SlotLabel = Flow->SlotName(Flow->GetActiveSlot());
+		}
+	}
 	OutSave->Books.Reset();
 	OutSave->HeldOrder.Reset();
 	OutSave->OpenZones.Reset();
@@ -926,7 +939,8 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 
 bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 {
-	if (!Save || Save->Version < 1 || Save->Version > 3)
+	UShelfwrightSaveGame* Mutable = const_cast<UShelfwrightSaveGame*>(Save);
+	if (!ShelfFlow::MigrateSave(Mutable))
 	{
 		UE_LOG(LogShelfwright, Warning, TEXT("BookStore: ApplySave rejected (null or version %d)"), Save ? Save->Version : -1);
 		return false;

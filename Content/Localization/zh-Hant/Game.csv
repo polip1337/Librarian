@@ -1,0 +1,33 @@
+# Traditional Chinese stub. Keys match English. Text is a loadable placeholder.
+title,[zh-Hant] Shelfwright
+new_game,[zh-Hant] New game
+continue,[zh-Hant] Continue
+slots,[zh-Hant] Save slots
+settings,[zh-Hant] Settings
+quit,[zh-Hant] Quit
+back,[zh-Hant] Back
+slot,[zh-Hant] Slot
+variant_expanded,[zh-Hant] Expanded
+variant_classic,[zh-Hant] Classic
+quality_low,[zh-Hant] Quality: low
+quality_medium,[zh-Hant] Quality: medium
+quality_high,[zh-Hant] Quality: high
+quality_epic,[zh-Hant] Quality: epic
+fov,[zh-Hant] Field of view
+vol_master,[zh-Hant] Master volume
+vol_music,[zh-Hant] Music
+vol_effects,[zh-Hant] Effects
+vol_ambient,[zh-Hant] Ambient
+vignette,[zh-Hant] Vignette
+head_bob,[zh-Hant] Head bobbing
+invert,[zh-Hant] Invert mouse
+vsync,[zh-Hant] V-Sync
+tutorial,[zh-Hant] Tutorial prompts
+autosave,[zh-Hant] Autosave
+ghost,[zh-Hant] Placement ghost
+reduced_motion,[zh-Hant] Reduced motion
+contrast,[zh-Hant] High contrast
+sprint_toggle,[zh-Hant] Sprint is a toggle
+tut_move,[zh-Hant] Walk with the movement keys and look around.
+tut_pickup,[zh-Hant] Pick up a loose book with the interact key.
+tut_shelf,[zh-Hant] Place the book in the matching empty slot.

@@ -672,7 +672,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC: ceremonies, spell UI, both variants in PIE.
 - Accept: pacing within ±25% (Cloud). Each spell behaves as Section 2.6 says (Assemble never pulls shelved books, Auto-Shelving yields a valid row, Insight highlights loose same-series books); a keystone grants its reward exactly once; gates persist; tests cover cooldowns, gates and both variants (PC).
 
-**M6: Game flow, UI, settings, saves.** Parent model: Sonnet.
+**M6: Game flow, UI, settings, saves.** Parent model: Sonnet. **Status 29 Nov 2026: implemented on branch `feat/m6-flow-ui`, pending review.**
 - Cloud: source for menus, slots, settings, rebinding, String Tables (English complete; Simplified Chinese, Traditional Chinese and Japanese stubbed).
 - PC: UMG layout, controller glyphs, first-launch preset picker.
 - Accept (PC): save and load across versions; settings persist; rebinding and gamepad work.

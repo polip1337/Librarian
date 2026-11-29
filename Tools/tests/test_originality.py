@@ -23,6 +23,23 @@ def test_no_original_names_in_player_text(data_dir):
     assert not bad, bad[:5]
 
 
+def test_string_tables_share_keys_and_avoid_original_names():
+    root = Path(__file__).resolve().parents[2] / "Content" / "Localization"
+    cultures = ["en", "zh-Hans", "zh-Hant", "ja"]
+    tables = {}
+    for culture in cultures:
+        lines = (root / culture / "Game.csv").read_text(encoding="utf-8").splitlines()
+        pairs = [ln.split(",", 1) for ln in lines if ln and not ln.startswith("#")]
+        tables[culture] = {key: value for key, value in pairs}
+        blob = "\n".join(tables[culture].values()).lower()
+        bad = [n for n in NAMES if n.lower() in blob]
+        assert not bad, (culture, bad[:5])
+    english = set(tables["en"])
+    for culture in cultures[1:]:
+        assert set(tables[culture]) == english
+        assert tables[culture]["new_game"].startswith(f"[{culture}]")
+
+
 def test_achievement_ids_are_not_original_names(data_dir):
     for a in json.loads((data_dir / "achievements.json").read_text(encoding="utf-8")):
         assert a["id"].startswith("ach_") and a["name_key"].isupper()

@@ -86,6 +86,10 @@ Measured on an RTX 5060 Ti, packaged Development build, 1920x1080, one run per c
 
 Caveats: single runs; the throw phase got worse with the cap (p99 8.55 to 12.97 ms), not explained; 2060-class and Compat untested; Nanite and outlines not rendered; the bench used engine cubes.
 
+## M6 input and Common UI (29 Nov 2026)
+
+UE 5.8 ships Common UI beside Enhanced Input (`Engine/Plugins/Runtime/CommonUI`). The project enables the plugin. The menu does not use `UCommonButtonBase`, because those buttons need a style data asset. Actions stay runtime `UInputAction` objects (D-INPUT-RUNTIME) and M6 rebinding rewrites the runtime mapping context from the saved chords. Gamepad face buttons, shoulders, triggers, sticks and the d-pad are mapped. Glyphs are the short labels in `ShelfFlow::GlyphFor`.
+
 ## Still open (needs the owner or hardware)
 
 1. `GenerateClientConfig Cursor` file name and location (GUI console command).

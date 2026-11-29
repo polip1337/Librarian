@@ -34,7 +34,9 @@ struct SHELFWRIGHT_API FBookSave
 /**
  * The saved library. Version 1 is books only (M3). Version 2 adds opened zones.
  * Version 3 adds progression: abilities, spell ranks, keystone grants, Classic points and waystones.
+ * Version 4 adds the slot label, the locked variant and the migration source version.
  * A version 1 save loads with no open zones, which means only the foyer. Older saves load with no rewards.
+ * FShelfwrightSaveMigration::Migrate brings any version 1–4 save up to 4 before it is applied.
  */
 UCLASS()
 class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
@@ -43,7 +45,21 @@ class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
 
 public:
 	UPROPERTY()
-	int32 Version = 3;
+	int32 Version = 4;
+
+	/** Version this object had before the last migration. 0 means it was written at the current version. */
+	UPROPERTY()
+	int32 MigratedFrom = 0;
+
+	UPROPERTY()
+	FString SlotLabel;
+
+	/** Set when New Game chooses Expanded or Classic. Later saves keep it. */
+	UPROPERTY()
+	bool bVariantLocked = false;
+
+	UPROPERTY()
+	FName VariantId;
 
 	UPROPERTY()
 	TArray<FBookSave> Books;
