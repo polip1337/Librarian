@@ -17,7 +17,9 @@ public class ShelfwrightEditor : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
-			"UnrealEd"
+			"UnrealEd",
+			"Niagara",
+			"NiagaraEditor"
 		});
 	}
 }
