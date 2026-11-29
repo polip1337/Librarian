@@ -5,6 +5,7 @@
 #include "Components/Slider.h"
 #include "Components/TextBlock.h"
 #include "Components/VerticalBox.h"
+#include "Achievements/AchievementSubsystem.h"
 #include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Flow/ShelfwrightUserSettings.h"
 #include "Kismet/KismetSystemLibrary.h"
@@ -86,6 +87,25 @@ void UShelfwrightMenuWidget::Rebuild()
 		AddButton(Box, Flow->Text(TEXT("slot")) + TEXT(" 3"), TEXT("OnSlot2"));
 		AddButton(Box, Flow->Text(TEXT("back")), TEXT("OnBack"));
 		break;
+	case EFlowScreen::Achievements:
+	{
+		TArray<FAchievementLine> Lines;
+		if (const UAchievementSubsystem* Board = GetWorld()->GetSubsystem<UAchievementSubsystem>())
+		{
+			Board->Lines(Lines);
+		}
+		for (const FAchievementLine& Line : Lines)
+		{
+			const FString Mark = Line.bUnlocked ? Flow->Text(TEXT("unlocked")) : Flow->Text(TEXT("locked"));
+			const FString Extra = Line.bExtra ? FString(TEXT(" ")) + Flow->Text(TEXT("extra")) : FString();
+			UTextBlock* Text = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass());
+			Text->SetText(FText::FromString(FString::Printf(TEXT("%s %s%s — %s"), *Mark, *Line.Title, *Extra, *Line.Detail)));
+			Text->SetColorAndOpacity(FSlateColor(Line.bUnlocked ? FLinearColor(1.f, 0.82f, 0.25f) : FLinearColor::White));
+			Box->AddChild(Text);
+		}
+		AddButton(Box, Flow->Text(TEXT("back")), TEXT("OnBack"));
+		break;
+	}
 	case EFlowScreen::Settings:
 	{
 		const UShelfwrightUserSettings* Settings = Flow->GetSettings();
@@ -114,6 +134,7 @@ void UShelfwrightMenuWidget::Rebuild()
 		AddButton(Box, Flow->Text(TEXT("continue")), TEXT("OnContinue"));
 		AddButton(Box, Flow->Text(TEXT("slots")), TEXT("OnSlots"));
 		AddButton(Box, Flow->Text(TEXT("settings")), TEXT("OnSettings"));
+		AddButton(Box, Flow->Text(TEXT("achievements")), TEXT("OnAchievements"));
 		AddButton(Box, Flow->Text(TEXT("quit")), TEXT("OnQuit"));
 		break;
 	}
@@ -140,6 +161,14 @@ void UShelfwrightMenuWidget::OnSlots()
 	if (UShelfwrightFlowSubsystem* Flow = GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>())
 	{
 		Flow->SetScreen(EFlowScreen::Slots);
+	}
+}
+
+void UShelfwrightMenuWidget::OnAchievements()
+{
+	if (UShelfwrightFlowSubsystem* Flow = GetWorld()->GetSubsystem<UShelfwrightFlowSubsystem>())
+	{
+		Flow->SetScreen(EFlowScreen::Achievements);
 	}
 }
 

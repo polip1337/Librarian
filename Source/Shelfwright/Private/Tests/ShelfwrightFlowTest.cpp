@@ -31,7 +31,7 @@ bool FShelfwrightSaveMigrationTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("still version 1 before migration"), Loaded->Version, 1);
 	TestTrue(TEXT("migrate"), ShelfFlow::MigrateSave(Loaded));
-	TestEqual(TEXT("now version 5"), Loaded->Version, 5);
+	TestEqual(TEXT("now version 6"), Loaded->Version, 6);
 	TestEqual(TEXT("came from 1"), Loaded->MigratedFrom, 1);
 	TestTrue(TEXT("legacy slot is locked"), Loaded->bVariantLocked);
 	TestEqual(TEXT("legacy variant"), Loaded->VariantId, FName(TEXT("Expanded")));

@@ -264,19 +264,27 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
             ],
         },
     }
+    def ach(id_, key, award, condition, title, detail, extra=False):
+        row = {"id": id_, "name_key": key, "award": award, "condition": condition, "title": title, "detail": detail, "extra": extra}
+        row["variant"] = "expanded" if extra else "both"
+        return row
+
     achievements = [
-        {"id": "ach_first_row", "name_key": "ACH_FIRST_ROW", "award": "on_reach", "condition": {"kind": "valid_rows_reached", "n": 1}},
-        {"id": "ach_novice_mage", "name_key": "ACH_FIRST_SPELL", "award": "on_reach", "condition": {"kind": "spells_unlocked", "n": 1}},
-        {"id": "ach_intermediate", "name_key": "ACH_ROWS_50", "award": "on_reach", "condition": {"kind": "valid_rows_reached", "n": 50}},
-        {"id": "ach_veteran", "name_key": "ACH_ROWS_200", "award": "on_reach", "condition": {"kind": "valid_rows_reached", "n": 200}},
-        {"id": "ach_grand", "name_key": "ACH_ROWS_400", "award": "on_reach", "condition": {"kind": "valid_rows_reached", "n": 400}},
-        {"id": "ach_sage", "name_key": "ACH_ALL_SPELLS", "award": "on_reach", "condition": {"kind": "spells_unlocked", "n": 5}},
-        {"id": "ach_archmage", "name_key": "ACH_MAX_SPELLS", "award": "on_reach", "condition": {"kind": "all_spells_max_level"}},
-        {"id": "ach_life_hack", "name_key": "ACH_ALL_MINOR", "award": "on_reach", "condition": {"kind": "minor_abilities_owned", "n": 4}},
-        {"id": "ach_overtime", "name_key": "ACH_SPECIAL_STAGE", "award": "on_ultimate", "condition": {"kind": "special_stage_ultimate_used"}},
-        {"id": "ach_fired", "name_key": "ACH_FIRED", "award": "on_exit", "condition": {"kind": "exit", "shelved_books": 3072, "valid_rows": 0}},
-        {"id": "ach_efficiency", "name_key": "ACH_FAST_CLEAR", "award": "on_exit", "condition": {"kind": "exit", "valid_rows": 400, "elapsed_seconds_lt": 10800}},
-        {"id": "ach_antimagic", "name_key": "ACH_NO_MAJOR_MAGIC", "award": "on_exit", "condition": {"kind": "exit", "valid_rows": 400, "used_major_magic": False}},
+        ach("ach_first_row", "ACH_FIRST_ROW", "on_reach", {"kind": "valid_rows_reached", "n": 1}, "First ordered shelf", "One shelf stands in the right order."),
+        ach("ach_novice_mage", "ACH_FIRST_SPELL", "on_reach", {"kind": "spells_unlocked", "n": 1}, "One working spell", "One spell is unlocked."),
+        ach("ach_intermediate", "ACH_ROWS_50", "on_reach", {"kind": "valid_rows_reached", "n": 50}, "Fifty shelves", "Fifty shelves stand in order."),
+        ach("ach_veteran", "ACH_ROWS_200", "on_reach", {"kind": "valid_rows_reached", "n": 200}, "Two hundred shelves", "Two hundred shelves stand in order."),
+        ach("ach_grand", "ACH_ROWS_400", "on_reach", {"kind": "valid_rows_reached", "n": 400}, "Whole library", "Every shelf stands in order."),
+        ach("ach_sage", "ACH_ALL_SPELLS", "on_reach", {"kind": "spells_unlocked", "n": 5}, "Five workings", "All five spells are unlocked."),
+        ach("ach_archmage", "ACH_MAX_SPELLS", "on_reach", {"kind": "all_spells_max_level"}, "Peak workings", "Every spell is at its highest rank for this variant."),
+        ach("ach_life_hack", "ACH_ALL_MINOR", "on_reach", {"kind": "minor_abilities_owned", "n": 4}, "Four small talents", "All four minor talents are owned."),
+        ach("ach_overtime", "ACH_SPECIAL_STAGE", "on_ultimate", {"kind": "special_stage_ultimate_used"}, "Last pile", "The special pile was settled in one press."),
+        ach("ach_fired", "ACH_FIRED", "on_exit", {"kind": "exit", "shelved_books": 3072, "valid_rows": 0}, "Sent home", "Every book is shelved, no shelf is in order, and no earlier exit had an ordered shelf."),
+        ach("ach_efficiency", "ACH_FAST_CLEAR", "on_exit", {"kind": "exit", "valid_rows": 400, "elapsed_seconds_lt": 10800}, "Before the late bell", "Every shelf in order in under three hours."),
+        ach("ach_antimagic", "ACH_NO_MAJOR_MAGIC", "on_exit", {"kind": "exit", "valid_rows": 400, "used_major_magic": False}, "Quiet working", "Every shelf in order without a great working."),
+        ach("ach_cartographer", "ACH_ALL_ZONES", "on_reach", {"kind": "zones_opened", "n": len(zones)}, "Every wing", "Every zone is open.", True),
+        ach("ach_keystones", "ACH_ALL_KEYSTONES", "on_reach", {"kind": "keystones_granted", "n": 26}, "Every sigil", "All 26 keystones are granted.", True),
+        ach("ach_curious", "ACH_ALL_CURIOSITIES", "on_reach", {"kind": "curiosities_found", "n": len(zones)}, "Every odd find", "One odd find from every zone.", True),
     ]
     layout = {
         "version": 1,

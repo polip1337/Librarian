@@ -56,6 +56,7 @@ private:
 	void BuildStepsM5();
 	void BuildStepsM6();
 	void BuildStepsM7();
+	void BuildStepsM8();
 	void Finish();
 	void Fail(const FString& Reason);
 

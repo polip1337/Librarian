@@ -31,3 +31,7 @@ sprint_toggle,[zh-Hans] Sprint is a toggle
 tut_move,[zh-Hans] Walk with the movement keys and look around.
 tut_pickup,[zh-Hans] Pick up a loose book with the interact key.
 tut_shelf,[zh-Hans] Place the book in the matching empty slot.
+achievements,[zh-Hans] Achievements
+locked,[zh-Hans] Locked
+unlocked,[zh-Hans] Unlocked
+extra,[zh-Hans] Extra

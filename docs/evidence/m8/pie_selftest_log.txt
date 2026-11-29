@@ -1,0 +1,12 @@
+﻿SW_SELFTEST armed map=UEDPIE_0_L_Library mode=M8, starts in 3 s
+SW_SELFTEST step 1/4 board
+SW_SELFTEST lines=15 unlocked=1 backend=local
+SW_SELFTEST step 2/4 both variants
+SW_SELFTEST classic=0 fast=2 pile=1 fired=1 blocked=1 extra=1
+SW_SELFTEST classic=1 fast=2 pile=1 fired=1 blocked=1 extra=0
+SW_SELFTEST step 3/4 01_board.png (view)
+SW_SELFTEST step 4/4 01_board.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M8/01_board.png
+SW_SELFTEST screenshot 01_board.png exists=1
+SW_SELFTEST screenshots_missing=0
+SW_SELFTEST_DONE result=PASS
