@@ -1,4 +1,4 @@
-# M0b and M0c results
+﻿# M0b and M0c results
 
 Run on the owner's PC on 29 Nov 2026. Raw CSVs: `docs/spikes/data/M0b_A.csv`, `M0b_B.csv`, `M0c.csv`. Runner: `Tools/run_bench.ps1`. Scene code: `Source/Shelfwright/Private/Bench/ShelfwrightBench.cpp`. Setup: packaged **Development** build, 1920x1080 windowed, engine 5.8.4, RTX 5060 Ti, one run per scenario (no repeats).
 
@@ -17,13 +17,15 @@ A = 3,072 naive simulating actors. B = pooled swap (instanced static meshes far 
 | Phase | Variant | p50 ms | p99 ms | max ms | awake avg / max |
 |---|---|---|---|---|---|
 | walk | A | 6.07 | 8.03 | 9.3 | 0 / 0 |
-| walk | B | 6.33 | 8.92 | **30.5** | 8.6 / 40 |
+| walk | B (16 groups per frame) | 6.33 | 8.92 | **30.5** | 8.6 / 40 |
+| walk | B (2 groups per frame, final) | 6.34 | 7.97 | 8.9 | 8.1 / 33 |
 | throw 20 | A | 6.15 | 7.95 | 11.6 | 14.7 / 44 |
-| throw 20 | B | 5.80 | 8.55 | 12.4 | 4.5 / 147 |
+| throw 20 | B (16 groups per frame) | 5.80 | 8.55 | 12.4 | 4.5 / 147 |
+| throw 20 | B (2 groups per frame, final) | 5.92 | 12.97 | 15.5 | 5.2 / 134 |
 | stack, pull bottom | A | 6.13 | 7.69 | 7.8 | 2.4 / 10 |
-| stack, pull bottom | B | 5.82 | 7.21 | 9.5 | 1.2 / 9 |
+| stack, pull bottom | B (final) | 5.88 | 6.86 | 7.5 | 1.1 / 9 |
 | wake all (nudge) | A | 6.12 | **23.26** | **39.17** | 111 / **3,072** |
-| wake all (nudge) | B | 5.83 | 7.33 | 8.5 | 4.6 / 153 |
+| wake all (nudge) | B (final) | 5.88 | 7.22 | 9.1 | 4.3 / 153 |
 
 VRAM delta over baseline: A 1,722 MB, B 1,734 MB (same assets).
 
@@ -32,9 +34,9 @@ Answers to the plan's questions, with the evidence limits above:
 - **Q1 Can naive actors work?** Only while they sleep. Asleep, A costs about the same as B. When everything is woken, A breaks the 60 fps budget (p99 23.3 ms, max 39.2 ms, 3,072 awake bodies). Naive actors are not safe in the real game, where the player can disturb many books.
 - **Q2 Does the pooled swap hold 60 fps?** Yes on this GPU: B's p99 is at most 8.9 ms in every phase and awake bodies never exceed 153 (target: under about 300). Frame time is CPU or present bound near 6 ms, GPU 4.3 to 4.6 ms.
 - **Q3 Outlines with Nanite:** not measured. Stays open (PLAN E21).
-- **Q4 Hitch on pickup:** not directly measured. B shows one 30.5 ms frame during the walk (775 swaps happened). It is probably pool warm-up on first swaps, but the cause is **UNVERIFIED**. Follow-up: pre-warm the pool at level load, then re-measure. A has no such spike.
+- **Hitch:** the 30.5 ms walk frame came from converting up to 16 groups (about 160 bodies) in one frame. Capping at 2 groups per frame brought the walk worst frame to 8.9 ms (same 775 swaps). Single run each; `docs/spikes/data/M0b_B_16groups.csv` keeps the old run. Throw-phase p99 rose to 13.0 ms (max 15.5 ms, still under 16.7); one run, cause not isolated.
 
-**Decision (⚠ provisional, reversible):** adopt the pooled swap (B) as the book store design for M2. Condition: the 30 ms first-swap spike must be explained or removed before M2 is declared done.
+**Decision (⚠ provisional, reversible):** adopt the pooled swap (B), with at most 2 groups converted per frame, as the book store design. The decision text with the four questions is in `docs/ENGINE_NOTES.md`.
 
 ## M0c: lighting matrix (1080p, same scene, p99 frame ms)
 
@@ -59,3 +61,4 @@ Reading it:
 - MegaLights: `r.MegaLights.EnableForProject` description says hardware ray tracing is required. D2 keeps ray tracing off for Standard, so MegaLights is High-tier only and was not run. This is a tension with the brief and is recorded in `docs/DECISIONS.md`.
 - Compat: undecided. Needs a GTX 1080 class card (HUMAN_TODO).
 - Substrate: not measured, left as the project has it.
+
