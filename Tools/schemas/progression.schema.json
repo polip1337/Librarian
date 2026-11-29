@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Progression numbers",
+ "type": "object",
+ "properties": {
+  "base_carry": {"type": "integer", "minimum": 1},
+  "carry_plus_3": {"type": "integer", "minimum": 1},
+  "carry_plus_2": {"type": "integer", "minimum": 1},
+  "recall_limit": {"type": "integer", "minimum": 1},
+  "trolley_capacity": {"type": "integer", "minimum": 1},
+  "ceremony_seconds": {"type": "number", "exclusiveMinimum": 0},
+  "insight_highlight_seconds": {"type": "number", "exclusiveMinimum": 0},
+  "skill_points_per_row": {"type": "integer", "minimum": 1},
+  "foyer_zone": {"type": "string", "minLength": 1},
+  "walk_speed": {"type": "number", "exclusiveMinimum": 0},
+  "sprint_speed": {"type": "number", "exclusiveMinimum": 0},
+  "jump_z": {"type": "number", "exclusiveMinimum": 0},
+  "high_jump_z": {"type": "number", "exclusiveMinimum": 0},
+  "catalogue_levels": {
+   "type": "array",
+   "items": {"type": "string", "minLength": 1},
+   "minItems": 3
+  }
+ },
+ "required": [
+  "base_carry", "carry_plus_3", "carry_plus_2", "recall_limit", "trolley_capacity",
+  "ceremony_seconds", "insight_highlight_seconds", "skill_points_per_row", "foyer_zone",
+  "walk_speed", "sprint_speed", "jump_z", "high_jump_z", "catalogue_levels"
+ ],
+ "additionalProperties": false
+}

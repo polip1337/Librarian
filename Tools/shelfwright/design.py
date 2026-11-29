@@ -176,13 +176,38 @@ CONNECTORS: list[dict[str, Any]] = [
     {"id": "C25", "name": "Waystone network", "kind": "waystone", "from": "*", "to": "*", "requires": "waystone_network", "fast_travel": True},
 ]
 
+# major: casting sets the anti-magic flag. loose_books_per_level 0 means "every loose book that fits the spell".
+# radius_cm 0 means the spell does not care about distance.
 SPELLS: list[dict[str, Any]] = [
-    {"id": "sort", "cooldown_s": 5.0, "hotkey": 1, "target": [5, 15], "classic_unlock_rows": 3},
-    {"id": "shelf_guide", "cooldown_s": 5.0, "hotkey": 2, "target": [20, 45], "classic_unlock_rows": 25},
-    {"id": "insight", "cooldown_s": 20.0, "hotkey": 3, "target": [37, 62], "classic_unlock_rows": 50},
-    {"id": "assemble", "cooldown_s": 10.0, "hotkey": 4, "target": [75, 125], "classic_unlock_rows": 100},
-    {"id": "auto_shelving", "cooldown_s": 10.0, "hotkey": 5, "target": [150, 250], "classic_unlock_rows": 200},
+    {"id": "sort", "cooldown_s": 5.0, "hotkey": 1, "target": [5, 15], "classic_unlock_rows": 3,
+     "major": False, "loose_books_per_level": 8, "radius_cm": 0},
+    {"id": "shelf_guide", "cooldown_s": 5.0, "hotkey": 2, "target": [20, 45], "classic_unlock_rows": 25,
+     "major": False, "loose_books_per_level": 1, "radius_cm": 0},
+    {"id": "insight", "cooldown_s": 20.0, "hotkey": 3, "target": [37, 62], "classic_unlock_rows": 50,
+     "major": True, "loose_books_per_level": 0, "radius_cm": 1200},
+    {"id": "assemble", "cooldown_s": 10.0, "hotkey": 4, "target": [75, 125], "classic_unlock_rows": 100,
+     "major": True, "loose_books_per_level": 6, "radius_cm": 1500},
+    {"id": "auto_shelving", "cooldown_s": 10.0, "hotkey": 5, "target": [150, 250], "classic_unlock_rows": 200,
+     "major": True, "loose_books_per_level": 0, "radius_cm": 800},
 ]
+
+# Numbers the runtime must not hard-code. Speeds are centimetres per second. Jump values are JumpZVelocity.
+PROGRESSION: dict[str, Any] = {
+    "base_carry": 3,
+    "carry_plus_3": 3,
+    "carry_plus_2": 2,
+    "recall_limit": 20,
+    "trolley_capacity": 8,
+    "ceremony_seconds": 2.0,
+    "insight_highlight_seconds": 8.0,
+    "skill_points_per_row": 1,
+    "foyer_zone": "Z1",
+    "walk_speed": 450,
+    "sprint_speed": 700,
+    "jump_z": 450,
+    "high_jump_z": 700,
+    "catalogue_levels": ["off", "section", "section_and_bookcase"],
+}
 
 MINOR_ABILITIES = ["high_jump", "sprint", "carry_plus_3", "carry_plus_2"]
 UTILITY_ABILITIES = ["waystone_network", "book_trolley"]

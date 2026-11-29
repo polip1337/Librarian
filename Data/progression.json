@@ -1,0 +1,20 @@
+{
+ "base_carry": 3,
+ "carry_plus_3": 3,
+ "carry_plus_2": 2,
+ "recall_limit": 20,
+ "trolley_capacity": 8,
+ "ceremony_seconds": 2.0,
+ "insight_highlight_seconds": 8.0,
+ "skill_points_per_row": 1,
+ "foyer_zone": "Z1",
+ "walk_speed": 450,
+ "sprint_speed": 700,
+ "jump_z": 450,
+ "high_jump_z": 700,
+ "catalogue_levels": [
+  "off",
+  "section",
+  "section_and_bookcase"
+ ]
+}
