@@ -12,4 +12,4 @@ Branch `feat/m7b-audio-vfx`, stacked on unmerged `feat/m8-achievements` (`533b72
 - PIE `-SWSelfTest=M7b` on `L_Library`: `SW_SELFTEST_DONE result=PASS` on `UEDPIE_0_L_Library`. Log: bed=1, zones=10, glows=0 (no row valid yet), completion=0, reverb=0.150, gpu=NVIDIA GeForce RTX 5060 Ti, frame=8.33 ms. Screenshot `docs/evidence/m7b/pie_01_dust.png`.
 
 ## Unverified or open
-Re-measure the glow caps on a 2060-class GPU (HUMAN_TODO step 5, D-M7B-BUDGET). The Minimal emitter does not yet read `User.SpawnRate`, so the quality scale changes how many glow systems exist and sets `fx.Niagara.QualityLevel`, and the particle spawn rate inside one system stays the template default. Reverb is a filter cutoff, not a convolution send.
+Re-measure the glow caps on a 2060-class GPU (HUMAN_TODO step 5, D-M7B-BUDGET). The Minimal emitter does not yet read `User.SpawnRate`, so the quality scale changes how many glow systems exist and sets `fx.Niagara.QualityLevel`, and the particle spawn rate inside one system stays the template default. Reverb is a filter cutoff, not a convolution send. Independent verification is in `docs/verification/2026-11-29-M7b.md`.
