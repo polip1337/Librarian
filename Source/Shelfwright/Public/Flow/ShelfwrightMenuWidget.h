@@ -28,6 +28,8 @@ private:
 	UFUNCTION()
 	void OnSettings();
 	UFUNCTION()
+	void OnAchievements();
+	UFUNCTION()
 	void OnQuit();
 	UFUNCTION()
 	void OnExpanded();

@@ -11,6 +11,7 @@
 #include "Player/InteractionComponent.h"
 #include "Player/ShelfwrightCharacter.h"
 #include "Shelving/LibraryStateSubsystem.h"
+#include "Achievements/AchievementSubsystem.h"
 #include "Endgame/EndgameSubsystem.h"
 #include "Flow/FlowRules.h"
 #include "Flow/ShelfwrightFlowSubsystem.h"
@@ -174,15 +175,34 @@ void AShelfwrightHUD::DrawHUD()
 			{
 				InteractKey = ShelfFlow::GlyphFor(Chord->Keyboard);
 			}
-			if (Flow->GetScreen() != EFlowScreen::Playing)
+			if (Flow->GetScreen() == EFlowScreen::Achievements)
 			{
-				DrawRect(FLinearColor(0.02f, 0.03f, 0.05f, 0.92f), 36.f, 36.f, 460.f, 280.f);
+				DrawRect(FLinearColor(0.02f, 0.03f, 0.05f, 0.92f), 36.f, 36.f, 900.f, 640.f);
+				DrawText(Flow->Text(TEXT("achievements")), Gold, 52.f, 48.f, Font, TextScale * 1.3f);
+				TArray<FAchievementLine> Board;
+				if (const UAchievementSubsystem* Achievements = World->GetSubsystem<UAchievementSubsystem>())
+				{
+					Achievements->Lines(Board);
+				}
+				float RowY = 78.f;
+				for (const FAchievementLine& Line : Board)
+				{
+					const FString Mark = Line.bUnlocked ? Flow->Text(TEXT("unlocked")) : Flow->Text(TEXT("locked"));
+					const FString Extra = Line.bExtra ? FString(TEXT(" ")) + Flow->Text(TEXT("extra")) : FString();
+					DrawText(FString::Printf(TEXT("%s  %s%s — %s"), *Mark, *Line.Title, *Extra, *Line.Detail), Line.bUnlocked ? Gold : White, 52.f, RowY, Font, TextScale * 0.85f);
+					RowY += 28.f;
+				}
+			}
+			else if (Flow->GetScreen() != EFlowScreen::Playing)
+			{
+				DrawRect(FLinearColor(0.02f, 0.03f, 0.05f, 0.92f), 36.f, 36.f, 460.f, 310.f);
 				DrawText(Flow->Text(TEXT("title")), Gold, 52.f, 52.f, Font, TextScale * 1.4f);
 				DrawText(Flow->Text(TEXT("new_game")), White, 52.f, 100.f, Font, TextScale);
 				DrawText(Flow->Text(TEXT("continue")), White, 52.f, 128.f, Font, TextScale);
 				DrawText(Flow->Text(TEXT("slots")), White, 52.f, 156.f, Font, TextScale);
 				DrawText(Flow->Text(TEXT("settings")), White, 52.f, 184.f, Font, TextScale);
-				DrawText(Flow->Text(TEXT("quit")), White, 52.f, 212.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("achievements")), White, 52.f, 212.f, Font, TextScale);
+				DrawText(Flow->Text(TEXT("quit")), White, 52.f, 240.f, Font, TextScale);
 			}
 		}
 	}

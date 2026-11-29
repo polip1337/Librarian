@@ -16,6 +16,7 @@ enum class EFlowScreen : uint8
 	Variant,
 	Slots,
 	Settings,
+	Achievements,
 	Playing
 };
 
