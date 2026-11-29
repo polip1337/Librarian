@@ -1,6 +1,7 @@
 #include "Framework/ShelfwrightHUD.h"
 
 #include "Books/Book.h"
+#include "Data/BookCatalogSubsystem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
@@ -79,9 +80,94 @@ void AShelfwrightHUD::DrawHUD()
 		}
 	}
 
+	// Inspect panel: only while the key is held and a book is in the hands.
+	if (Character && Character->bInspecting && Character->HandStack)
+	{
+		if (const ABook* Top = Character->HandStack->Top())
+		{
+			DrawInspectPanel(*Top);
+		}
+	}
+
 	// Help line, bottom left.
 	const FString Help = bShowHelp
-		? TEXT("WASD move   Shift sprint   Space jump   E pick up / shelve   LMB throw   Q rotate stack   H hints   F1 hide help")
+		? TEXT("WASD move   Shift sprint   Space jump   E pick up / shelve   LMB throw   Q rotate stack   I inspect   H hints   F1 hide help")
 		: TEXT("F1 help");
 	DrawText(Help, FLinearColor(1.f, 1.f, 1.f, 0.7f), 16.f, Canvas->ClipY - 32.f, Font);
+}
+
+void AShelfwrightHUD::DrawInspectPanel(const ABook& Book)
+{
+	UFont* LargeFont = GEngine->GetLargeFont();
+	UFont* MediumFont = GEngine->GetMediumFont();
+
+	// Series data from the catalog; the section code and the row are deliberately not read.
+	FString Title = Book.GetTitle();
+	int32 VolumeCount = 0;
+	FString ColourWord;
+	if (const UWorld* World = GetWorld())
+	{
+		if (const UBookCatalogSubsystem* Catalog = World->GetSubsystem<UBookCatalogSubsystem>())
+		{
+			if (const FShelfwrightSeriesRecord* Series = Catalog->FindSeries(Book.BookId.SeriesId))
+			{
+				Title = Series->Title;
+				VolumeCount = Series->Volumes;
+				ColourWord = Series->CoverColor;
+			}
+		}
+	}
+	if (Title.IsEmpty())
+	{
+		Title = Book.BookId.ToString();
+	}
+	const FString VolumeLine = VolumeCount > 0
+		? FString::Printf(TEXT("Volume %d of %d"), Book.BookId.Volume, VolumeCount)
+		: FString::Printf(TEXT("Volume %d"), Book.BookId.Volume);
+	const FString ColourLine = ColourWord.IsEmpty() ? FString() : FString::Printf(TEXT("Cover: %s"), *ColourWord);
+
+	const float PanelWidth = FMath::Clamp(Canvas->ClipX * 0.46f, 420.f, 900.f);
+	const float PanelHeight = FMath::Clamp(Canvas->ClipY * 0.34f, 200.f, 360.f);
+	const float Left = Canvas->ClipX * 0.5f - PanelWidth * 0.5f;
+	const float Top = Canvas->ClipY * 0.5f - PanelHeight * 0.5f - 40.f;
+	const FLinearColor Gold(1.f, 0.82f, 0.25f, 1.f);
+
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.82f), Left, Top, PanelWidth, PanelHeight);
+	DrawRect(Gold, Left, Top, PanelWidth, 3.f);
+	DrawRect(Gold, Left, Top + PanelHeight - 3.f, PanelWidth, 3.f);
+	DrawRect(Gold, Left, Top, 3.f, PanelHeight);
+	DrawRect(Gold, Left + PanelWidth - 3.f, Top, 3.f, PanelHeight);
+
+	// Title: as large as fits.
+	float TitleScale = 2.2f;
+	float TitleWidth = 0.f;
+	float TitleHeight = 0.f;
+	GetTextSize(Title, TitleWidth, TitleHeight, LargeFont, TitleScale);
+	const float MaxTitleWidth = PanelWidth - 48.f;
+	if (TitleWidth > MaxTitleWidth)
+	{
+		TitleScale = FMath::Max(0.9f, TitleScale * MaxTitleWidth / TitleWidth);
+		GetTextSize(Title, TitleWidth, TitleHeight, LargeFont, TitleScale);
+	}
+	float Y = Top + 28.f;
+	DrawText(Title, FLinearColor::White, Left + (PanelWidth - TitleWidth) * 0.5f, Y, LargeFont, TitleScale);
+	Y += TitleHeight + 22.f;
+
+	const float LineScale = 1.6f;
+	float LineWidth = 0.f;
+	float LineHeight = 0.f;
+	GetTextSize(VolumeLine, LineWidth, LineHeight, MediumFont, LineScale);
+	DrawText(VolumeLine, Gold, Left + (PanelWidth - LineWidth) * 0.5f, Y, MediumFont, LineScale);
+	Y += LineHeight + 14.f;
+
+	if (!ColourLine.IsEmpty())
+	{
+		GetTextSize(ColourLine, LineWidth, LineHeight, MediumFont, LineScale);
+		const float Swatch = LineHeight;
+		const float TotalWidth = Swatch + 12.f + LineWidth;
+		const float StartX = Left + (PanelWidth - TotalWidth) * 0.5f;
+		DrawRect(FLinearColor(1.f, 1.f, 1.f, 1.f), StartX - 2.f, Y - 2.f, Swatch + 4.f, Swatch + 4.f);
+		DrawRect(FLinearColor(Book.CoverColor.R, Book.CoverColor.G, Book.CoverColor.B, 1.f), StartX, Y, Swatch, Swatch);
+		DrawText(ColourLine, FLinearColor::White, StartX + Swatch + 12.f, Y, MediumFont, LineScale);
+	}
 }

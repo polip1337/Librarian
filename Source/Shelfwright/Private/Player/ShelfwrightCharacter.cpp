@@ -1,6 +1,7 @@
 #include "Player/ShelfwrightCharacter.h"
 
 #include "Books/Book.h"
+#include "Books/BookStoreSubsystem.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
@@ -83,7 +84,12 @@ void AShelfwrightCharacter::UpdateHints()
 	const bool bHasTop = Top && Top->BookId.IsSet();
 	const FBookId TopId = bHasTop ? Top->BookId : FBookId();
 
-	if (bHintStatePrimed && bLastHintsEnabled == bHintsEnabled && bLastHadTop == bHasTop && LastHintTop == TopId)
+	// Hint strips only exist on rows near the player (400 rows would otherwise own thousands of components), so while
+	// a book is held the set of near rows is refreshed a few times per second as well as on every change.
+	const double Now = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	const bool bUnchanged = bHintStatePrimed && bLastHintsEnabled == bHintsEnabled && bLastHadTop == bHasTop && LastHintTop == TopId;
+	const bool bRefreshNearRows = bHasTop && bHintsEnabled && ((Now - LastHintRefreshTime) >= 0.25 || bHintBuildPending);
+	if (bUnchanged && !bRefreshNearRows)
 	{
 		return;
 	}
@@ -91,12 +97,29 @@ void AShelfwrightCharacter::UpdateHints()
 	bLastHintsEnabled = bHintsEnabled;
 	bLastHadTop = bHasTop;
 	LastHintTop = TopId;
+	LastHintRefreshTime = Now;
 
 	if (ULibraryStateSubsystem* State = GetWorld() ? GetWorld()->GetSubsystem<ULibraryStateSubsystem>() : nullptr)
 	{
-		State->ForEachRow([this, bHasTop, &TopId](AShelfRow& Row)
+		const FVector Here = GetActorLocation();
+		constexpr double HintRadius = 1200.0;
+		// Building a row's strips creates a component per slot; a few rows per pass keeps the pick-up frame short.
+		constexpr int32 MaxRowsBuiltPerPass = 3;
+		int32 BuiltRows = 0;
+		bHintBuildPending = false;
+		State->ForEachRow([this, bHasTop, &TopId, &Here, &BuiltRows](AShelfRow& Row)
 		{
-			Row.SetHintsEnabled(bHintsEnabled, bHasTop ? &TopId : nullptr);
+			const bool bNear = FVector::DistSquared2D(Row.GetActorLocation(), Here) <= HintRadius * HintRadius;
+			if (bHintsEnabled && bNear && bHasTop && !Row.HasHintStrips())
+			{
+				if (BuiltRows >= MaxRowsBuiltPerPass)
+				{
+					bHintBuildPending = true;
+					return;
+				}
+				++BuiltRows;
+			}
+			Row.SetHintsEnabled(bHintsEnabled && bNear, (bHasTop && bNear) ? &TopId : nullptr);
 		});
 	}
 }
@@ -122,7 +145,18 @@ bool AShelfwrightCharacter::PickUpAimed()
 	switch (Interaction->TargetKind)
 	{
 	case EAimTargetKind::LooseBook:
-		return HandStack->Push(Interaction->AimedBook);
+	{
+		ABook* Book = Interaction->AimedBook;
+		if (!HandStack->Push(Book))
+		{
+			return false;
+		}
+		if (UBookStoreSubsystem* Store = GetBookStore())
+		{
+			Store->NotifyPickedUp(Book);
+		}
+		return true;
+	}
 
 	case EAimTargetKind::ShelvedBook:
 	{
@@ -137,6 +171,10 @@ bool AShelfwrightCharacter::PickUpAimed()
 		{
 			Row->TryPlace(Book, Slot);
 			return false;
+		}
+		if (UBookStoreSubsystem* Store = GetBookStore())
+		{
+			Store->NotifyPickedUp(Book);
 		}
 		return true;
 	}
@@ -163,6 +201,10 @@ bool AShelfwrightCharacter::PlaceAimed()
 	ABook* Book = HandStack->Pop();
 	if (Row->TryPlace(Book, Slot))
 	{
+		if (UBookStoreSubsystem* Store = GetBookStore())
+		{
+			Store->NotifyPlaced(Book, Row->RowId, Slot);
+		}
 		return true;
 	}
 	HandStack->Push(Book);
@@ -201,6 +243,10 @@ ABook* AShelfwrightCharacter::ThrowTop()
 	Book->SetActorLocationAndRotation(GetEyeLocation() + Direction * ThrowSpawnDistance, FRotator(0.0, Aim.Yaw, 0.0),
 		false, nullptr, ETeleportType::TeleportPhysics);
 	Book->Throw(Direction * ThrowSpeed + FVector(0.f, 0.f, ThrowLift));
+	if (UBookStoreSubsystem* Store = GetBookStore())
+	{
+		Store->NotifyThrown(Book);
+	}
 	return Book;
 }
 
@@ -238,6 +284,7 @@ void AShelfwrightCharacter::BuildInputAssets()
 	RotateStackAction = MakeAction(TEXT("IA_RotateStack"), EInputActionValueType::Boolean);
 	ToggleHintsAction = MakeAction(TEXT("IA_ToggleHints"), EInputActionValueType::Boolean);
 	ToggleHelpAction = MakeAction(TEXT("IA_ToggleHelp"), EInputActionValueType::Boolean);
+	InspectAction = MakeAction(TEXT("IA_Inspect"), EInputActionValueType::Boolean);
 
 	MappingContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Shelfwright"));
 	UInputMappingContext* Context = MappingContext;
@@ -292,6 +339,8 @@ void AShelfwrightCharacter::BuildInputAssets()
 	Context->MapKey(RotateStackAction, EKeys::Gamepad_FaceButton_Top);
 	Context->MapKey(ToggleHintsAction, EKeys::H);
 	Context->MapKey(ToggleHelpAction, EKeys::F1);
+	Context->MapKey(InspectAction, EKeys::I);
+	Context->MapKey(InspectAction, EKeys::Gamepad_RightShoulder);
 }
 
 void AShelfwrightCharacter::ApplyMappingContext()
@@ -338,6 +387,28 @@ void AShelfwrightCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
 	Input->BindAction(RotateStackAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnRotateStack);
 	Input->BindAction(ToggleHintsAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHints);
 	Input->BindAction(ToggleHelpAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnToggleHelp);
+	Input->BindAction(InspectAction, ETriggerEvent::Started, this, &AShelfwrightCharacter::OnInspectStarted);
+	Input->BindAction(InspectAction, ETriggerEvent::Completed, this, &AShelfwrightCharacter::OnInspectCompleted);
+}
+
+void AShelfwrightCharacter::OnInspectStarted()
+{
+	SetInspecting(true);
+}
+
+void AShelfwrightCharacter::OnInspectCompleted()
+{
+	SetInspecting(false);
+}
+
+void AShelfwrightCharacter::SetInspecting(bool bInInspecting)
+{
+	bInspecting = bInInspecting;
+}
+
+UBookStoreSubsystem* AShelfwrightCharacter::GetBookStore() const
+{
+	return GetWorld() ? GetWorld()->GetSubsystem<UBookStoreSubsystem>() : nullptr;
 }
 
 void AShelfwrightCharacter::OnMove(const FInputActionValue& Value)

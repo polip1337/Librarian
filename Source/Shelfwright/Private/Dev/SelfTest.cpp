@@ -1,6 +1,7 @@
 #include "Dev/SelfTest.h"
 
 #include "Books/Book.h"
+#include "Books/BookStoreSubsystem.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/World.h"
@@ -40,7 +41,7 @@ bool UShelfwrightSelfTestSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 	const UWorld* World = Cast<UWorld>(Outer);
 	FString Mode;
 	return Super::ShouldCreateSubsystem(Outer) && World && World->IsGameWorld()
-		&& FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), Mode) && Mode == TEXT("M2");
+		&& FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), Mode) && (Mode == TEXT("M2") || Mode == TEXT("M3"));
 }
 
 TStatId UShelfwrightSelfTestSubsystem::GetStatId() const
@@ -51,7 +52,9 @@ TStatId UShelfwrightSelfTestSubsystem::GetStatId() const
 void UShelfwrightSelfTestSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 {
 	Super::OnWorldBeginPlay(InWorld);
-	SWLog(FString::Printf(TEXT("armed map=%s, starts in %.0f s"), *InWorld.GetMapName(), StartDelaySeconds));
+	FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), ScenarioMode);
+	TimeoutLimit = (ScenarioMode == TEXT("M3")) ? 900.f : TimeoutSeconds;
+	SWLog(FString::Printf(TEXT("armed map=%s mode=%s, starts in %.0f s"), *InWorld.GetMapName(), *ScenarioMode, StartDelaySeconds));
 }
 
 void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
@@ -61,7 +64,7 @@ void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
 		return;
 	}
 	TotalTime += DeltaTime;
-	if (TotalTime > TimeoutSeconds)
+	if (TotalTime > TimeoutLimit)
 	{
 		Fail(TEXT("timeout"));
 		return;
@@ -77,11 +80,21 @@ void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
 		StepTimer = 0.f;
 	}
 
+	if (ScenarioMode == TEXT("M3"))
+	{
+		AwakeMaxOverall = FMath::Max(AwakeMaxOverall, GetStore() ? GetStore()->AwakeBodyCount() : 0);
+	}
+
 	StepTimer -= DeltaTime;
 	if (StepTimer > 0.f)
 	{
+		if (PerFrame)
+		{
+			PerFrame(DeltaTime);
+		}
 		return;
 	}
+	PerFrame = nullptr;
 	if (NextStep >= Steps.Num())
 	{
 		Finish();
@@ -96,7 +109,8 @@ void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
 		Fail(FString::Printf(TEXT("%s: %s"), *Step.Name, *Error));
 		return;
 	}
-	StepTimer = Step.WaitAfter;
+	StepTimer = (NextWaitOverride >= 0.f) ? NextWaitOverride : Step.WaitAfter;
+	NextWaitOverride = -1.f;
 }
 
 // In the editor (PIE) the driver script stops the editor; calling RequestExit from inside PIE crashed it at shutdown.
@@ -330,7 +344,7 @@ bool UShelfwrightSelfTestSubsystem::PlaceTopInSlot(int32 SlotIndex, FString& Err
 
 void UShelfwrightSelfTestSubsystem::RequestShot(const FString& FileName)
 {
-	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("SelfTest"), TEXT("M2")));
+	const FString Dir = FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("SelfTest"), ScenarioMode.IsEmpty() ? TEXT("M2") : *ScenarioMode));
 	IFileManager::Get().MakeDirectory(*Dir, true);
 	const FString Path = FPaths::Combine(Dir, FileName);
 	ShotFiles.AddUnique(Path);
@@ -365,6 +379,12 @@ void UShelfwrightSelfTestSubsystem::AddShot(const TCHAR* FileName, TFunction<boo
 
 void UShelfwrightSelfTestSubsystem::BuildSteps()
 {
+	if (ScenarioMode == TEXT("M3"))
+	{
+		BuildStepsM3();
+		return;
+	}
+
 	// 0. Find the actors, check the level.
 	AddStep(TEXT("prepare"), 0.f, [this](FString& Err)
 	{

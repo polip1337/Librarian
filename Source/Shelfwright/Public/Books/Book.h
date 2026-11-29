@@ -20,7 +20,9 @@ enum class EBookState : uint8
 	/** In a shelf slot: no physics, traceable on ECC_Visibility only. */
 	Shelved,
 	/** Reserved for the delivery trolley; unused in M2. */
-	Staged
+	Staged,
+	/** Idle member of the book store's actor pool: hidden, no collision, no physics. */
+	Pooled
 };
 
 /**
@@ -42,7 +44,11 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Book")
 	void SetBookState(EBookState NewState);
 
-	/** Sets id, cover colour and title, and refreshes the dynamic material and the text. */
+	/**
+	 * Sets id, cover colour and title, and refreshes the dynamic material and the text. InCoverColor is the base colour
+	 * of the series; CoverColor becomes the base with the deterministic per-book brightness jitter (Core/BookLook.h) and
+	 * the cube height gets the deterministic height variation. Calling it again with the same arguments does nothing.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Book")
 	void ApplyIdentity(FBookId InBookId, FLinearColor InCoverColor, const FString& InTitle);
 
@@ -58,8 +64,17 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Book")
 	EBookState State = EBookState::Loose;
 
+	/** The colour drawn on the cover: the series colour with the per-book jitter applied by ApplyIdentity. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Book")
 	FLinearColor CoverColor = FLinearColor(0.2f, 0.2f, 0.22f);
+
+	/** Series colour as given to ApplyIdentity, before the jitter. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Book")
+	FLinearColor BaseCoverColor = FLinearColor(0.2f, 0.2f, 0.22f);
+
+	/** Deterministic height multiplier (0.92 to 1.08) for this id; thickness is unchanged. */
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Book")
+	float HeightScale = 1.f;
 
 	/** Row and slot while Shelved; maintained by AShelfRow. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Book")

@@ -24,6 +24,15 @@ namespace ShelfwrightVisuals
 	/** Dynamic instance of LoadBaseMaterial with the "Color" parameter set. Returns nullptr when no material loads. */
 	SHELFWRIGHT_API UMaterialInstanceDynamic* MakeColorMaterial(UObject* Outer, const FLinearColor& Color);
 
+	/**
+	 * Makes sure the material's base UMaterial has the usage flag for instanced static meshes. Without the flag the engine
+	 * silently renders the default grey material on any ISM ("missing usage flag InstancedStaticMeshes" in the log).
+	 * The real fix is the flag saved in the asset (Tools/create_slice_assets.py). In editor builds this sets the flag in
+	 * memory and recompiles, so the editor binary and the self test still render correctly; in cooked builds it can only
+	 * warn. Returns true when the flag is set afterwards.
+	 */
+	SHELFWRIGHT_API bool EnsureInstancedMeshUsage(UMaterialInterface* Material);
+
 	/** Maps a cover colour word from Data/series.json (white, green, brown, grey, ...) to a colour. Unknown words give grey. */
 	SHELFWRIGHT_API FLinearColor CoverColorFromName(const FString& Name);
 }

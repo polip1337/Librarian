@@ -1,0 +1,4 @@
+scene,phase,frames,avg_ms,p50_ms,p99_ms,max_ms,realised_max,awake_max,pickup_hitch_ms,extra
+hall,walk,5951,6.805,6.655,10.277,12.358,194,44,0.000,swap_frames=352;swap_frame_max_ms=9.645;walk_seconds=40.5
+hall,pickup,90,6.080,6.040,7.311,7.311,147,0,7.311,frames_after_pickup=90
+hall,full_walk,3110,6.592,6.462,9.439,13.990,190,0,0.000,swap_frames=174;swap_frame_max_ms=9.336;walk_seconds=20.5

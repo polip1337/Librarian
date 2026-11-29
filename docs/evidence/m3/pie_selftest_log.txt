@@ -1,0 +1,124 @@
+﻿SW_SELFTEST armed map=UEDPIE_0_L_Books mode=M3, starts in 3 s
+SW_SELFTEST step 1/80 hall stats
+SW_SELFTEST hall records=3072 loose=3072 rows=400 realised=0 pool_free=336 groups=400 floor_z=0.0
+SW_SELFTEST ism_colour_check=PASS samples=50 bad=0 max_error=0.00000 instanced_usage_flag=1 material=/Game/Shelfwright/Books/M_Book_ISM.M_Book_ISM 
+SW_SELFTEST step 2/80 walk: go to the start of the path
+SW_SELFTEST step 3/80 walk: 40 s at 450 cm/s
+SW_SELFTEST step 4/80 walk: results
+SW_SELFTEST walk_frames=4474 walk_avg_ms=9.051 walk_p50_ms=8.334 walk_p99_ms=15.311 walk_max_ms=19.625
+SW_SELFTEST walk_realised_max=194 walk_awake_max=44 walk_swap_frames=352 walk_swap_frame_max_ms=15.258
+SW_SELFTEST walk_slow_frame rank=1 index=2196 t=19.93 s ms=19.625 realised=150 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST walk_slow_frame rank=2 index=3672 t=33.30 s ms=17.380 realised=164 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST walk_slow_frame rank=3 index=1608 t=14.59 s ms=17.365 realised=164 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST walk_warmup_frames=219 walk_warmup_max_ms=15.743 walk_steady_frames=4255 walk_steady_avg_ms=9.048 walk_steady_p99_ms=15.301 walk_steady_max_ms=19.625
+SW_SELFTEST step 5/80 01_hall_overview.png (view)
+SW_SELFTEST step 6/80 01_hall_overview.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M3/01_hall_overview.png
+SW_SELFTEST step 7/80 02_walk_aisle.png (view)
+SW_SELFTEST step 8/80 02_walk_aisle.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M3/02_walk_aisle.png
+SW_SELFTEST step 9/80 pickup: go to the nearest loose book
+SW_SELFTEST step 10/80 pickup: PickUpAimed, measure 90 frames
+SW_SELFTEST step 11/80 pickup: PlaceAimed in its row
+SW_SELFTEST pickup_hitch_max_ms=12.700 frames=90 avg_ms=8.423
+SW_SELFTEST pickup placed S164-V07 row=Z5-1J-B01-R2 slot=6 record_state=2 row_filled=1
+SW_SELFTEST step 12/80 roundtrip: shelve 3 rows and 300 random books
+SW_SELFTEST roundtrip shelved: complete_rows=3 random_books=300 valid_rows=3
+SW_SELFTEST cluster targets: 24 well separated loose books (>= 400 cm apart)
+SW_SELFTEST step 13/80 roundtrip: go to cluster book 0 (try 1)
+SW_SELFTEST step 14/80 roundtrip: cluster book 0 pick up and throw (try 1)
+SW_SELFTEST step 15/80 roundtrip: go to cluster book 0 (try 2)
+SW_SELFTEST step 16/80 roundtrip: cluster book 0 pick up and throw (try 2)
+SW_SELFTEST step 17/80 roundtrip: go to cluster book 0 (try 3)
+SW_SELFTEST step 18/80 roundtrip: cluster book 0 pick up and throw (try 3)
+SW_SELFTEST step 19/80 roundtrip: go to cluster book 1 (try 1)
+SW_SELFTEST step 20/80 roundtrip: cluster book 1 pick up and throw (try 1)
+SW_SELFTEST step 21/80 roundtrip: go to cluster book 1 (try 2)
+SW_SELFTEST step 22/80 roundtrip: cluster book 1 pick up and throw (try 2)
+SW_SELFTEST step 23/80 roundtrip: go to cluster book 1 (try 3)
+SW_SELFTEST step 24/80 roundtrip: cluster book 1 pick up and throw (try 3)
+SW_SELFTEST step 25/80 roundtrip: go to cluster book 2 (try 1)
+SW_SELFTEST step 26/80 roundtrip: cluster book 2 pick up and throw (try 1)
+SW_SELFTEST step 27/80 roundtrip: go to cluster book 2 (try 2)
+SW_SELFTEST step 28/80 roundtrip: cluster book 2 pick up and throw (try 2)
+SW_SELFTEST step 29/80 roundtrip: go to cluster book 2 (try 3)
+SW_SELFTEST step 30/80 roundtrip: cluster book 2 pick up and throw (try 3)
+SW_SELFTEST step 31/80 roundtrip: go to cluster book 3 (try 1)
+SW_SELFTEST step 32/80 roundtrip: cluster book 3 pick up and throw (try 1)
+SW_SELFTEST step 33/80 roundtrip: go to cluster book 3 (try 2)
+SW_SELFTEST step 34/80 roundtrip: cluster book 3 pick up and throw (try 2)
+SW_SELFTEST step 35/80 roundtrip: go to cluster book 3 (try 3)
+SW_SELFTEST step 36/80 roundtrip: cluster book 3 pick up and throw (try 3)
+SW_SELFTEST step 37/80 roundtrip: go to cluster book 4 (try 1)
+SW_SELFTEST step 38/80 roundtrip: cluster book 4 pick up and throw (try 1)
+SW_SELFTEST step 39/80 roundtrip: go to cluster book 4 (try 2)
+SW_SELFTEST step 40/80 roundtrip: cluster book 4 pick up and throw (try 2)
+SW_SELFTEST step 41/80 roundtrip: go to cluster book 4 (try 3)
+SW_SELFTEST step 42/80 roundtrip: cluster book 4 pick up and throw (try 3)
+SW_SELFTEST step 43/80 roundtrip: go to cluster book 5 (try 1)
+SW_SELFTEST step 44/80 roundtrip: cluster book 5 pick up and hold (try 1)
+SW_SELFTEST step 45/80 roundtrip: go to cluster book 5 (try 2)
+SW_SELFTEST step 46/80 roundtrip: cluster book 5 pick up and hold (try 2)
+SW_SELFTEST step 47/80 roundtrip: go to cluster book 5 (try 3)
+SW_SELFTEST step 48/80 roundtrip: cluster book 5 pick up and hold (try 3)
+SW_SELFTEST step 49/80 roundtrip: go to cluster book 6 (try 1)
+SW_SELFTEST step 50/80 roundtrip: cluster book 6 pick up and hold (try 1)
+SW_SELFTEST step 51/80 roundtrip: go to cluster book 6 (try 2)
+SW_SELFTEST step 52/80 roundtrip: cluster book 6 pick up and hold (try 2)
+SW_SELFTEST step 53/80 roundtrip: go to cluster book 6 (try 3)
+SW_SELFTEST step 54/80 roundtrip: cluster book 6 pick up and hold (try 3)
+SW_SELFTEST step 55/80 roundtrip: go to cluster book 7 (try 1)
+SW_SELFTEST step 56/80 roundtrip: cluster book 7 pick up and hold (try 1)
+SW_SELFTEST step 57/80 roundtrip: go to cluster book 7 (try 2)
+SW_SELFTEST step 58/80 roundtrip: cluster book 7 pick up and hold (try 2)
+SW_SELFTEST step 59/80 roundtrip: go to cluster book 7 (try 3)
+SW_SELFTEST step 60/80 roundtrip: cluster book 7 pick up and hold (try 3)
+SW_SELFTEST step 61/80 roundtrip: cluster check
+SW_SELFTEST cluster: picked=8 held=3 (expected 8 picked, 3 held)
+SW_SELFTEST step 62/80 roundtrip: let the thrown books settle
+SW_SELFTEST settling: awake=0
+SW_SELFTEST step 63/80 roundtrip: snapshot and save
+SW_SELFTEST snapshot before: loose=2748 held=3 shelved=321 valid_rows=3 record_hash=a7803250 row_hash=b04af84f stack=[S343-V05,S132-V10,S021-V10] awake=0
+SW_SELFTEST CaptureSave: 3072 records, 3 held
+SW_SELFTEST step 64/80 roundtrip: scramble (throw all, shelve 20, teleport across the hall)
+SW_SELFTEST scramble: shelved 20 more, teleported to (-150, 150)
+SW_SELFTEST step 65/80 roundtrip: scramble (pick up nearby books)
+SW_SELFTEST scramble: picked up 2 books, holding=2
+SW_SELFTEST step 66/80 roundtrip: check that the scramble changed the store
+SW_SELFTEST snapshot scrambled: loose=2729 held=2 shelved=341 valid_rows=3 record_hash=0a476c92 row_hash=2ba03f2b stack=[S137-V01,S131-V05]
+SW_SELFTEST step 67/80 roundtrip: LoadFromSlot
+SW_SELFTEST LoadFromSlot(SelfTestM3) -> 1
+SW_SELFTEST step 68/80 roundtrip: back to the capture position
+SW_SELFTEST step 69/80 roundtrip: compare
+SW_SELFTEST roundtrip_loose_deviation near_books=126 near_max_cm=0.0000 far_books=2622 far_max_cm=0.0000
+SW_SELFTEST snapshot after: loose=2748 held=3 shelved=321 valid_rows=3 record_hash=a7803250 row_hash=b04af84f stack=[S343-V05,S132-V10,S021-V10]
+SW_SELFTEST save_roundtrip=PASS max_loose_deviation_cm=0.000 
+SW_SELFTEST step 70/80 full hall: shelve everything in place
+SW_SELFTEST full hall: shelved=2751 valid_rows=400
+SW_SELFTEST step 71/80 full walk: go to the start of the path
+SW_SELFTEST step 72/80 full walk: 20 s at 450 cm/s
+SW_SELFTEST step 73/80 full walk: results
+SW_SELFTEST full_frames=2309 full_avg_ms=8.877 full_p50_ms=8.334 full_p99_ms=14.581 full_max_ms=17.840
+SW_SELFTEST full_realised_max=190 full_awake_max=0 full_swap_frames=174 full_swap_frame_max_ms=15.339
+SW_SELFTEST full_slow_frame rank=1 index=1556 t=13.85 s ms=17.840 realised=151 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST full_slow_frame rank=2 index=992 t=8.80 s ms=17.319 realised=170 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST full_slow_frame rank=3 index=2109 t=18.77 s ms=16.655 realised=129 swaps_this_frame=0 swaps_previous_frame=0
+SW_SELFTEST full_warmup_frames=225 full_warmup_max_ms=16.171 full_steady_frames=2084 full_steady_avg_ms=8.876 full_steady_p99_ms=14.688 full_steady_max_ms=17.840
+SW_SELFTEST step 74/80 03_full_aisle.png (view)
+SW_SELFTEST step 75/80 03_full_aisle.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M3/03_full_aisle.png
+SW_SELFTEST step 76/80 inspect: take one book from the full row
+SW_SELFTEST inspect: holding S204-V05 bInspecting=1
+SW_SELFTEST step 77/80 04_inspect.png (view)
+SW_SELFTEST step 78/80 04_inspect.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M3/04_inspect.png
+SW_SELFTEST step 79/80 write the CSV
+SW_SELFTEST csv=C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/Bench/M3_pie.csv saved=1 rows=3
+SW_SELFTEST step 80/80 verdict
+SW_SELFTEST verdict: records=3072 save_roundtrip=PASS valid_rows=400 awake_max=172 walk_p99_ms=15.311 budget_ms=16.7 budget_asserted=0
+SW_SELFTEST screenshot 01_hall_overview.png exists=1
+SW_SELFTEST screenshot 02_walk_aisle.png exists=1
+SW_SELFTEST screenshot 03_full_aisle.png exists=1
+SW_SELFTEST screenshot 04_inspect.png exists=1
+SW_SELFTEST screenshots_missing=0
+SW_SELFTEST_DONE result=PASS

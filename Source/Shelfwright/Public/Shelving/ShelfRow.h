@@ -49,6 +49,32 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Shelf")
 	FVector GetSlotWorldLocation(int32 SlotIndex) const;
 
+	/** World transform (unit scale) of a book standing in the slot; HeightScale raises the centre of a taller or shorter book. */
+	FTransform GetSlotWorldTransform(int32 SlotIndex, float HeightScale = 1.f) const;
+
+	/**
+	 * Records only the id of a book in an empty slot (no actor): the slot becomes Filled, the row revalidates and
+	 * raises OnRowValidityChanged as usual. Used by the book store, which shows the book as an instance or as a pooled
+	 * actor that it attaches with AttachRealisedBook.
+	 */
+	bool PlaceBookId(int32 SlotIndex, const FBookId& Id);
+
+	/** Clears the id of a slot and any actor pointer (the actor is not touched otherwise). True when the slot was filled. */
+	bool RemoveBookId(int32 SlotIndex);
+
+	/** Empties every slot (ids and actor pointers) and revalidates once. */
+	void ClearAllSlots();
+
+	/**
+	 * Makes a pooled actor the visible book of a slot whose id is already recorded: moves it into the slot, sets it
+	 * Shelved and stores the pointer. Does NOT change the id arrays and does NOT raise OnRowValidityChanged. False when the
+	 * slot is empty or the actor's id differs from the recorded one.
+	 */
+	bool AttachRealisedBook(int32 SlotIndex, ABook* Book);
+
+	/** Forgets the actor of a slot without touching the id arrays or validity. Returns the actor that was attached. */
+	ABook* DetachRealisedBook(int32 SlotIndex);
+
 	/** Puts the book into an empty slot, snaps it there, sets it Shelved and revalidates. */
 	UFUNCTION(BlueprintCallable, Category = "Shelf")
 	bool TryPlace(ABook* Book, int32 SlotIndex);
@@ -81,6 +107,9 @@ public:
 	 * that book belongs and faint red elsewhere. With null, no hints are shown.
 	 */
 	void SetHintsEnabled(bool bEnabled, const FBookId* HeldTopOrNull);
+
+	/** True once the hint strips exist (they are created lazily, see RefreshVisuals). */
+	bool HasHintStrips() const { return HintMeshes.Num() == Capacity; }
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Shelf")
 	FName RowId;

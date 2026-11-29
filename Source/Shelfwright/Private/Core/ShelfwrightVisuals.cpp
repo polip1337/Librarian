@@ -1,5 +1,6 @@
 #include "Core/ShelfwrightVisuals.h"
 
+#include "Materials/Material.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Shelfwright.h"
@@ -42,6 +43,28 @@ namespace ShelfwrightVisuals
 			Instance->SetVectorParameterValue(ColorParameterName, Color);
 		}
 		return Instance;
+	}
+
+	bool EnsureInstancedMeshUsage(UMaterialInterface* Material)
+	{
+		UMaterial* Base = Material ? Material->GetMaterial() : nullptr;
+		if (!Base)
+		{
+			return false;
+		}
+		if (Base->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes))
+		{
+			return true;
+		}
+#if WITH_EDITOR
+		UE_LOG(LogShelfwright, Warning, TEXT("Material %s lacks the InstancedStaticMeshes usage flag; setting it in memory and recompiling. Save the asset with the flag (Tools/create_slice_assets.py) so cooked builds render it."), *Base->GetPathName());
+		Base->SetUsageByFlag(MATUSAGE_InstancedStaticMeshes, true);
+		Base->PostEditChange();
+		return Base->GetUsageByFlag(MATUSAGE_InstancedStaticMeshes);
+#else
+		UE_LOG(LogShelfwright, Error, TEXT("Material %s lacks the InstancedStaticMeshes usage flag; instanced meshes will render with the default material. Save the asset with the flag."), *Base->GetPathName());
+		return false;
+#endif
 	}
 
 	FLinearColor CoverColorFromName(const FString& Name)

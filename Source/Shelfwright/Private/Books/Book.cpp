@@ -2,6 +2,7 @@
 
 #include "Components/StaticMeshComponent.h"
 #include "Components/TextRenderComponent.h"
+#include "Core/BookLook.h"
 #include "Core/ShelfwrightVisuals.h"
 #include "Data/BookCatalogSubsystem.h"
 #include "Engine/CollisionProfile.h"
@@ -131,9 +132,23 @@ void ABook::ApplyColorToMaterial()
 
 void ABook::ApplyIdentity(FBookId InBookId, FLinearColor InCoverColor, const FString& InTitle)
 {
+	if (Material && BookId == InBookId && Title == InTitle && BaseCoverColor.Equals(InCoverColor, 1.e-6f))
+	{
+		return;
+	}
+
 	BookId = InBookId;
-	CoverColor = InCoverColor;
+	BaseCoverColor = InCoverColor;
+	CoverColor = BookId.IsSet() ? ShelfwrightLook::JitteredColor(BookId, InCoverColor) : InCoverColor;
+	HeightScale = BookId.IsSet() ? ShelfwrightLook::HeightScale(BookId) : 1.f;
 	Title = InTitle;
+
+	const FVector Scale(BookSize.X / 100.0, BookSize.Y / 100.0, BookSize.Z * HeightScale / 100.0);
+	if (!FMath::IsNearlyEqual(Mesh->GetRelativeScale3D().Z, Scale.Z, 1.e-6))
+	{
+		Mesh->SetRelativeScale3D(Scale);
+	}
+
 	EnsureMaterial();
 	ApplyColorToMaterial();
 	RefreshText();
@@ -196,6 +211,12 @@ void ABook::SetBookState(EBookState NewState)
 		Mesh->SetCollisionResponseToAllChannels(ECR_Ignore);
 		Mesh->SetCollisionResponseToChannel(ECC_Visibility, ECR_Block);
 		Mesh->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+		break;
+
+	case EBookState::Pooled:
+		Mesh->SetSimulatePhysics(false);
+		Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		SetActorHiddenInGame(true);
 		break;
 
 	case EBookState::Staged:

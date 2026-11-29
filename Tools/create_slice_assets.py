@@ -9,6 +9,8 @@ row marker and the gold hints (a channel at 1.0) glow; ordinary covers (max chan
 import random
 import unreal
 
+HALL_SUN_LUX = 8.0   # outdoor hall: sun and sky, fixed exposure tuned by eye
+HALL_EV100 = 3.0
 EXPOSURE_EV100 = 7.0  # fixed exposure; a 4000 cd lamp lights a room to about EV 7 to 8
 MAT_PKG = "/Game/Shelfwright/Books"
 MAP_PKG = "/Game/Shelfwright/Maps"
@@ -70,6 +72,36 @@ def build_book_material():
         raise RuntimeError("could not save M_Book_Basic")
     return mat
 
+
+def build_ism_material():
+    """M_Book_ISM: Base Color from per-instance custom data floats 0..2 (RGB). Used by the far-book instanced mesh (M3)."""
+    path = MAT_PKG + "/M_Book_ISM"
+    if eal.does_asset_exist(path):
+        return eal.load_asset(path)
+    mat = tools.create_asset("M_Book_ISM", MAT_PKG, unreal.Material, unreal.MaterialFactoryNew())
+    cd = expr(mat, unreal.MaterialExpressionPerInstanceCustomData3Vector, -400, 0)
+    cd.set_editor_property("data_index", 0)
+    cd.set_editor_property("const_default_value", unreal.LinearColor(0.2, 0.2, 0.22, 1.0))
+    mel.connect_material_property(cd, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    rough = expr(mat, unreal.MaterialExpressionConstant, -300, -150)
+    rough.set_editor_property("r", 0.75)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.recompile_material(mat)
+    ok = eal.save_loaded_asset(mat)
+    unreal.log("SHELFWRIGHT_SLICE_ASSETS M_Book_ISM saved={}".format(ok))
+    if not ok:
+        raise RuntimeError("could not save M_Book_ISM")
+    return mat
+
+def ensure_instanced_usage(mat):
+    """Materials drawn by instanced static meshes need this usage flag saved in the asset (a cooked build cannot compile it)."""
+    if not mat.get_editor_property("used_with_instanced_static_meshes"):
+        mat.set_editor_property("used_with_instanced_static_meshes", True)
+        mel.recompile_material(mat)
+        ok = eal.save_loaded_asset(mat)
+        unreal.log("SHELFWRIGHT_SLICE_ASSETS {} usage flag saved={}".format(mat.get_name(), ok))
+        if not ok:
+            raise RuntimeError("could not save " + mat.get_name())
 
 def build_instance(name, parent, rgb):
     path = MAT_PKG + "/" + name
@@ -158,9 +190,44 @@ def build_map(floor_mat, wall_mat, wood_mat):
         raise RuntimeError("could not save map")
 
 
+def build_hall_map(floor_mat):
+    """L_Books (M3): an open floor, sun and sky, one ABookHall that spawns 400 rows and 3,072 loose books at run time."""
+    unreal.EditorLoadingAndSavingUtils.new_blank_map(False)
+    spawn_cube("Floor", (-2700, 2700, -5), (66.0, 66.0, 0.1), floor_mat)
+    hall = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.BookHall, unreal.Vector(0, 0, 0))
+    hall.set_actor_label("BookHall")
+    ps = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(900, 2700, 100), unreal.Rotator(0, 0, 180))
+    ps.set_actor_label("PlayerStart")
+    sun = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 1000), unreal.Rotator(0, -50, 30))
+    sun.set_actor_label("Sun")
+    sun.light_component.set_editor_property("intensity", HALL_SUN_LUX)
+    sun.light_component.set_editor_property("atmosphere_sun_light", True)
+    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0)).set_actor_label("SkyAtmosphere")
+    sky = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 500))
+    sky.set_actor_label("SkyLight")
+    sky.light_component.set_editor_property("real_time_capture", True)
+    ppv = unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 150))
+    ppv.set_actor_label("Exposure")
+    ppv.set_editor_property("unbound", True)
+    s = ppv.get_editor_property("settings")
+    s.set_editor_property("override_auto_exposure_min_brightness", True)
+    s.set_editor_property("override_auto_exposure_max_brightness", True)
+    s.set_editor_property("auto_exposure_min_brightness", HALL_EV100)
+    s.set_editor_property("auto_exposure_max_brightness", HALL_EV100)
+    ppv.set_editor_property("settings", s)
+    world = unreal.EditorLevelLibrary.get_editor_world()
+    world.get_world_settings().set_editor_property("default_game_mode", unreal.ShelfwrightGameMode)
+    path = MAP_PKG + "/L_Books"
+    ok = unreal.EditorLoadingAndSavingUtils.save_map(world, path)
+    unreal.log("SHELFWRIGHT_SLICE_ASSETS map saved={} path={}".format(ok, path))
+    if not ok:
+        raise RuntimeError("could not save L_Books")
+
 base = build_book_material()
+ensure_instanced_usage(base)
+ensure_instanced_usage(build_ism_material())
 floor_mi = build_instance("MI_Slice_Floor", base, (0.13, 0.08, 0.05))
 wall_mi = build_instance("MI_Slice_Wall", base, (0.30, 0.26, 0.22))
 wood_mi = build_instance("MI_Slice_Wood", base, (0.20, 0.10, 0.04))
 build_map(floor_mi, wall_mi, wood_mi)
-
+build_hall_map(floor_mi)
