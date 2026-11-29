@@ -633,7 +633,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - **PC status 29 Nov 2026: done and verified except the Cursor GUI items (`GenerateClientConfig Cursor`, subagent models); see `docs/evidence/m0/README.md` and `docs/ENGINE_NOTES.md`.** Original wording of the open item: confirm the engine version, install Visual Studio and MSVC 14.50, generate project files, build the editor target, open the editor, enable and start Unreal MCP, `GenerateClientConfig Cursor`, "list toolsets", package an empty map, subagent smoke test, resolve E11, E12, E14, E22 and E24 in `docs/ENGINE_NOTES.md`.
 - Accept: Python tests pass in CI (Cloud). Clean build; editor opens; MCP answers "list toolsets"; an empty map packages; each subagent's actual model is recorded (PC).
 
-**M0b: Risk spike.** Parent model: Fable for the decision, Sonnet for the prototype. **Status 29 Nov 2026: measured on a 5060 Ti; pooled swap adopted provisionally (D-SPIKE-B). Results: `docs/spikes/M0_RESULTS.md`. Open: a 2060-class run, outlines with Nanite, and the 30 ms first-swap frame.**
+**M0b: Risk spike.** Parent model: Fable for the decision, Sonnet for the prototype. **Status 29 Nov 2026: measured on a 5060 Ti; pooled swap adopted provisionally (D-SPIKE-B); decision with numbers in `docs/ENGINE_NOTES.md`; first-swap hitch fixed (2 groups per frame). Open: a 2060-class run and rendered outlines (M2).**
 - Cloud: prototype source for the book store and representation swap; a measurement plan.
 - PC: greybox hall with 3,072 books; measurements for each tier in 5.5.
 - Accept (all PC): a recorded decision in `docs/ENGINE_NOTES.md` covering the four questions in 5.4; at least 60 fps at 1080p on the Standard tier with all books scattered while walking, picking up and throwing; fewer than about 300 awake bodies; no hitch on pickup.
@@ -771,4 +771,5 @@ Resolved by the owner (D1 to D8) and by agent defaults (⚠): see `docs/DECISION
 | 9 Who runs PC steps | ⚠ A local Cursor session on the Windows PC, or the owner running `Tools/*.ps1`. |
 
 The human's next steps, in order, are in `docs/HUMAN_TODO.md`.
+
 

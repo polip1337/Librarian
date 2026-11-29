@@ -1,0 +1,3 @@
+LogAutomationCommandLine: Display: Found 2 automation tests based on 'Shelfwright'
+LogAutomationController: Display: Test Completed. Result={Success} Name={Stats} Path={Shelfwright.Bench.Stats}
+LogAutomationController: Display: Test Completed. Result={Success} Name={ModuleLoaded} Path={Shelfwright.Smoke.ModuleLoaded}

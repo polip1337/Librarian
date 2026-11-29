@@ -1,4 +1,4 @@
-# Decisions
+﻿# Decisions
 
 Dated 28 Nov 2026 (Europe/Warsaw). Entries D1 to D8 were resolved by the repository owner. Entries marked with a warning sign (⚠) are defaults chosen by the agent because no decision was given; each is the most conservative reversible choice and says how to undo it. Evidence rule: **VERIFIED** means a command was run in this environment and its output observed; **UNVERIFIED** means it was not.
 
@@ -107,5 +107,6 @@ Dated 28 Nov 2026 (Europe/Warsaw). Entries D1 to D8 were resolved by the reposit
 | D-LLVM ⚠ | Installed LLVM 20.1.8 with winget. | `GenerateClangDatabase` needs clang-cl. Free, no login, the version the 5.8 pages recommend. | Uninstall it from Windows Settings; clangd then stops working. |
 | D-MSVC ⚠ | Build with MSVC 14.51 (VS 2026) although D-PLAN-Q chose 14.50. | Only 14.51 is installed; UBT accepts it with a warning and the build succeeded. | Install the 14.50 component and rebuild. |
 | D-MCP-HTTP ⚠ | `.cursor/mcp.json` (git-ignored) points Cursor at `http://127.0.0.1:8000/mcp`. `Tools/mcp_call.ps1` is the agent's fallback client. | The server only runs while an editor started with `-ModelContextProtocolStartServer` is open. | Delete the file. |
-| D-SPIKE-B ⚠ | Adopt the pooled book swap (M0b variant B) for M2 on provisional evidence. Condition: explain the 30 ms first-swap frame. | Variant A hit p99 23.3 ms when all 3,072 bodies woke; B stayed at p99 7.3 ms (`docs/spikes/M0_RESULTS.md`). | Revisit if a 2060-class run or the hitch fix fails. |
+| D-SPIKE-B ⚠ | Adopt the pooled book swap (M0b variant B) for M2 on provisional evidence. At most 2 groups convert per frame (fixes the 30 ms frame). | Variant A hit p99 23.3 ms when all 3,072 bodies woke; B stayed at p99 7.3 ms (`docs/spikes/M0_RESULTS.md`). | Revisit if a 2060-class run or the hitch fix fails. |
 | D-LIGHT-BUDGET ⚠ | Standard tier plans for about 4 real shadowed lights per view with Lumen Lite and VSM; screen percentage 75 is the first fallback. High-tier MegaLights needs hardware ray tracing (conflicts with D2's "no hardware RT" wording) and is deferred. | Extrapolated from a 5060 Ti at 8 lights holding 60 fps (p99 13.2 ms); the 2060 is not measured. | Re-measure on a 2060-class card, then change this row. |
+

@@ -68,11 +68,30 @@ Findings that change the plan:
 6. CVars used by the bench (read from engine source, then exercised): `r.DynamicGlobalIlluminationMethod` (0 none, 1 Lumen), `r.Lumen.FinalGatherMethod` (0 = Lumen Lite irradiance field, 1 = full), `r.Shadow.Virtual.Enable`, `r.ScreenPercentage`. GPU time from `RHIGetGPUFrameCycles()` (modules `RHI`, `RenderCore`).
 7. M0b and M0c results and the provisional decisions: `docs/spikes/M0_RESULTS.md`.
 
+## M0b decision: how the 3,072 books are stored (29 Nov 2026, ⚠ provisional)
+
+Measured on an RTX 5060 Ti, packaged Development build, 1920x1080, one run per cell (CSV in `docs/spikes/data/`, tables in `docs/spikes/M0_RESULTS.md`). The 5060 Ti is faster than the Standard target, so the pass is provisional until a 2060-class run.
+
+**Decision.** Books are records in one flat array. Shelved and far-loose books are instances in instanced static meshes with no physics. Books within an activation radius are converted **by group** (a shelf stack or a pile) into pooled physics actors (pool of 320), with deactivation at a larger radius (hysteresis). **At most 2 groups, about 20 bodies, convert per frame.** Held books are not physics bodies. Spells query the record array, never physics.
+
+| Question (PLAN 5.4) | Answer |
+|---|---|
+| 1. Does the swap hold 60 fps at 1080p with all books scattered, walking, picking up and throwing? | **Yes, on this GPU.** Pooled swap p99 by phase: walk 7.97 ms, throw 20 books 12.97 ms, stack pull 6.86 ms, wake all 7.22 ms (budget 16.7 ms). Worst single frame 15.5 ms (throw). Naive 3,072 simulating actors fail only when everything is awake: wake-all p99 23.26 ms, max 39.17 ms. |
+| Awake-body budget (about 300) | Pooled swap: at most 153 awake in any phase. Naive: 3,072 in wake-all. |
+| 2. Stacked far books when a book under them is picked up | A book can only be picked up inside the activation radius, and the radius converts its whole group, so the stack above it is already physical and falls. Stack-pull phase measured 6.86 ms p99, 9 bodies awake at most. The visual behaviour of a falling stack was not looked at; it is checked in the M2 PIE run. |
+| 3. Custom-depth outlines on instanced and Nanite meshes | **Not rendered.** The engine header shows custom depth is a per-component property (`bRenderCustomDepth`, `CustomDepthStencilValue` on `UPrimitiveComponent`); instanced meshes have per-instance custom data floats but no per-instance custom depth. Design consequence: outline the book you look at or hold by making it a pooled actor (a component of its own), and use a per-instance custom-data float for tint on far books. Visual check in M2. |
+| 4. Shadow-casting lights per zone (Standard) | See the M0c table in `docs/spikes/M0_RESULTS.md`: about 8 on this GPU at p99 13.2 ms with Lumen Lite; plan 4 for a 2060 (D-LIGHT-BUDGET). |
+| No hitch on pickup | The only hitch seen (30.5 ms) came from converting 16 groups in one frame; with the 2-group cap the walk worst frame is 8.9 ms (swaps unchanged at 775). A literal pickup action does not exist yet; M2 re-measures it. |
+| VRAM | +1.75 GB over baseline for the whole scene (cubes and one material, not final art). |
+
+Caveats: single runs; the throw phase got worse with the cap (p99 8.55 to 12.97 ms), not explained; 2060-class and Compat untested; Nanite and outlines not rendered; the bench used engine cubes.
+
 ## Still open (needs the owner or hardware)
 
 1. `GenerateClientConfig Cursor` file name and location (GUI console command).
 2. Scene, actor and console-variable MCP tools: registered, never called.
-3. The new `Shelfwright.Bench.Stats` automation test: compiled in the Game target, **UNVERIFIED** (not run; needs an editor-target rebuild with the owner's editor closed).
-4. `BuildSettingsVersion.Latest` and `EngineIncludeOrderVersion.Latest` in the target files: the build succeeded, but the Template comparison (old HUMAN_TODO step 4) was not done.
-5. M0c on a real RTX 2060 / RX 6600 class card and a GTX 1080 class card; Substrate, Nanite plus outlines (E21) and the 30 ms first-swap spike in M0b.
+3. `BuildSettingsVersion.Latest` and `EngineIncludeOrderVersion.Latest` in the target files: the build succeeded, but the Template comparison (old HUMAN_TODO step 4) was not done.
+4. M0c on a real RTX 2060 / RX 6600 class card and a GTX 1080 class card; Substrate; Nanite plus outlines (E21) rendered.
+
+Closed on 29 Nov 2026: `Shelfwright.Bench.Stats` and `Shelfwright.Smoke.ModuleLoaded` both pass after an editor-target rebuild (`docs/evidence/m0/tests-automation-after-bench.txt`).
 

@@ -315,7 +315,7 @@ AStaticMeshActor* UShelfwrightBenchSubsystem::MakeBookActor(const FTransform& T,
 void UShelfwrightBenchSubsystem::BuildM0b()
 {
 	const double T0 = FPlatformTime::Seconds();
-	MaxSwapsPerFrame = 16;
+	MaxSwapsPerFrame = 2; // groups of about 10 bodies; 16 per frame made a 30 ms frame in the first M0b run
 	ActivateRadius = 700.f;
 	DeactivateRadius = 900.f;
 	FParse::Value(FCommandLine::Get(), TEXT("SWActivate="), ActivateRadius);
