@@ -7,7 +7,7 @@
 #include "Serialization/JsonSerializer.h"
 #include "Shelfwright.h"
 
-namespace ProgLoad
+namespace ProgressionJson
 {
 	bool ReadArray(const FString& Path, TArray<TSharedPtr<FJsonValue>>& Out)
 	{
@@ -59,10 +59,10 @@ bool FProgressionRules::Load(const FString& DataDir, FString& OutError)
 	TArray<TSharedPtr<FJsonValue>> RewardJson;
 	TArray<TSharedPtr<FJsonValue>> KeyJson;
 	TSharedPtr<FJsonObject> NumbersJson;
-	if (!ProgLoad::ReadArray(DataDir / TEXT("spells.json"), SpellJson)
-		|| !ProgLoad::ReadArray(DataDir / TEXT("rewards.json"), RewardJson)
-		|| !ProgLoad::ReadArray(DataDir / TEXT("keys.json"), KeyJson)
-		|| !ProgLoad::ReadObject(DataDir / TEXT("progression.json"), NumbersJson))
+	if (!ProgressionJson::ReadArray(DataDir / TEXT("spells.json"), SpellJson)
+		|| !ProgressionJson::ReadArray(DataDir / TEXT("rewards.json"), RewardJson)
+		|| !ProgressionJson::ReadArray(DataDir / TEXT("keys.json"), KeyJson)
+		|| !ProgressionJson::ReadObject(DataDir / TEXT("progression.json"), NumbersJson))
 	{
 		OutError = TEXT("progression data failed to load");
 		return false;
@@ -76,15 +76,15 @@ bool FProgressionRules::Load(const FString& DataDir, FString& OutError)
 			continue;
 		}
 		FSpellDef Spell;
-		Spell.Id = FName(*ProgLoad::Str(*Object, TEXT("id")));
-		Spell.Cooldown = static_cast<float>(ProgLoad::Num(*Object, TEXT("cooldown_s")));
-		Spell.Hotkey = ProgLoad::IntOf(*Object, TEXT("hotkey"));
-		Spell.ClassicMax = ProgLoad::IntOf(*Object, TEXT("classic_max_level"));
-		Spell.ExpandedMax = ProgLoad::IntOf(*Object, TEXT("expanded_max_level"));
-		Spell.ClassicUnlockRows = ProgLoad::IntOf(*Object, TEXT("classic_unlock_rows"));
+		Spell.Id = FName(*ProgressionJson::Str(*Object, TEXT("id")));
+		Spell.Cooldown = static_cast<float>(ProgressionJson::Num(*Object, TEXT("cooldown_s")));
+		Spell.Hotkey = ProgressionJson::IntOf(*Object, TEXT("hotkey"));
+		Spell.ClassicMax = ProgressionJson::IntOf(*Object, TEXT("classic_max_level"));
+		Spell.ExpandedMax = ProgressionJson::IntOf(*Object, TEXT("expanded_max_level"));
+		Spell.ClassicUnlockRows = ProgressionJson::IntOf(*Object, TEXT("classic_unlock_rows"));
 		Object->TryGetBoolField(TEXT("major"), Spell.bMajor);
-		Spell.LooseBooksPerLevel = ProgLoad::IntOf(*Object, TEXT("loose_books_per_level"));
-		Spell.Radius = static_cast<float>(ProgLoad::Num(*Object, TEXT("radius_cm")));
+		Spell.LooseBooksPerLevel = ProgressionJson::IntOf(*Object, TEXT("loose_books_per_level"));
+		Spell.Radius = static_cast<float>(ProgressionJson::Num(*Object, TEXT("radius_cm")));
 		Spells.Add(Spell);
 	}
 	Rewards.Reset();
@@ -96,13 +96,13 @@ bool FProgressionRules::Load(const FString& DataDir, FString& OutError)
 			continue;
 		}
 		FRewardDef Reward;
-		Reward.Id = FName(*ProgLoad::Str(*Object, TEXT("id")));
-		Reward.Bookcase = FName(*ProgLoad::Str(*Object, TEXT("bookcase")));
-		Reward.Name = ProgLoad::Str(*Object, TEXT("name"));
-		Reward.Kind = ProgLoad::Str(*Object, TEXT("kind"));
-		Reward.Ability = FName(*ProgLoad::Str(*Object, TEXT("ability")));
-		Reward.Spell = FName(*ProgLoad::Str(*Object, TEXT("spell")));
-		Reward.Rank = ProgLoad::IntOf(*Object, TEXT("rank"));
+		Reward.Id = FName(*ProgressionJson::Str(*Object, TEXT("id")));
+		Reward.Bookcase = FName(*ProgressionJson::Str(*Object, TEXT("bookcase")));
+		Reward.Name = ProgressionJson::Str(*Object, TEXT("name"));
+		Reward.Kind = ProgressionJson::Str(*Object, TEXT("kind"));
+		Reward.Ability = FName(*ProgressionJson::Str(*Object, TEXT("ability")));
+		Reward.Spell = FName(*ProgressionJson::Str(*Object, TEXT("spell")));
+		Reward.Rank = ProgressionJson::IntOf(*Object, TEXT("rank"));
 		Rewards.Add(Reward);
 	}
 	Keys.Reset();
@@ -114,24 +114,24 @@ bool FProgressionRules::Load(const FString& DataDir, FString& OutError)
 			continue;
 		}
 		FKeyDef Key;
-		Key.Id = FName(*ProgLoad::Str(*Object, TEXT("id")));
-		Key.Grants = FName(*ProgLoad::Str(*Object, TEXT("grants")));
+		Key.Id = FName(*ProgressionJson::Str(*Object, TEXT("id")));
+		Key.Grants = FName(*ProgressionJson::Str(*Object, TEXT("grants")));
 		Object->TryGetBoolField(TEXT("classic_only"), Key.bClassicOnly);
 		Keys.Add(Key);
 	}
-	Numbers.BaseCarry = ProgLoad::IntOf(*NumbersJson, TEXT("base_carry"));
-	Numbers.CarryPlus3 = ProgLoad::IntOf(*NumbersJson, TEXT("carry_plus_3"));
-	Numbers.CarryPlus2 = ProgLoad::IntOf(*NumbersJson, TEXT("carry_plus_2"));
-	Numbers.RecallLimit = ProgLoad::IntOf(*NumbersJson, TEXT("recall_limit"));
-	Numbers.TrolleyCapacity = ProgLoad::IntOf(*NumbersJson, TEXT("trolley_capacity"));
-	Numbers.CeremonySeconds = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("ceremony_seconds")));
-	Numbers.InsightSeconds = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("insight_highlight_seconds")));
-	Numbers.SkillPointsPerRow = ProgLoad::IntOf(*NumbersJson, TEXT("skill_points_per_row"));
-	Numbers.FoyerZone = FName(*ProgLoad::Str(*NumbersJson, TEXT("foyer_zone")));
-	Numbers.WalkSpeed = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("walk_speed")));
-	Numbers.SprintSpeed = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("sprint_speed")));
-	Numbers.JumpZ = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("jump_z")));
-	Numbers.HighJumpZ = static_cast<float>(ProgLoad::Num(*NumbersJson, TEXT("high_jump_z")));
+	Numbers.BaseCarry = ProgressionJson::IntOf(*NumbersJson, TEXT("base_carry"));
+	Numbers.CarryPlus3 = ProgressionJson::IntOf(*NumbersJson, TEXT("carry_plus_3"));
+	Numbers.CarryPlus2 = ProgressionJson::IntOf(*NumbersJson, TEXT("carry_plus_2"));
+	Numbers.RecallLimit = ProgressionJson::IntOf(*NumbersJson, TEXT("recall_limit"));
+	Numbers.TrolleyCapacity = ProgressionJson::IntOf(*NumbersJson, TEXT("trolley_capacity"));
+	Numbers.CeremonySeconds = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("ceremony_seconds")));
+	Numbers.InsightSeconds = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("insight_highlight_seconds")));
+	Numbers.SkillPointsPerRow = ProgressionJson::IntOf(*NumbersJson, TEXT("skill_points_per_row"));
+	Numbers.FoyerZone = FName(*ProgressionJson::Str(*NumbersJson, TEXT("foyer_zone")));
+	Numbers.WalkSpeed = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("walk_speed")));
+	Numbers.SprintSpeed = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("sprint_speed")));
+	Numbers.JumpZ = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("jump_z")));
+	Numbers.HighJumpZ = static_cast<float>(ProgressionJson::Num(*NumbersJson, TEXT("high_jump_z")));
 	Numbers.CatalogueLevels.Reset();
 	const TArray<TSharedPtr<FJsonValue>>* CatalogueJson = nullptr;
 	if (NumbersJson->TryGetArrayField(TEXT("catalogue_levels"), CatalogueJson))

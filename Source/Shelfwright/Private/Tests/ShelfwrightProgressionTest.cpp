@@ -13,7 +13,7 @@ namespace
 		return Book;
 	}
 
-	bool ProgLoad(FProgressionRules& Rules, FString& Error)
+	bool LoadTestRules(FProgressionRules& Rules, FString& Error)
 	{
 		return Rules.Load(FPaths::Combine(FPaths::ProjectDir(), TEXT("Data")), Error);
 	}
@@ -28,7 +28,7 @@ bool FShelfwrightProgressionRewardsTest::RunTest(const FString& Parameters)
 {
 	FProgressionRules Rules;
 	FString Error;
-	if (!TestTrue(TEXT("load"), ProgLoad(Rules, Error)))
+	if (!TestTrue(TEXT("load"), LoadTestRules(Rules, Error)))
 	{
 		AddError(Error);
 		return false;
@@ -67,7 +67,7 @@ bool FShelfwrightProgressionSpellsTest::RunTest(const FString& Parameters)
 {
 	FProgressionRules Rules;
 	FString Error;
-	if (!TestTrue(TEXT("load"), ProgLoad(Rules, Error)))
+	if (!TestTrue(TEXT("load"), LoadTestRules(Rules, Error)))
 	{
 		return false;
 	}
@@ -154,7 +154,7 @@ bool FShelfwrightProgressionVariantsTest::RunTest(const FString& Parameters)
 {
 	FProgressionRules Expanded;
 	FString Error;
-	if (!TestTrue(TEXT("load expanded"), ProgLoad(Expanded, Error)))
+	if (!TestTrue(TEXT("load expanded"), LoadTestRules(Expanded, Error)))
 	{
 		return false;
 	}
@@ -193,7 +193,7 @@ bool FShelfwrightProgressionVariantsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("catalogue bookcase"), Expanded.CatalogueHint(TEXT("Hexes"), TEXT("Z4-1C-B01")), FString(TEXT("Hexes Z4-1C-B01")));
 
 	FProgressionRules Classic;
-	if (!TestTrue(TEXT("load classic"), ProgLoad(Classic, Error)))
+	if (!TestTrue(TEXT("load classic"), LoadTestRules(Classic, Error)))
 	{
 		return false;
 	}
@@ -221,7 +221,7 @@ bool FShelfwrightProgressionVariantsTest::RunTest(const FString& Parameters)
 	bool bClassic = false, bMajor = false;
 	Classic.Capture(Abilities, SpellIds, SpellLevels, Granted, Sealed, PointRows, Waystones, Keys, Trolley, Points, Catalogue, Valid, bClassic, bMajor);
 	FProgressionRules Restored;
-	TestTrue(TEXT("restore load"), ProgLoad(Restored, Error));
+	TestTrue(TEXT("restore load"), LoadTestRules(Restored, Error));
 	Restored.Apply(Abilities, SpellIds, SpellLevels, Granted, Sealed, PointRows, Waystones, Keys, Trolley, Points, Catalogue, Valid, bClassic, bMajor);
 	TestTrue(TEXT("restored classic"), Restored.IsClassic());
 	TestTrue(TEXT("restored sprint"), Restored.HasAbility(FName(TEXT("sprint"))));
