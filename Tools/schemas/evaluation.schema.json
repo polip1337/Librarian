@@ -65,6 +65,37 @@
     "minLength": 1
    },
    "minItems": 4
+  },
+  "atmosphere": {
+   "type": "object",
+   "properties": {
+    "total_books": { "type": "integer" },
+    "total_rows": { "type": "integer" },
+    "speed_full_seconds": { "type": "number" },
+    "reverb_min": { "type": "number" },
+    "reverb_max": { "type": "number" },
+    "music_min": { "type": "number" },
+    "music_max": { "type": "number" },
+    "ambience_min": { "type": "number" },
+    "ambience_max": { "type": "number" },
+    "chime_seconds": { "type": "number" },
+    "glow": { "type": "number" },
+    "zone_presets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": { "type": "string" },
+       "pitch": { "type": "number" },
+       "wet": { "type": "number" }
+      },
+      "required": ["id", "pitch", "wet"],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": ["total_books", "total_rows", "speed_full_seconds", "reverb_min", "reverb_max", "music_min", "music_max", "ambience_min", "ambience_max", "chime_seconds", "glow", "zone_presets"],
+   "additionalProperties": false
   }
  },
  "required": [
@@ -73,7 +104,8 @@
   "endings",
   "exit_requires_all_books_shelved",
   "confirm_if_invalid_rows",
-  "exit_record"
+  "exit_record",
+  "atmosphere"
  ],
  "additionalProperties": false
 }

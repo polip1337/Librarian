@@ -246,6 +246,23 @@ def generate(seed: int = D.SEED_DEFAULT) -> dict[str, Any]:
         "exit_requires_all_books_shelved": True,
         "confirm_if_invalid_rows": True,
         "exit_record": ["validRows", "shelvedBooks", "elapsedSeconds", "bUsedMajorMagic"],
+        "atmosphere": {
+            "total_books": len(books),
+            "total_rows": len(rows),
+            "speed_full_seconds": 10800,
+            "reverb_min": 0.15,
+            "reverb_max": 1.0,
+            "music_min": 0.25,
+            "music_max": 1.0,
+            "ambience_min": 0.45,
+            "ambience_max": 1.0,
+            "chime_seconds": 0.35,
+            "glow": 6.0,
+            "zone_presets": [
+                {"id": z["id"], "pitch": round(0.85 + i * 0.03, 2), "wet": round(0.2 + i * 0.06, 2)}
+                for i, z in enumerate(zones)
+            ],
+        },
     }
     achievements = [
         {"id": "ach_first_row", "name_key": "ACH_FIRST_ROW", "award": "on_reach", "condition": {"kind": "valid_rows_reached", "n": 1}},
