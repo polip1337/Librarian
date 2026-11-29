@@ -70,6 +70,7 @@ bool FShelfwrightZoneGateEvalTest::RunTest(const FString& Parameters)
 
 	TSharedPtr<FJsonObject> Unknown = MakeShared<FJsonObject>();
 	Unknown->SetStringField(TEXT("type"), TEXT("MadeUp"));
+	AddExpectedError(TEXT("Zone gate unknown condition type MadeUp"), EAutomationExpectedErrorFlags::Contains, 1);
 	TestFalse(TEXT("unknown type fails closed"), EvaluateGateCondition(Unknown, Progress));
 
 	const TSharedPtr<FJsonObject> Undercroft = ZoneTestAnd(ZoneTestBookcase(TEXT("Z1-1L-B01")), ZoneTestRows(120));
