@@ -24,13 +24,13 @@
 namespace
 {
 	const FName SeriesS001(TEXT("S001"));
-	constexpr int32 VolumeCount = 10;
+	constexpr int32 SelfTestVolumeCount = 10;
 	constexpr float StartDelaySeconds = 3.f;
 	constexpr float TimeoutSeconds = 240.f;
 	constexpr float ShotWaitSeconds = 1.2f;
 	constexpr float SettleSeconds = 0.5f;
 
-	void SWLog(const FString& Message)
+	void SWLogCore(const FString& Message)
 	{
 		UE_LOG(LogShelfwright, Display, TEXT("SW_SELFTEST %s"), *Message);
 	}
@@ -54,7 +54,7 @@ void UShelfwrightSelfTestSubsystem::OnWorldBeginPlay(UWorld& InWorld)
 	Super::OnWorldBeginPlay(InWorld);
 	FParse::Value(FCommandLine::Get(), TEXT("SWSelfTest="), ScenarioMode);
 	TimeoutLimit = (ScenarioMode == TEXT("M3")) ? 900.f : TimeoutSeconds;
-	SWLog(FString::Printf(TEXT("armed map=%s mode=%s, starts in %.0f s"), *InWorld.GetMapName(), *ScenarioMode, StartDelaySeconds));
+	SWLogCore(FString::Printf(TEXT("armed map=%s mode=%s, starts in %.0f s"), *InWorld.GetMapName(), *ScenarioMode, StartDelaySeconds));
 }
 
 void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
@@ -102,7 +102,7 @@ void UShelfwrightSelfTestSubsystem::Tick(float DeltaTime)
 	}
 
 	FStep& Step = Steps[NextStep++];
-	SWLog(FString::Printf(TEXT("step %d/%d %s"), NextStep, Steps.Num(), *Step.Name));
+	SWLogCore(FString::Printf(TEXT("step %d/%d %s"), NextStep, Steps.Num(), *Step.Name));
 	FString Error;
 	if (!Step.Run(Error))
 	{
@@ -141,9 +141,9 @@ void UShelfwrightSelfTestSubsystem::Finish()
 	{
 		const bool bExists = IFileManager::Get().FileExists(*File);
 		Missing += bExists ? 0 : 1;
-		SWLog(FString::Printf(TEXT("screenshot %s exists=%d"), *FPaths::GetCleanFilename(File), bExists ? 1 : 0));
+		SWLogCore(FString::Printf(TEXT("screenshot %s exists=%d"), *FPaths::GetCleanFilename(File), bExists ? 1 : 0));
 	}
-	SWLog(FString::Printf(TEXT("screenshots_missing=%d"), Missing));
+	SWLogCore(FString::Printf(TEXT("screenshots_missing=%d"), Missing));
 	UE_LOG(LogShelfwright, Display, TEXT("SW_SELFTEST_DONE result=PASS"));
 	ExitIfStandalone();
 }
@@ -351,7 +351,7 @@ void UShelfwrightSelfTestSubsystem::RequestShot(const FString& FileName)
 	IFileManager::Get().Delete(*Path, false, true, true);
 	// No filename suffix, so the file is named exactly as listed in the brief.
 	FScreenshotRequest::RequestScreenshot(Path, false, false);
-	SWLog(FString::Printf(TEXT("screenshot requested %s"), *Path));
+	SWLogCore(FString::Printf(TEXT("screenshot requested %s"), *Path));
 }
 
 void UShelfwrightSelfTestSubsystem::AddStep(const TCHAR* Name, float WaitAfter, TFunction<bool(FString&)> Run)
@@ -417,7 +417,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		{
 			Loose += (It->State == EBookState::Loose) ? 1 : 0;
 		}
-		for (int32 Volume = 1; Volume <= VolumeCount; ++Volume)
+		for (int32 Volume = 1; Volume <= SelfTestVolumeCount; ++Volume)
 		{
 			if (!FindBook(SeriesS001, Volume))
 			{
@@ -427,11 +427,11 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		}
 		StartLocation = Player->GetActorLocation();
 		RowFloorZ = FindFloorZ(Row->GetActorLocation(), static_cast<float>(Row->GetActorLocation().Z) - 90.f);
-		SWLog(FString::Printf(TEXT("row=%s capacity=%d valid_rows=%d loose_books=%d floor_z=%.1f"),
+		SWLogCore(FString::Printf(TEXT("row=%s capacity=%d valid_rows=%d loose_books=%d floor_z=%.1f"),
 			*Row->RowId.ToString(), Row->Capacity, ValidRowCount(), Loose, RowFloorZ));
-		if (Row->Capacity != VolumeCount)
+		if (Row->Capacity != SelfTestVolumeCount)
 		{
-			Err = FString::Printf(TEXT("row capacity %d, expected %d (RowId must be Z1-1A-B01-R1 and the catalog must load)"), Row->Capacity, VolumeCount);
+			Err = FString::Printf(TEXT("row capacity %d, expected %d (RowId must be Z1-1A-B01-R1 and the catalog must load)"), Row->Capacity, SelfTestVolumeCount);
 			return false;
 		}
 		return true;
@@ -485,7 +485,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 				return false;
 			}
 		}
-		SWLog(FString::Printf(TEXT("holding=%d capacity=%d stack=%s"), Player->HandStack->Num(), Player->HandStack->Capacity, *DescribeStack()));
+		SWLogCore(FString::Printf(TEXT("holding=%d capacity=%d stack=%s"), Player->HandStack->Num(), Player->HandStack->Capacity, *DescribeStack()));
 		if (Player->HandStack->Num() != 3)
 		{
 			Err = TEXT("expected three held books");
@@ -505,7 +505,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 	AddStep(TEXT("shelve S001 in order"), 0.f, [this](FString& Err)
 	{
 		AShelfwrightCharacter* Player = GetPlayer();
-		for (int32 Volume = 1; Volume <= VolumeCount; ++Volume)
+		for (int32 Volume = 1; Volume <= SelfTestVolumeCount; ++Volume)
 		{
 			ABook* Book = FindBook(SeriesS001, Volume);
 			if (!EnsureBookOnTop(*Book, Err) || !PlaceTopInSlot(Volume - 1, Err))
@@ -514,7 +514,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 			}
 		}
 		const int32 Valid = ValidRowCount();
-		SWLog(FString::Printf(TEXT("ordered placement done: row_valid=%d valid_rows=%d filled=%d holding=%d"),
+		SWLogCore(FString::Printf(TEXT("ordered placement done: row_valid=%d valid_rows=%d filled=%d holding=%d"),
 			Row->IsRowValid() ? 1 : 0, Valid, Row->GetFilledCount(), Player->HandStack->Num()));
 		if (!Row->IsRowValid() || Valid < 1)
 		{
@@ -534,22 +534,22 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 	AddStep(TEXT("reverse order"), 0.f, [this](FString& Err)
 	{
 		AShelfwrightCharacter* Player = GetPlayer();
-		Player->HandStack->Capacity = VolumeCount;
-		for (int32 Slot = 0; Slot < VolumeCount; ++Slot)
+		Player->HandStack->Capacity = SelfTestVolumeCount;
+		for (int32 Slot = 0; Slot < SelfTestVolumeCount; ++Slot)
 		{
 			if (!TakeFromSlotToHand(Slot, Err))
 			{
 				return false;
 			}
 		}
-		SWLog(FString::Printf(TEXT("all taken: filled=%d holding=%d row_valid=%d valid_rows=%d stack=%s"),
+		SWLogCore(FString::Printf(TEXT("all taken: filled=%d holding=%d row_valid=%d valid_rows=%d stack=%s"),
 			Row->GetFilledCount(), Player->HandStack->Num(), Row->IsRowValid() ? 1 : 0, ValidRowCount(), *DescribeStack()));
 		if (Row->GetFilledCount() != 0 || Row->IsRowValid())
 		{
 			Err = TEXT("row should be empty and invalid after taking every book");
 			return false;
 		}
-		for (int32 Slot = VolumeCount - 1; Slot >= 0; --Slot)
+		for (int32 Slot = SelfTestVolumeCount - 1; Slot >= 0; --Slot)
 		{
 			const ABook* Top = Player->HandStack->Top();
 			if (!Top || Top->BookId.Volume != Slot + 1)
@@ -564,7 +564,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		}
 		Player->HandStack->Capacity = 3;
 		const int32 Valid = ValidRowCount();
-		SWLog(FString::Printf(TEXT("reverse placement done: row_valid=%d valid_rows=%d"), Row->IsRowValid() ? 1 : 0, Valid));
+		SWLogCore(FString::Printf(TEXT("reverse placement done: row_valid=%d valid_rows=%d"), Row->IsRowValid() ? 1 : 0, Valid));
 		if (!Row->IsRowValid() || Valid < 1)
 		{
 			Err = TEXT("row is not valid after the reverse fill");
@@ -595,7 +595,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		const ABook* InSlot2 = Row->GetBookInSlot(2);
 		const ABook* InSlot3 = Row->GetBookInSlot(3);
 		const int32 Valid = ValidRowCount();
-		SWLog(FString::Printf(TEXT("swapped: slot_index2=%s slot_index3=%s row_valid=%d valid_rows=%d holding=%d"),
+		SWLogCore(FString::Printf(TEXT("swapped: slot_index2=%s slot_index3=%s row_valid=%d valid_rows=%d holding=%d"),
 			InSlot2 ? *InSlot2->BookId.ToString() : TEXT("none"), InSlot3 ? *InSlot3->BookId.ToString() : TEXT("none"),
 			Row->IsRowValid() ? 1 : 0, Valid, Player->HandStack->Num()));
 		if (Row->IsRowValid() || Valid != 0 || !InSlot2 || InSlot2->BookId.Volume != 4)
@@ -627,7 +627,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		}
 		ThrownBook = Thrown;
 		ThrowStart = Thrown->GetActorLocation();
-		SWLog(FString::Printf(TEXT("thrown %s from (%.1f, %.1f, %.1f) state=%d speed=%.1f"), *Thrown->BookId.ToString(),
+		SWLogCore(FString::Printf(TEXT("thrown %s from (%.1f, %.1f, %.1f) state=%d speed=%.1f"), *Thrown->BookId.ToString(),
 			ThrowStart.X, ThrowStart.Y, ThrowStart.Z, static_cast<int32>(Thrown->State), Thrown->Mesh->GetPhysicsLinearVelocity().Size()));
 		return Thrown->State == EBookState::Loose;
 	});
@@ -641,7 +641,7 @@ void UShelfwrightSelfTestSubsystem::BuildSteps()
 		}
 		const FVector End = Thrown->GetActorLocation();
 		const double Moved = FVector::Dist(End, ThrowStart);
-		SWLog(FString::Printf(TEXT("after 2 s: %s at (%.1f, %.1f, %.1f) moved=%.1f cm velocity=%.1f cm/s"), *Thrown->BookId.ToString(),
+		SWLogCore(FString::Printf(TEXT("after 2 s: %s at (%.1f, %.1f, %.1f) moved=%.1f cm velocity=%.1f cm/s"), *Thrown->BookId.ToString(),
 			End.X, End.Y, End.Z, Moved, Thrown->Mesh->GetPhysicsLinearVelocity().Size()));
 		if (Moved < 50.0)
 		{

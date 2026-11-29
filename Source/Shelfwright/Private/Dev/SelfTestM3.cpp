@@ -44,7 +44,7 @@ namespace
 	constexpr double ClusterSeparationCm = 400.0;
 	const TCHAR* const SaveSlotName = TEXT("SelfTestM3");
 
-	void SWLog(const FString& Message)
+	void SWLogM3(const FString& Message)
 	{
 		UE_LOG(LogShelfwright, Display, TEXT("SW_SELFTEST %s"), *Message);
 	}
@@ -219,7 +219,7 @@ FString UShelfwrightSelfTestSubsystem::CompareSnapshots(const FStoreSnapshot& Be
 	{
 		Add(TEXT("record count differs"));
 	}
-	SWLog(FString::Printf(TEXT("roundtrip_loose_deviation near_books=%d near_max_cm=%.4f far_books=%d far_max_cm=%.4f"), NearCount, NearMax, FarCount, FarMax));
+	SWLogM3(FString::Printf(TEXT("roundtrip_loose_deviation near_books=%d near_max_cm=%.4f far_books=%d far_max_cm=%.4f"), NearCount, NearMax, FarCount, FarMax));
 	if (TooFar > 0)
 	{
 		Add(FString::Printf(TEXT("%d loose books moved more than %.1f cm (max %.2f cm)"), TooFar, ToleranceCm, OutMaxDeviation));
@@ -319,9 +319,9 @@ void UShelfwrightSelfTestSubsystem::EndWalk(const TCHAR* Phase)
 	bWalking = false;
 	const FBenchStats Stats = ShelfwrightBench::ComputeStats(WalkFrames);
 	const FString Prefix = FString(Phase) == TEXT("walk") ? TEXT("walk") : TEXT("full");
-	SWLog(FString::Printf(TEXT("%s_frames=%d %s_avg_ms=%.3f %s_p50_ms=%.3f %s_p99_ms=%.3f %s_max_ms=%.3f"),
+	SWLogM3(FString::Printf(TEXT("%s_frames=%d %s_avg_ms=%.3f %s_p50_ms=%.3f %s_p99_ms=%.3f %s_max_ms=%.3f"),
 		*Prefix, Stats.Count, *Prefix, Stats.Avg, *Prefix, Stats.P50, *Prefix, Stats.P99, *Prefix, Stats.Max));
-	SWLog(FString::Printf(TEXT("%s_realised_max=%d %s_awake_max=%d %s_swap_frames=%d %s_swap_frame_max_ms=%.3f"),
+	SWLogM3(FString::Printf(TEXT("%s_realised_max=%d %s_awake_max=%d %s_swap_frames=%d %s_swap_frame_max_ms=%.3f"),
 		*Prefix, WalkRealisedMax, *Prefix, WalkAwakeMax, *Prefix, WalkSwapFrames, *Prefix, WalkSwapFrameMax));
 
 	// The 3 slowest frames with what the store did in them, so a swap burst can be told from a cold start.
@@ -335,7 +335,7 @@ void UShelfwrightSelfTestSubsystem::EndWalk(const TCHAR* Phase)
 	{
 		const int32 i = Order[Rank];
 		const FWalkFrameInfo& Info = WalkFrameInfo[i];
-		SWLog(FString::Printf(TEXT("%s_slow_frame rank=%d index=%d t=%.2f s ms=%.3f realised=%d swaps_this_frame=%d swaps_previous_frame=%d"),
+		SWLogM3(FString::Printf(TEXT("%s_slow_frame rank=%d index=%d t=%.2f s ms=%.3f realised=%d swaps_this_frame=%d swaps_previous_frame=%d"),
 			*Prefix, Rank + 1, i, Info.Seconds, WalkFrames[i], Info.Realised, Info.SwapsThisFrame, Info.SwapsPreviousFrame));
 	}
 
@@ -356,7 +356,7 @@ void UShelfwrightSelfTestSubsystem::EndWalk(const TCHAR* Phase)
 		}
 	}
 	const FBenchStats SteadyStats = ShelfwrightBench::ComputeStats(Steady);
-	SWLog(FString::Printf(TEXT("%s_warmup_frames=%d %s_warmup_max_ms=%.3f %s_steady_frames=%d %s_steady_avg_ms=%.3f %s_steady_p99_ms=%.3f %s_steady_max_ms=%.3f"),
+	SWLogM3(FString::Printf(TEXT("%s_warmup_frames=%d %s_warmup_max_ms=%.3f %s_steady_frames=%d %s_steady_avg_ms=%.3f %s_steady_p99_ms=%.3f %s_steady_max_ms=%.3f"),
 		*Prefix, WarmUpFrames, *Prefix, WarmUpMax, *Prefix, SteadyStats.Count, *Prefix, SteadyStats.Avg, *Prefix, SteadyStats.P99, *Prefix, SteadyStats.Max));
 
 	AddCsvRow(Phase, Stats, WalkRealisedMax, WalkAwakeMax, 0.f,
@@ -438,7 +438,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		StartLocation = Player->GetActorLocation();
 		MeasuredRecords = Store->NumRecords();
 		const ULibraryStateSubsystem* State = GetWorld()->GetSubsystem<ULibraryStateSubsystem>();
-		SWLog(FString::Printf(TEXT("hall records=%d loose=%d rows=%d realised=%d pool_free=%d groups=%d floor_z=%.1f"),
+		SWLogM3(FString::Printf(TEXT("hall records=%d loose=%d rows=%d realised=%d pool_free=%d groups=%d floor_z=%.1f"),
 			Store->NumRecords(), Store->CountByState(EBookState::Loose), State ? State->GetRowCount() : -1,
 			Store->RealisedBookCount(), Store->PoolFree(), Store->GroupCount(), HallFloorZ));
 		if (Store->NumRecords() != ExpectedBooks)
@@ -448,7 +448,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		}
 		FString ColourReport;
 		const bool bColoursOk = Store->CheckFarInstanceColours(50, ColourReport);
-		SWLog(FString::Printf(TEXT("ism_colour_check=%s %s"), bColoursOk ? TEXT("PASS") : TEXT("FAIL"), *ColourReport));
+		SWLogM3(FString::Printf(TEXT("ism_colour_check=%s %s"), bColoursOk ? TEXT("PASS") : TEXT("FAIL"), *ColourReport));
 		if (!bColoursOk)
 		{
 			Failures.Add(FString::Printf(TEXT("ism_colour_check failed: %s"), *ColourReport));
@@ -567,7 +567,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		}
 		if (PickedRecord != PickupRecord)
 		{
-			SWLog(FString::Printf(TEXT("pickup: the trace hit %s instead of the target %s; continuing with the book that was picked up"),
+			SWLogM3(FString::Printf(TEXT("pickup: the trace hit %s instead of the target %s; continuing with the book that was picked up"),
 				*Store->GetRecord(PickedRecord).Id.ToString(), *Store->GetRecord(PickupRecord).Id.ToString()));
 			PickupRecord = PickedRecord;
 		}
@@ -579,7 +579,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		UBookStoreSubsystem* Store = GetStore();
 		const FBenchStats Stats = ShelfwrightBench::ComputeStats(PickupFrames);
 		PickupHitchMs = Stats.Max;
-		SWLog(FString::Printf(TEXT("pickup_hitch_max_ms=%.3f frames=%d avg_ms=%.3f"), PickupHitchMs, Stats.Count, Stats.Avg));
+		SWLogM3(FString::Printf(TEXT("pickup_hitch_max_ms=%.3f frames=%d avg_ms=%.3f"), PickupHitchMs, Stats.Count, Stats.Avg));
 		AddCsvRow(TEXT("pickup"), Stats, Store->RealisedBookCount(), Store->AwakeBodyCount(), PickupHitchMs, TEXT("frames_after_pickup=90"));
 
 		const ABook* Top = Player->HandStack->Top();
@@ -598,7 +598,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 			return false;
 		}
 		const FBookRecord& Record = Store->GetRecord(PickupRecord);
-		SWLog(FString::Printf(TEXT("pickup placed %s row=%s slot=%d record_state=%d row_filled=%d"), *Id.ToString(), *Row->RowId.ToString(),
+		SWLogM3(FString::Printf(TEXT("pickup placed %s row=%s slot=%d record_state=%d row_filled=%d"), *Id.ToString(), *Row->RowId.ToString(),
 			Slot, static_cast<int32>(Record.State), Row->GetFilledCount()));
 		if (Record.State != EBookState::Shelved || Record.RowId != Row->RowId || Record.Slot != Slot || Row->GetFilledCount() != 1)
 		{
@@ -673,7 +673,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 				++Shelved;
 			}
 		}
-		SWLog(FString::Printf(TEXT("roundtrip shelved: complete_rows=%d random_books=%d valid_rows=%d"), CompleteRows, Shelved, ValidRowCount()));
+		SWLogM3(FString::Printf(TEXT("roundtrip shelved: complete_rows=%d random_books=%d valid_rows=%d"), CompleteRows, Shelved, ValidRowCount()));
 		if (Shelved != 300 || CompleteRows != 3)
 		{
 			Err = FString::Printf(TEXT("could not shelve the test set (random %d/300, complete rows %d/3)"), Shelved, CompleteRows);
@@ -721,7 +721,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 				}
 			}
 		}
-		SWLog(FString::Printf(TEXT("cluster targets: %d well separated loose books (>= %.0f cm apart)"), ClusterCandidates.Num(), ClusterSeparationCm));
+		SWLogM3(FString::Printf(TEXT("cluster targets: %d well separated loose books (>= %.0f cm apart)"), ClusterCandidates.Num(), ClusterSeparationCm));
 		return ClusterCandidates.Num() == ClusterSlots * ClusterAttempts;
 	});
 
@@ -763,7 +763,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 				}
 				else
 				{
-					SWLog(FString::Printf(TEXT("cluster slot %d try %d: target %s is not realised"), n, Attempt + 1, *Store->GetRecord(Target).Id.ToString()));
+					SWLogM3(FString::Printf(TEXT("cluster slot %d try %d: target %s is not realised"), n, Attempt + 1, *Store->GetRecord(Target).Id.ToString()));
 				}
 				if (!bPicked)
 				{
@@ -772,7 +772,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 						Err = FString::Printf(TEXT("cluster slot %d: nothing could be picked up after %d different targets"), n, ClusterAttempts);
 						return false;
 					}
-					SWLog(FString::Printf(TEXT("cluster slot %d try %d: nothing picked up, trying another target"), n, Attempt + 1));
+					SWLogM3(FString::Printf(TEXT("cluster slot %d try %d: nothing picked up, trying another target"), n, Attempt + 1));
 					return true;
 				}
 
@@ -785,7 +785,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 				}
 				if (Index != Target)
 				{
-					SWLog(FString::Printf(TEXT("cluster slot %d: the trace hit %s instead of the target %s; using the book that was picked up"),
+					SWLogM3(FString::Printf(TEXT("cluster slot %d: the trace hit %s instead of the target %s; using the book that was picked up"),
 						n, *Store->GetRecord(Index).Id.ToString(), *Store->GetRecord(Target).Id.ToString()));
 				}
 				ClusterSlotDone[n] = 1;
@@ -811,7 +811,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		{
 			Held += Store->GetRecord(Index).State == EBookState::Held ? 1 : 0;
 		}
-		SWLog(FString::Printf(TEXT("cluster: picked=%d held=%d (expected 8 picked, 3 held)"), ClusterPicked.Num(), Held));
+		SWLogM3(FString::Printf(TEXT("cluster: picked=%d held=%d (expected 8 picked, 3 held)"), ClusterPicked.Num(), Held));
 		if (ClusterPicked.Num() != ClusterSlots || Held != ClusterSlots - 5)
 		{
 			Err = FString::Printf(TEXT("cluster picked %d books, %d held; expected %d and %d"), ClusterPicked.Num(), Held, ClusterSlots, ClusterSlots - 5);
@@ -821,7 +821,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 	});
 	AddStep(TEXT("roundtrip: let the thrown books settle"), 4.0f, [this](FString&)
 	{
-		SWLog(FString::Printf(TEXT("settling: awake=%d"), GetStore()->AwakeBodyCount()));
+		SWLogM3(FString::Printf(TEXT("settling: awake=%d"), GetStore()->AwakeBodyCount()));
 		return true;
 	});
 	AddStep(TEXT("roundtrip: snapshot and save"), 0.f, [this](FString& Err)
@@ -831,11 +831,11 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		SnapshotBefore = TakeSnapshot();
 		CapturePlayerLocation = Player->GetActorLocation();
 		CapturePlayerRotation = Player->GetController() ? Player->GetController()->GetControlRotation() : Player->GetActorRotation();
-		SWLog(FString::Printf(TEXT("snapshot before: %s awake=%d"), *DescribeSnapshot(SnapshotBefore), Store->AwakeBodyCount()));
+		SWLogM3(FString::Printf(TEXT("snapshot before: %s awake=%d"), *DescribeSnapshot(SnapshotBefore), Store->AwakeBodyCount()));
 
 		UShelfwrightSaveGame* Save = NewObject<UShelfwrightSaveGame>(GetTransientPackage());
 		Store->CaptureSave(Save);
-		SWLog(FString::Printf(TEXT("CaptureSave: %d records, %d held"), Save->Books.Num(), Save->HeldOrder.Num()));
+		SWLogM3(FString::Printf(TEXT("CaptureSave: %d records, %d held"), Save->Books.Num(), Save->HeldOrder.Num()));
 		if (Save->Books.Num() != ExpectedBooks || !Store->SaveToSlot(SaveSlotName))
 		{
 			Err = TEXT("CaptureSave did not produce 3072 records or SaveToSlot failed");
@@ -885,7 +885,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 			}
 		}
 		PlacePlayer(Best, HallFloorZ, FVector(Best.X, Best.Y + 500.0, HallFloorZ + 100.0));
-		SWLog(FString::Printf(TEXT("scramble: shelved %d more, teleported to (%.0f, %.0f)"), Shelved, Best.X, Best.Y));
+		SWLogM3(FString::Printf(TEXT("scramble: shelved %d more, teleported to (%.0f, %.0f)"), Shelved, Best.X, Best.Y));
 		return true;
 	});
 	AddStep(TEXT("roundtrip: scramble (pick up nearby books)"), 0.3f, [this](FString&)
@@ -918,13 +918,13 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 			AimAtPoint(Target, 100.f, Target + FVector(100.0, 0.0, 0.0));
 			PickedUp += Player->PickUpAimed() ? 1 : 0;
 		}
-		SWLog(FString::Printf(TEXT("scramble: picked up %d books, holding=%d"), PickedUp, Player->HandStack->Num()));
+		SWLogM3(FString::Printf(TEXT("scramble: picked up %d books, holding=%d"), PickedUp, Player->HandStack->Num()));
 		return true;
 	});
 	AddStep(TEXT("roundtrip: check that the scramble changed the store"), 0.f, [this](FString&)
 	{
 		const FStoreSnapshot Scrambled = TakeSnapshot();
-		SWLog(FString::Printf(TEXT("snapshot scrambled: %s"), *DescribeSnapshot(Scrambled)));
+		SWLogM3(FString::Printf(TEXT("snapshot scrambled: %s"), *DescribeSnapshot(Scrambled)));
 		if (Scrambled.RecordHash == SnapshotBefore.RecordHash)
 		{
 			Failures.Add(TEXT("the scramble did not change the store, the round trip proves nothing"));
@@ -934,7 +934,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 	AddStep(TEXT("roundtrip: LoadFromSlot"), 0.3f, [this](FString&)
 	{
 		const bool bLoaded = GetStore()->LoadFromSlot(SaveSlotName);
-		SWLog(FString::Printf(TEXT("LoadFromSlot(%s) -> %d"), SaveSlotName, bLoaded ? 1 : 0));
+		SWLogM3(FString::Printf(TEXT("LoadFromSlot(%s) -> %d"), SaveSlotName, bLoaded ? 1 : 0));
 		if (!bLoaded)
 		{
 			Failures.Add(TEXT("LoadFromSlot returned false"));
@@ -958,8 +958,8 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		double MaxDeviation = 0.0;
 		const FString Why = CompareSnapshots(SnapshotBefore, After, RoundTripToleranceCm, MaxDeviation);
 		bRoundTripOk = Why.IsEmpty();
-		SWLog(FString::Printf(TEXT("snapshot after: %s"), *DescribeSnapshot(After)));
-		SWLog(FString::Printf(TEXT("save_roundtrip=%s max_loose_deviation_cm=%.3f %s"), bRoundTripOk ? TEXT("PASS") : TEXT("FAIL"), MaxDeviation, *Why));
+		SWLogM3(FString::Printf(TEXT("snapshot after: %s"), *DescribeSnapshot(After)));
+		SWLogM3(FString::Printf(TEXT("save_roundtrip=%s max_loose_deviation_cm=%.3f %s"), bRoundTripOk ? TEXT("PASS") : TEXT("FAIL"), MaxDeviation, *Why));
 		if (!bRoundTripOk)
 		{
 			Failures.Add(FString::Printf(TEXT("save round trip failed: %s"), *Why));
@@ -976,7 +976,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		}
 		const int32 Shelved = GetHall()->ShelveAllBooksInPlace();
 		FullValidRows = ValidRowCount();
-		SWLog(FString::Printf(TEXT("full hall: shelved=%d valid_rows=%d"), Shelved, FullValidRows));
+		SWLogM3(FString::Printf(TEXT("full hall: shelved=%d valid_rows=%d"), Shelved, FullValidRows));
 		if (FullValidRows != ExpectedRows)
 		{
 			Failures.Add(FString::Printf(TEXT("valid_rows=%d, expected %d"), FullValidRows, ExpectedRows));
@@ -1031,7 +1031,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 			return false;
 		}
 		Player->SetInspecting(true);
-		SWLog(FString::Printf(TEXT("inspect: holding %s bInspecting=%d"), *Player->HandStack->Top()->BookId.ToString(), Player->bInspecting ? 1 : 0));
+		SWLogM3(FString::Printf(TEXT("inspect: holding %s bInspecting=%d"), *Player->HandStack->Top()->BookId.ToString(), Player->bInspecting ? 1 : 0));
 		return true;
 	});
 	AddShot(TEXT("04_inspect.png"), [this](FString&)
@@ -1058,7 +1058,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 		Lines.Add(TEXT("scene,phase,frames,avg_ms,p50_ms,p99_ms,max_ms,realised_max,awake_max,pickup_hitch_ms,extra"));
 		Lines.Append(CsvRows);
 		const bool bSaved = FFileHelper::SaveStringArrayToFile(Lines, *Path);
-		SWLog(FString::Printf(TEXT("csv=%s saved=%d rows=%d"), *Path, bSaved ? 1 : 0, CsvRows.Num()));
+		SWLogM3(FString::Printf(TEXT("csv=%s saved=%d rows=%d"), *Path, bSaved ? 1 : 0, CsvRows.Num()));
 		if (!bSaved)
 		{
 			Failures.Add(TEXT("could not write the CSV"));
@@ -1067,7 +1067,7 @@ void UShelfwrightSelfTestSubsystem::BuildStepsM3()
 	});
 	AddStep(TEXT("verdict"), 0.f, [this](FString& Err)
 	{
-		SWLog(FString::Printf(TEXT("verdict: records=%d save_roundtrip=%s valid_rows=%d awake_max=%d walk_p99_ms=%.3f budget_ms=%.1f budget_asserted=%d"),
+		SWLogM3(FString::Printf(TEXT("verdict: records=%d save_roundtrip=%s valid_rows=%d awake_max=%d walk_p99_ms=%.3f budget_ms=%.1f budget_asserted=%d"),
 			MeasuredRecords, bRoundTripOk ? TEXT("PASS") : TEXT("FAIL"), FullValidRows, AwakeMaxOverall, WalkP99, WalkBudgetP99Ms, GIsEditor ? 0 : 1));
 		if (MeasuredRecords != ExpectedBooks)
 		{
