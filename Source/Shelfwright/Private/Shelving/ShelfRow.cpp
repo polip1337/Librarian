@@ -144,7 +144,11 @@ void AShelfRow::InitializeRow(FName InRowId)
 
 	EnsureSlotArrays();
 	UpdateLayout();
-	RebuildHints();
+	if (!HintMeshes.IsEmpty())
+	{
+		// Hint strips are created on first use (RefreshVisuals): 400 rows would otherwise own thousands of components.
+		RebuildHints();
+	}
 	RecomputeValidity();
 	RefreshVisuals();
 }
@@ -192,6 +196,98 @@ int32 AShelfRow::SlotFromWorldPoint(FVector WorldPoint) const
 FVector AShelfRow::GetSlotWorldLocation(int32 SlotIndex) const
 {
 	return GetActorTransform().TransformPosition(FVector(0.f, -(SlotIndex + 0.5f) * SlotPitch, BookCentreHeight));
+}
+
+FTransform AShelfRow::GetSlotWorldTransform(int32 SlotIndex, float HeightScale) const
+{
+	const FTransform RowTransform = GetActorTransform();
+	const FVector Local(0.f, -(SlotIndex + 0.5f) * SlotPitch, BookCentreHeight * HeightScale);
+	return FTransform(GetActorQuat(), RowTransform.TransformPosition(Local), FVector::OneVector);
+}
+
+bool AShelfRow::PlaceBookId(int32 SlotIndex, const FBookId& Id)
+{
+	EnsureSlotArrays();
+	if (SlotIndex < 0 || SlotIndex >= Capacity || Filled[SlotIndex])
+	{
+		return false;
+	}
+	Filled[SlotIndex] = true;
+	PlacedIds[SlotIndex] = Id;
+	SlotBooks[SlotIndex] = nullptr;
+	RecomputeValidity();
+	RefreshVisuals();
+	return true;
+}
+
+bool AShelfRow::RemoveBookId(int32 SlotIndex)
+{
+	if (!IsSlotFilled(SlotIndex))
+	{
+		return false;
+	}
+	if (ABook* Book = SlotBooks[SlotIndex].Get())
+	{
+		Book->OwnerRow = nullptr;
+		Book->OwnerSlot = INDEX_NONE;
+	}
+	Filled[SlotIndex] = false;
+	PlacedIds[SlotIndex] = FBookId();
+	SlotBooks[SlotIndex] = nullptr;
+	RecomputeValidity();
+	RefreshVisuals();
+	return true;
+}
+
+void AShelfRow::ClearAllSlots()
+{
+	EnsureSlotArrays();
+	for (int32 i = 0; i < Capacity; ++i)
+	{
+		if (ABook* Book = SlotBooks[i].Get())
+		{
+			Book->OwnerRow = nullptr;
+			Book->OwnerSlot = INDEX_NONE;
+		}
+		Filled[i] = false;
+		PlacedIds[i] = FBookId();
+		SlotBooks[i] = nullptr;
+	}
+	RecomputeValidity();
+	RefreshVisuals();
+}
+
+bool AShelfRow::AttachRealisedBook(int32 SlotIndex, ABook* Book)
+{
+	if (!::IsValid(Book) || !IsSlotFilled(SlotIndex) || PlacedIds[SlotIndex] != Book->BookId)
+	{
+		return false;
+	}
+	Book->SetBookState(EBookState::Shelved);
+	{
+		const FTransform SlotTransform = GetSlotWorldTransform(SlotIndex, Book->HeightScale);
+		Book->SetActorLocationAndRotation(SlotTransform.GetLocation(), SlotTransform.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	SlotBooks[SlotIndex] = Book;
+	Book->OwnerRow = this;
+	Book->OwnerSlot = SlotIndex;
+	return true;
+}
+
+ABook* AShelfRow::DetachRealisedBook(int32 SlotIndex)
+{
+	if (!SlotBooks.IsValidIndex(SlotIndex))
+	{
+		return nullptr;
+	}
+	ABook* Book = SlotBooks[SlotIndex].Get();
+	SlotBooks[SlotIndex] = nullptr;
+	if (Book && Book->OwnerRow == this && Book->OwnerSlot == SlotIndex)
+	{
+		Book->OwnerRow = nullptr;
+		Book->OwnerSlot = INDEX_NONE;
+	}
+	return Book;
 }
 
 bool AShelfRow::IsSlotFilled(int32 SlotIndex) const
@@ -257,7 +353,10 @@ bool AShelfRow::TryPlace(ABook* Book, int32 SlotIndex)
 	}
 
 	Book->SetBookState(EBookState::Shelved);
-	Book->SetActorLocationAndRotation(GetSlotWorldLocation(SlotIndex), GetActorQuat(), false, nullptr, ETeleportType::TeleportPhysics);
+	{
+		const FTransform SlotTransform = GetSlotWorldTransform(SlotIndex, Book->HeightScale);
+		Book->SetActorLocationAndRotation(SlotTransform.GetLocation(), SlotTransform.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+	}
 
 	Filled[SlotIndex] = true;
 	PlacedIds[SlotIndex] = Book->BookId;
@@ -293,8 +392,13 @@ ABook* AShelfRow::TakeFromSlot(int32 SlotIndex)
 
 void AShelfRow::SetHintsEnabled(bool bEnabled, const FBookId* HeldTopOrNull)
 {
+	const bool bHasTop = HeldTopOrNull != nullptr;
+	if (bHintsEnabled == bEnabled && bHasHeldTop == bHasTop && (!bHasTop || HeldTop == *HeldTopOrNull))
+	{
+		return;
+	}
 	bHintsEnabled = bEnabled;
-	bHasHeldTop = HeldTopOrNull != nullptr;
+	bHasHeldTop = bHasTop;
 	HeldTop = HeldTopOrNull ? *HeldTopOrNull : FBookId();
 	RefreshVisuals();
 }
@@ -352,6 +456,11 @@ void AShelfRow::RefreshVisuals()
 	if (Marker)
 	{
 		Marker->SetVisibility(bCachedValid);
+	}
+
+	if (bHintsEnabled && bHasHeldTop && HintMeshes.Num() != Capacity)
+	{
+		RebuildHints();
 	}
 
 	const int32 Expected = bHasHeldTop ? GetExpectedSlot(HeldTop) : INDEX_NONE;

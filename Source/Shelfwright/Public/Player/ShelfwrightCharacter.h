@@ -6,6 +6,7 @@
 #include "ShelfwrightCharacter.generated.h"
 
 class ABook;
+class UBookStoreSubsystem;
 class UCameraComponent;
 class UHandStackComponent;
 class UInputAction;
@@ -56,6 +57,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
 	void ToggleHints();
 
+	/** Inspect key held (default I, gamepad right shoulder): the HUD shows the top held book's details. */
+	UFUNCTION(BlueprintCallable, Category = "Shelfwright")
+	void SetInspecting(bool bInInspecting);
+
+	/** True while the Inspect key is held. The HUD panel also needs at least one held book. */
+	UPROPERTY(BlueprintReadOnly, Category = "Shelfwright")
+	bool bInspecting = false;
+
 	// ---- Aim ----
 
 	/** Eye position computed from the capsule, so it is valid immediately after a teleport. */
@@ -104,6 +113,9 @@ private:
 	void BuildInputAssets();
 	void ApplyMappingContext();
 	void UpdateHints();
+	UBookStoreSubsystem* GetBookStore() const;
+	void OnInspectStarted();
+	void OnInspectCompleted();
 
 	void OnMove(const FInputActionValue& Value);
 	void OnLook(const FInputActionValue& Value);
@@ -138,6 +150,8 @@ private:
 	TObjectPtr<UInputAction> ToggleHintsAction;
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> ToggleHelpAction;
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> InspectAction;
 
 	bool bHintsEnabled = true;
 
@@ -146,4 +160,7 @@ private:
 	bool bLastHintsEnabled = true;
 	bool bLastHadTop = false;
 	FBookId LastHintTop;
+	double LastHintRefreshTime = -100.0;
+	/** Rows that still wait for their hint strips (built a few rows per frame so the first pick-up does not hitch). */
+	bool bHintBuildPending = false;
 };

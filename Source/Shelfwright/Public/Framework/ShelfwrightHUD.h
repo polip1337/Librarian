@@ -4,7 +4,9 @@
 #include "GameFramework/HUD.h"
 #include "ShelfwrightHUD.generated.h"
 
-/** Canvas-only HUD: crosshair, prompt, counters, held stack and a controls help line (F1). No UMG. */
+class ABook;
+
+/** Canvas-only HUD: crosshair, prompt, counters, held stack, an Inspect panel (I) and a controls help line (F1). No UMG. */
 UCLASS()
 class SHELFWRIGHT_API AShelfwrightHUD : public AHUD
 {
@@ -17,4 +19,11 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HUD")
 	bool bShowHelp = true;
+
+private:
+	/**
+	 * Centred panel for the Inspect key: series title (large), "Volume V of N" and the cover colour word of the top held
+	 * book. It never shows the section code or the row.
+	 */
+	void DrawInspectPanel(const ABook& Book);
 };

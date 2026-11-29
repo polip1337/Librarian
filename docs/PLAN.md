@@ -652,7 +652,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC: build, the 10-book starter row in a test map, PIE.
 - Accept (PC): a row completed end to end with a screenshot; validation tests pass for ordered, reverse-filled, swapped-volume, split-series and wrong-section cases, plus the randomised permutation test.
 
-**M3: Books at scale.** Parent model: Sonnet; Opus for performance problems.
+**M3: Books at scale.** Parent model: Sonnet; Opus for performance problems. **Status 29 Nov 2026: done on branch `m3-books-at-scale`; evidence in `docs/evidence/m3/`.**
 - Cloud: atlas builder and its tests; pooling and instancing source per the M0b decision.
 - PC: all books in the level, material variation, inspect view, measurements.
 - Accept (PC): 3,072 books exist and are readable up close; frame rate holds per M0b; save and load round-trips random mixed states.
