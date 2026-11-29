@@ -90,6 +90,10 @@ Caveats: single runs; the throw phase got worse with the cap (p99 8.55 to 12.97 
 
 UE 5.8 ships Common UI beside Enhanced Input (`Engine/Plugins/Runtime/CommonUI`). The project enables the plugin. The menu does not use `UCommonButtonBase`, because those buttons need a style data asset. Actions stay runtime `UInputAction` objects (D-INPUT-RUNTIME) and M6 rebinding rewrites the runtime mapping context from the saved chords. Gamepad face buttons, shoulders, triggers, sticks and the d-pad are mapped. Glyphs are the short labels in `ShelfFlow::GlyphFor`.
 
+## M7 atmosphere (29 Nov 2026)
+
+`USoundWaveProcedural` is an Engine class. Queueing PCM does not need the Metasound or Niagara modules. The mix numbers (completion, reverb, music, ambience, zone pitch, chime) are what the HUD and the `SW_AUDIO` log report. A MetaSound graph and Niagara systems remain editor assets (D-M7-AUDIO, D-M7-VFX).
+
 ## Still open (needs the owner or hardware)
 
 1. `GenerateClientConfig Cursor` file name and location (GUI console command).

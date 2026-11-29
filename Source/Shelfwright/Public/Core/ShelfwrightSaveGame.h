@@ -35,8 +35,9 @@ struct SHELFWRIGHT_API FBookSave
  * The saved library. Version 1 is books only (M3). Version 2 adds opened zones.
  * Version 3 adds progression: abilities, spell ranks, keystone grants, Classic points and waystones.
  * Version 4 adds the slot label, the locked variant and the migration source version.
+ * Version 5 adds exit records, awards and the Special Stage flag.
  * A version 1 save loads with no open zones, which means only the foyer. Older saves load with no rewards.
- * FShelfwrightSaveMigration::Migrate brings any version 1–4 save up to 4 before it is applied.
+ * ShelfFlow::MigrateSave brings any version 1–4 save up to 5 before it is applied. Empty exit fields stay empty.
  */
 UCLASS()
 class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
@@ -45,7 +46,7 @@ class SHELFWRIGHT_API UShelfwrightSaveGame : public USaveGame
 
 public:
 	UPROPERTY()
-	int32 Version = 4;
+	int32 Version = 5;
 
 	/** Version this object had before the last migration. 0 means it was written at the current version. */
 	UPROPERTY()
@@ -60,6 +61,34 @@ public:
 
 	UPROPERTY()
 	FName VariantId;
+
+	/** Exit history. Parallel arrays, one entry per exit. Version 5. */
+	UPROPERTY()
+	TArray<int32> ExitValidRows;
+
+	UPROPERTY()
+	TArray<int32> ExitShelvedBooks;
+
+	UPROPERTY()
+	TArray<float> ExitElapsed;
+
+	UPROPERTY()
+	TArray<bool> ExitUsedMagic;
+
+	UPROPERTY()
+	TArray<FString> ExitEndings;
+
+	UPROPERTY()
+	TArray<FString> AwardedIds;
+
+	UPROPERTY()
+	bool bSpecialStageUnlocked = false;
+
+	UPROPERTY()
+	bool bUltimateUsed = false;
+
+	UPROPERTY()
+	float ElapsedSeconds = 0.f;
 
 	UPROPERTY()
 	TArray<FBookSave> Books;

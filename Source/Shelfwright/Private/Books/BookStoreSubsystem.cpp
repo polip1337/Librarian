@@ -9,6 +9,7 @@
 #include "Core/ShelfwrightVisuals.h"
 #include "Data/BookCatalogSubsystem.h"
 #include "Flow/FlowRules.h"
+#include "Endgame/EndgameSubsystem.h"
 #include "Flow/ShelfwrightFlowSubsystem.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -910,6 +911,10 @@ void UBookStoreSubsystem::CaptureSave(UShelfwrightSaveGame* OutSave) const
 		{
 			Progression->CaptureSave(OutSave);
 		}
+		if (const UEndgameSubsystem* Endgame = World->GetSubsystem<UEndgameSubsystem>())
+		{
+			Endgame->CaptureSave(OutSave);
+		}
 	}
 	OutSave->Books.Reserve(Records.Num());
 	for (int32 i = 0; i < Records.Num(); ++i)
@@ -1112,6 +1117,10 @@ bool UBookStoreSubsystem::ApplySave(const UShelfwrightSaveGame* Save)
 		if (UProgressionSubsystem* Progression = World->GetSubsystem<UProgressionSubsystem>())
 		{
 			Progression->ApplySave(Save);
+		}
+		if (UEndgameSubsystem* Endgame = World->GetSubsystem<UEndgameSubsystem>())
+		{
+			Endgame->ApplySave(Save);
 		}
 	}
 	return bOk;

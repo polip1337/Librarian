@@ -677,7 +677,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC: UMG layout, controller glyphs, first-launch preset picker.
 - Accept (PC): save and load across versions; settings persist; rebinding and gamepad work.
 
-**M7: Atmosphere and endgame.** Parent model: Sonnet.
+**M7: Atmosphere and endgame.** Parent model: Sonnet. **Status 29 Nov 2026: implemented on branch `feat/m7-atmosphere-endgame`, stacked on unmerged `feat/m6-flow-ui`. M4b was not started.**
 - PC-heavy: MetaSounds ambience and music scaled by completion, row chime, glow and dust effects, floor reveal, evaluation, exit door, endings (D6) and Special Stage.
 - Accept (PC): audio parameters track progress; the door opens when all 3,072 books are shelved, asks for confirmation when any row is invalid, and the endings perfect, passing and fired follow D6 (the reference rules are `Tools/shelfwright/achievements.py`).
 

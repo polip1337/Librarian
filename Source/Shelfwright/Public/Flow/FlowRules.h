@@ -5,8 +5,8 @@
 
 class UShelfwrightSaveGame;
 
-/** Current on-disk library save. Version 4 is the M6 slot and variant record. */
-constexpr int32 ShelfwrightSaveVersion = 4;
+/** Current on-disk library save. Version 4 is the slot and variant. Version 5 adds exit records. */
+constexpr int32 ShelfwrightSaveVersion = 5;
 
 /** One rebindable action. Axes stay on their default device keys. */
 struct SHELFWRIGHT_API FActionChord

@@ -47,5 +47,70 @@
   "shelvedBooks",
   "elapsedSeconds",
   "bUsedMajorMagic"
- ]
+ ],
+ "atmosphere": {
+  "total_books": 3072,
+  "total_rows": 400,
+  "speed_full_seconds": 10800,
+  "reverb_min": 0.15,
+  "reverb_max": 1.0,
+  "music_min": 0.25,
+  "music_max": 1.0,
+  "ambience_min": 0.45,
+  "ambience_max": 1.0,
+  "chime_seconds": 0.35,
+  "glow": 6.0,
+  "zone_presets": [
+   {
+    "id": "Z1",
+    "pitch": 0.85,
+    "wet": 0.2
+   },
+   {
+    "id": "Z2",
+    "pitch": 0.88,
+    "wet": 0.26
+   },
+   {
+    "id": "Z3",
+    "pitch": 0.91,
+    "wet": 0.32
+   },
+   {
+    "id": "Z4",
+    "pitch": 0.94,
+    "wet": 0.38
+   },
+   {
+    "id": "Z5",
+    "pitch": 0.97,
+    "wet": 0.44
+   },
+   {
+    "id": "Z6",
+    "pitch": 1.0,
+    "wet": 0.5
+   },
+   {
+    "id": "Z7",
+    "pitch": 1.03,
+    "wet": 0.56
+   },
+   {
+    "id": "Z8",
+    "pitch": 1.06,
+    "wet": 0.62
+   },
+   {
+    "id": "Z9",
+    "pitch": 1.09,
+    "wet": 0.68
+   },
+   {
+    "id": "Z10",
+    "pitch": 1.12,
+    "wet": 0.74
+   }
+  ]
+ }
 }
