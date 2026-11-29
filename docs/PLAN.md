@@ -1,4 +1,4 @@
-﻿# Shelfwright: project plan (v2)
+# Shelfwright: project plan (v2)
 
 Status: **v2, 28 Nov 2026.** Revised after the owner's decisions D1 to D8 and after the repository gained the owner's Unreal project. M0 is built (written, not compiled) and the engine-independent part of M1 (generator, validator, solver, tests, CI) is built and passing. Records: `docs/DECISIONS.md`, `docs/ASSUMPTIONS.md`, `docs/ENV.md`, `docs/ENGINE_NOTES.md`, `docs/ASSETS.md`, `docs/HUMAN_TODO.md`.
 
@@ -647,7 +647,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC (open): the import tool creates DataTables and data assets; the commandlet runs; a thin exporter writes the placed graph.
 - Accept: CI green; pacing inside the D7 windows; the three required negative tests fail as intended; no duplicate titles; no text copied from the original; same seed reproduces the committed files byte for byte (Cloud). Import succeeds and row counts match (PC).
 
-**M2: Vertical slice.** Parent model: Sonnet.
+**M2: Vertical slice.** Parent model: Sonnet. **Status 29 Nov 2026: done on branch `m2-vertical-slice`; evidence in `docs/evidence/m2/`, verifier report in `docs/verification/`.**
 - Cloud: source for character, hand stack, interaction, throwing, one `AShelfRow`, hints, marker, counters; unit tests for validation.
 - PC: build, the 10-book starter row in a test map, PIE.
 - Accept (PC): a row completed end to end with a screenshot; validation tests pass for ordered, reverse-filled, swapped-volume, split-series and wrong-section cases, plus the randomised permutation test.

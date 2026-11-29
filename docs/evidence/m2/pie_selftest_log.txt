@@ -1,0 +1,37 @@
+SW_SELFTEST armed map=UEDPIE_0_L_Slice, starts in 3 s
+SW_SELFTEST step 1/16 prepare
+SW_SELFTEST row=Z1-1A-B01-R1 capacity=10 valid_rows=0 loose_books=10 floor_z=90.0
+SW_SELFTEST step 2/16 01_start.png (view)
+SW_SELFTEST step 3/16 01_start.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M2/01_start.png
+SW_SELFTEST step 4/16 pick up three books
+SW_SELFTEST holding=3 capacity=3 stack=[top first: S001-V03 S001-V02 S001-V01]
+SW_SELFTEST step 5/16 02_holding.png (view)
+SW_SELFTEST step 6/16 02_holding.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M2/02_holding.png
+SW_SELFTEST step 7/16 shelve S001 in order
+SW_SELFTEST ordered placement done: row_valid=1 valid_rows=1 filled=10 holding=0
+SW_SELFTEST step 8/16 03_row_valid.png (view)
+SW_SELFTEST step 9/16 03_row_valid.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M2/03_row_valid.png
+SW_SELFTEST step 10/16 reverse order
+SW_SELFTEST all taken: filled=0 holding=10 row_valid=0 valid_rows=0 stack=[top first: S001-V10 S001-V09 S001-V08 S001-V07 S001-V06 S001-V05 S001-V04 S001-V03 S001-V02 S001-V01]
+SW_SELFTEST reverse placement done: row_valid=1 valid_rows=1
+SW_SELFTEST step 11/16 04_reverse_valid.png (view)
+SW_SELFTEST step 12/16 04_reverse_valid.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M2/04_reverse_valid.png
+SW_SELFTEST step 13/16 swap volumes 3 and 4
+SW_SELFTEST swapped: slot_index2=S001-V04 slot_index3=S001-V03 row_valid=0 valid_rows=0 holding=0
+SW_SELFTEST step 14/16 throw a book
+SW_SELFTEST thrown S001-V01 from (-220.4, 50.0, 258.0) state=0 speed=0.0
+SW_SELFTEST step 15/16 05_thrown.png (view)
+SW_SELFTEST after 2 s: S001-V01 at (489.2, 15.3, 2.0) moved=755.1 cm velocity=0.0 cm/s
+SW_SELFTEST step 16/16 05_thrown.png (capture)
+SW_SELFTEST screenshot requested C:/Users/<user>/Documents/Unreal Projects/Librarian/Saved/SelfTest/M2/05_thrown.png
+SW_SELFTEST screenshot 01_start.png exists=1
+SW_SELFTEST screenshot 02_holding.png exists=1
+SW_SELFTEST screenshot 03_row_valid.png exists=1
+SW_SELFTEST screenshot 04_reverse_valid.png exists=1
+SW_SELFTEST screenshot 05_thrown.png exists=1
+SW_SELFTEST screenshots_missing=0
+SW_SELFTEST_DONE result=PASS
