@@ -22,6 +22,14 @@ class Progress:
     max_valid_rows: int = 0
     special_stage_unlocked: bool = False
     exits: list[ExitRecord] = field(default_factory=list)
+    ever_valid_exit: bool = False
+    spells_unlocked: int = 0
+    all_spells_max: bool = False
+    minors: int = 0
+    zones_open: int = 0
+    keystones: int = 0
+    curiosities: int = 0
+    classic: bool = False
 
 
 def can_exit(shelved_books: int) -> bool:
@@ -67,10 +75,55 @@ def on_exit(ach: list[dict[str, Any]], p: Progress, rec: ExitRecord) -> list[str
             ok = ok and rec.elapsed_seconds < c["elapsed_seconds_lt"]
         if "used_major_magic" in c:
             ok = ok and rec.used_major_magic == c["used_major_magic"]
+        if c.get("valid_rows") == 0 and p.ever_valid_exit:
+            ok = False
         if ok:
             p.awarded.add(a["id"])
             out.append(a["id"])
+    if rec.valid_rows > 0:
+        p.ever_valid_exit = True
     return out
+
+
+def _reach(ach: list[dict[str, Any]], p: Progress, kind: str, value: int, flag: bool = False) -> list[str]:
+    out = []
+    for a in ach:
+        c = a["condition"]
+        if a["award"] != "on_reach" or a["id"] in p.awarded or c["kind"] != kind:
+            continue
+        if a.get("extra") and (p.classic or a.get("variant") != "expanded"):
+            continue
+        met = flag if kind == "all_spells_max_level" else value >= c["n"]
+        if met:
+            p.awarded.add(a["id"])
+            out.append(a["id"])
+    return out
+
+
+def on_spells(ach: list[dict[str, Any]], p: Progress, unlocked: int, all_max: bool) -> list[str]:
+    p.spells_unlocked = unlocked
+    p.all_spells_max = all_max
+    return _reach(ach, p, "spells_unlocked", unlocked) + _reach(ach, p, "all_spells_max_level", 0, all_max)
+
+
+def on_minors(ach: list[dict[str, Any]], p: Progress, count: int) -> list[str]:
+    p.minors = count
+    return _reach(ach, p, "minor_abilities_owned", count)
+
+
+def on_zones(ach: list[dict[str, Any]], p: Progress, count: int) -> list[str]:
+    p.zones_open = count
+    return _reach(ach, p, "zones_opened", count)
+
+
+def on_keystones(ach: list[dict[str, Any]], p: Progress, count: int) -> list[str]:
+    p.keystones = count
+    return _reach(ach, p, "keystones_granted", count)
+
+
+def on_curiosities(ach: list[dict[str, Any]], p: Progress, count: int) -> list[str]:
+    p.curiosities = count
+    return _reach(ach, p, "curiosities_found", count)
 
 
 def on_ultimate_used(ach: list[dict[str, Any]], p: Progress) -> list[str]:

@@ -681,7 +681,12 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC-heavy: MetaSounds ambience and music scaled by completion, row chime, glow and dust effects, floor reveal, evaluation, exit door, endings (D6) and Special Stage.
 - Accept (PC): audio parameters track progress; the door opens when all 3,072 books are shelved, asks for confirmation when any row is invalid, and the endings perfect, passing and fired follow D6 (the reference rules are `Tools/shelfwright/achievements.py`).
 
-**M8: Achievements and stats.** Parent model: Sonnet.
+**M7b: Atmosphere assets (backlog, not this milestone).** Recorded 29 Nov 2026 so the M7 stand-ins are not forgotten. Do not build these inside M8.
+- A real MetaSound graph driven by completion percentage, including the per-zone ambience presets (pitch and wet) already stored on each zone in `Data/evaluation.json`.
+- Niagara effects: a blue glow on every valid row, dust motes, the floor reveal as books leave the floor, and per-zone restoration (dust and cobwebs fade, lights ignite).
+- M7 shipped the same numbers as a generated PCM bed and one foyer light (D-M7-AUDIO, D-M7-VFX).
+
+**M8: Achievements and stats.** Parent model: Sonnet. **Status 29 Nov 2026: implemented on branch `feat/m8-achievements`, stacked on unmerged `feat/m7-atmosphere-endgame`. M7b was recorded and not built.**
 - Cloud: achievement logic with run flags (reference model and eight tests already exist in Python), local backend, Steam backend behind the interface, scripted scenarios.
 - Accept (PC): automation covers all 12 conditions, including the four D6 scenarios (You are Fired!, Efficiency, Anti-Magic, Special Stage unlock), in both variants.
 

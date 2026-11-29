@@ -26,6 +26,10 @@
      "on_ultimate"
     ]
    },
+   "title": { "type": "string", "minLength": 1 },
+   "detail": { "type": "string", "minLength": 1 },
+   "extra": { "type": "boolean" },
+   "variant": { "enum": ["both", "expanded"] },
    "condition": {
     "type": "object",
     "required": [
@@ -36,5 +40,5 @@
   "additionalProperties": false
  },
  "minItems": 12,
- "maxItems": 12
+ "maxItems": 15
 }

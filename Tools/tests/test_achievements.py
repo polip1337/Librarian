@@ -60,3 +60,63 @@ def test_no_double_awards(ach):
 def test_ultimate_locked_before_a_perfect_exit(ach):
     with pytest.raises(ValueError):
         A.on_ultimate_used(ach, A.Progress())
+
+
+def _both(ach, classic: bool):
+    p = A.Progress(classic=classic)
+    max_level = 5 if classic else 4
+    assert "ach_first_row" in A.on_valid_rows_changed(ach, p, 1)
+    assert A.on_valid_rows_changed(ach, p, 1) == []
+    assert set(A.on_valid_rows_changed(ach, p, 400)) >= {"ach_intermediate", "ach_veteran", "ach_grand"}
+    assert A.on_spells(ach, p, 1, False) == ["ach_novice_mage"]
+    assert A.on_spells(ach, p, 5, False) == ["ach_sage"]
+    assert A.on_spells(ach, p, 5, False) == []
+    short = A.on_spells(ach, p, 5, max_level == 4)
+    if classic:
+        assert short == []
+        assert A.on_spells(ach, p, 5, True) == ["ach_archmage"]
+    else:
+        assert short == ["ach_archmage"]
+    assert A.on_minors(ach, p, 3) == []
+    assert A.on_minors(ach, p, 4) == ["ach_life_hack"]
+    got = A.on_exit(ach, p, A.ExitRecord(400, 3072, 3 * 3600 - 1, False))
+    assert set(got) == {"ach_efficiency", "ach_antimagic"}
+    assert A.on_ultimate_used(ach, p) == ["ach_overtime"]
+    assert A.on_ultimate_used(ach, p) == []
+    return p
+
+
+@pytest.mark.parametrize("classic", [False, True])
+def test_all_twelve_under_both_variants(ach, classic):
+    p = _both(ach, classic)
+    ids = {
+        "ach_first_row", "ach_novice_mage", "ach_intermediate", "ach_veteran", "ach_grand",
+        "ach_sage", "ach_archmage", "ach_life_hack", "ach_overtime", "ach_efficiency", "ach_antimagic",
+    }
+    assert ids <= p.awarded
+    assert "ach_fired" not in p.awarded
+
+
+@pytest.mark.parametrize("classic", [False, True])
+def test_run_flags_exclude_each_other(ach, classic):
+    magic = A.Progress(classic=classic)
+    A.on_valid_rows_changed(ach, magic, 400)
+    assert A.on_exit(ach, magic, A.ExitRecord(400, 3072, 10800, True)) == []
+    later = A.Progress(classic=classic)
+    A.on_exit(ach, later, A.ExitRecord(1, 3072, 10, False))
+    assert later.ever_valid_exit
+    assert A.on_exit(ach, later, A.ExitRecord(0, 3072, 20, False)) == []
+    fired = A.Progress(classic=classic)
+    assert A.on_exit(ach, fired, A.ExitRecord(0, 3072, 20, False)) == ["ach_fired"]
+
+
+def test_expanded_extras_stay_off_in_classic(ach):
+    classic = A.Progress(classic=True)
+    assert A.on_zones(ach, classic, 10) == []
+    assert A.on_keystones(ach, classic, 26) == []
+    assert A.on_curiosities(ach, classic, 10) == []
+    expanded = A.Progress(classic=False)
+    assert A.on_zones(ach, expanded, 10) == ["ach_cartographer"]
+    assert A.on_keystones(ach, expanded, 26) == ["ach_keystones"]
+    assert A.on_curiosities(ach, expanded, 10) == ["ach_curious"]
+    assert A.on_zones(ach, expanded, 10) == []
