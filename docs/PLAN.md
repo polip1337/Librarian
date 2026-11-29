@@ -667,7 +667,7 @@ Each milestone is one branch and one pull request. Each ends with a second-pass 
 - PC: asset import (CC0 only is committed), materials, lighting per 5.5 (Standard tier first; MegaLights only on the optional High tier), restoration effects, per-zone measurements.
 - Accept (PC): each zone meets its frame budget on the target tier; collision and navigation are sane; the solver still passes on the re-exported level.
 
-**M5: Progression.** Parent model: Sonnet; Fable to review gates and rewards.
+**M5: Progression.** Parent model: Sonnet; Fable to review gates and rewards. **Status 29 Nov 2026: implemented on branch `feat/m5-progression`, pending review.**
 - Cloud: source and tests for upgrade modes, keystones, abilities, spells, unlock and reward subsystems, waystones, trolley, Catalogue, Recall Stone; pacing CSV.
 - PC: ceremonies, spell UI, both variants in PIE.
 - Accept: pacing within ±25% (Cloud). Each spell behaves as Section 2.6 says (Assemble never pulls shelved books, Auto-Shelving yields a valid row, Insight highlights loose same-series books); a keystone grants its reward exactly once; gates persist; tests cover cooldowns, gates and both variants (PC).
